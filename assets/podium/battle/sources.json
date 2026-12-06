@@ -1,0 +1,26 @@
+{
+  "rival": {
+    "source": "assets/podium/characters/rival-motion.svg",
+    "sha256": "79e58fd64a3ff2d6823c0a56f83fe38677ebbffda82bed254d83ee13be82e232",
+    "groups": [
+      "legL",
+      "legR",
+      "armL",
+      "armR",
+      "torso",
+      "head"
+    ],
+    "bodyViewBox": [
+      70,
+      -65,
+      1050,
+      1500
+    ],
+    "avatarViewBox": [
+      365,
+      15,
+      330,
+      350
+    ]
+  }
+}

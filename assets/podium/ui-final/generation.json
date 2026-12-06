@@ -1,0 +1,48 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "date": "2026-11-27",
+  "finalEdit": {"name":"utility-disabled-final-edit","prompt":"Correct the supplied disabled square game button. Its CENTER currently has an accidental transparent hole. Fill the ENTIRE rounded-square interior with a FULLY OPAQUE uniform pale warm taupe-cream paint (#d1c4b9), alpha 255 all the way across center. Preserve same rounded-square contour, muted brown-plum rim and lilac-gray lower lip. Keep all exterior outside button transparent. No radial dark haze, no gradient to transparency, no hole, no vignette. This must be a SOLID painted disabled button, low saturation, with only slight edge bevel shading. No icons, symbols, text, background, watermark or extra objects. Front-facing 1:1 square PNG with true transparent EXTERIOR only."},
+  "style": "Podium Panic cream, honey gold, toasted brown and muted plum; references from existing popup/profile artwork",
+  "prompts": [
+    {
+      "name": "location-normal",
+      "prompt": "Create ONE hollow location-card FRAME for Podium Panic mobile cartoon game. Reference is our existing complete popup style: cream, toasted brown, honey gold and muted plum, softly faceted illustrated edge. Square front-facing rounded rectangular rim, width equals height, moderately rounded symmetrical corners, thin toasted brown outer outline, warm cream beveled rim, small plum lower extrusion. Rim occupies only about 4 percent of width per side; entire central 88 percent rectangle is FULLY TRANSPARENT ALPHA so scenery and live text can show through. Outside also fully transparent. No filled center, no scenery, no backing card, no text, no icons, no ornaments, no glow, no watermark. Consistent rim thickness on straight edges. One isolated empty picture frame only, narrow transparent margin. This is the NORMAL unselected card frame, quiet cream rim, no bright gold border."
+    },
+    {
+      "name": "location-selected",
+      "prompt": "Create the SELECTED state of this exact hollow picture-card frame for Podium Panic. Preserve square front view, same thin rim thickness, same rounded symmetrical corners, same fully transparent center and fully transparent exterior. Change cream rim to rich honey GOLD with pale cream bevel highlights, toasted brown contour and muted plum underside. The selected gold must be clearly brighter and warmer than the original cream. Keep ALL central space fully transparent alpha so scenery remains visible. No checkmark, icon, text, ornaments, sparkles, glow, backing rectangle, scenery, watermark or extra objects. One clean hollow gold frame, narrow transparent margins. Match reference geometry as closely as possible."
+    },
+    {
+      "name": "currency-frame",
+      "prompt": "One blank currency counter frame for Podium Panic cartoon mobile UI, matching supplied popup style. Front view horizontal pill aspect ratio 3:1, thick but restrained honey gold rim with toasted brown outer contour and shallow muted plum lower extrusion. Interior is an entirely EMPTY solid dark muted plum #493044 recessed face for cream live numeric text. Left interior also blank, ready for separately rendered coin or gem icon. Soft cream upper bevel, gently faceted corners, no long bright stripe, no ornaments. Compact clean readable game HUD component. NO icon, coin, gem, number, text, symbol, plus button, scenery, watermark, glow or extra objects. True transparent PNG exterior, one isolated pill only with narrow even margin. Keep exact cream/honey/plum family of reference."
+    },
+    {
+      "name": "utility-normal",
+      "prompt": "Create ONE blank square utility icon-button base for Podium Panic cartoon mobile game, matching reference popup. FRONT VIEW, aspect 1:1, regular rounded square silhouette. Thick toasted brown outline, short muted plum extruded lower lip, warm honey-gold beveled face, subtle cream upper rim highlight and very gently faceted corners. Empty low-detail central 70 percent face for separately overlaid icon. This is NORMAL unpressed state. Rounded but not circular. One single button only. No text, letters, symbols, icon, circle medallion, ornament, scenery, ground shadow, glow, watermark or other objects. True transparent PNG exterior with narrow even margin. Clean bold geometry readable at 48 pixels. Keep same honey/cream/plum palette and charming simple illustration as reference."
+    },
+    {
+      "name": "utility-pressed",
+      "prompt": "Edit this exact square utility button into its PRESSED state. Keep same outer rounded-square silhouette, front view geometry, crop and toasted brown outline. The cream face becomes a recessed warm honey AMBER gold face, noticeably darker than normal; slightly shade upper inside edge so it looks pushed down, and reduce apparent lower plum extrusion while keeping overall silhouette aligned. Retain restrained faceted illustration and gold rim. Entire face stays EMPTY for a separate native icon. No text, symbols, icons, backdrop, watermark, glow or extra objects. Actual transparent PNG exterior and narrow even margin. Same consistent Podium Panic cartoon game UI family."
+    },
+    {
+      "name": "utility-disabled",
+      "prompt": "Edit supplied square utility-button base into its DISABLED state for Podium Panic. Preserve exact rounded-square silhouette, front view, symmetric corners and blank center. Desaturate entire warm gold/cream face and rim to muted opaque warm taupe, dusty lilac gray and cream, with subdued brown-plum contour and no luminous highlights. Keep illustration dimensional but low-contrast compared with enabled state. Entire face remains blank, no icons, text or symbols. Fully opaque interior for legibility, true transparent exterior, narrow even margins. No scenery, glow, ground shadow, watermark or extra objects. Same geometry and family as reference."
+    },
+    {
+      "name": "health-frame",
+      "prompt": "Create ONE dedicated health-and-portrait HUD frame for Podium Panic cartoon mobile game. FRONT VIEW horizontal 4:1 component, cream/honey/toasted brown/plum style matching reference. Small shallow rounded rectangular cream panel, thick warm brown contour, cream-gold restrained bevel and short muted plum underside. LEFT approximately 22 percent contains one EMPTY circular portrait recess with honey gold ring, large enough for overlaid character head. RIGHT 70 percent stays completely EMPTY pale cream: upper half for small YOU/COMPUTER label and lower half for separately drawn live health bar. Do NOT draw any health bar, lines, subdivisions, symbols or text on right. Clean calm flat center, only edge detailing. No character, face, icon, numbers, words, text, emblem, scenery, watermark, glow or extra objects. True transparent exterior, narrow even margins. Same charming softly faceted illustration as reference, legible at 180x48 dp."
+    },
+    {
+      "name": "status-frame",
+      "prompt": "One blank TURN AND WIND HUD badge for Podium Panic cartoon mobile game matching supplied popup. Front view horizontal rounded rectangle about 3.5:1 width height, subtly shaped short ribbon-like side tips but simple silhouette. Thin honey gold and toasted brown rim, dark muted PLUM #493044 solid empty center for two lines of cream live text. Short muted plum lower extrusion and restrained cream-gold upper bevel, gently faceted edges. Entire middle must stay flat dark and completely blank, NO lines or divisions. No symbols, compass, arrows, letters, numbers, text, scenery, watermark, glow or ornaments. True transparent exterior with narrow even margins. Readable restrained component at 160x44dp. Same warm friendly softly faceted game illustration as reference."
+    },
+    {
+      "name": "result-victory",
+      "prompt": "Create ONE VICTORY emblem for Podium Panic warm cartoon cup-throwing mobile game, matching supplied popup illustration. A compact honey GOLD trophy formed like a chai teacup with two small curved handles, a simple cream STAR embossed on cup, short plum-brown pedestal base, and two small restrained golden laurel sprigs wrapping sides. Symmetric front view, cheerful bold silhouette readable at 80px. Softly faceted illustrated shading, cream upper highlights, toasted brown outlines, muted plum underside, no photorealism. No ribbon text, letters, numbers, crown, coins, confetti cloud, background, glow, watermark or extra objects. Single standalone emblem isolated on true transparent PNG with balanced narrow padding. Keep proportions squat and compact enough for a landscape results popup, not a tall trophy."
+    },
+    {
+      "name": "result-good-game",
+      "prompt": "Create ONE GOOD GAME / TRY AGAIN emblem for Podium Panic cartoon mobile cup-throwing game matching reference. A compact upright CREAM chai teacup with single small honey-gold handle, warm tea visible inside, small gold heart embossed on cup, resting on a tiny muted lilac saucer with toasted brown-plum underside. One short friendly curl of steam rises above. Quiet encouraging mood, bold simple silhouette legible at 80px, softly faceted cream/honey illustration with toasted brown outlines. No trophy pedestal, laurel, sad face, broken cup, stars, arrows, text, letters, numbers, scenery, background, glow or watermark. One isolated small cup emblem only on actual transparent PNG, balanced narrow padding. Must feel like same original game family as reference but calmer than a victory trophy."
+    }
+  ]
+}

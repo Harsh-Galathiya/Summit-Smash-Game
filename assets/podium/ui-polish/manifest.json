@@ -1,0 +1,342 @@
+[
+  {
+    "name": "button-gold",
+    "logicalWidth": 248,
+    "logicalHeight": 54,
+    "cap": 20,
+    "files": [
+      {
+        "file": "button-gold-00.png",
+        "width": 20,
+        "height": 20,
+        "bytes": 834
+      },
+      {
+        "file": "button-gold-00@2x.png",
+        "width": 40,
+        "height": 40,
+        "bytes": 2608
+      },
+      {
+        "file": "button-gold-00@3x.png",
+        "width": 60,
+        "height": 60,
+        "bytes": 5211
+      },
+      {
+        "file": "button-gold-01.png",
+        "width": 208,
+        "height": 20,
+        "bytes": 5450
+      },
+      {
+        "file": "button-gold-01@2x.png",
+        "width": 416,
+        "height": 40,
+        "bytes": 19735
+      },
+      {
+        "file": "button-gold-01@3x.png",
+        "width": 624,
+        "height": 60,
+        "bytes": 41757
+      },
+      {
+        "file": "button-gold-02.png",
+        "width": 20,
+        "height": 20,
+        "bytes": 894
+      },
+      {
+        "file": "button-gold-02@2x.png",
+        "width": 40,
+        "height": 40,
+        "bytes": 2766
+      },
+      {
+        "file": "button-gold-02@3x.png",
+        "width": 60,
+        "height": 60,
+        "bytes": 5378
+      },
+      {
+        "file": "button-gold-10.png",
+        "width": 20,
+        "height": 14,
+        "bytes": 602
+      },
+      {
+        "file": "button-gold-10@2x.png",
+        "width": 40,
+        "height": 28,
+        "bytes": 1859
+      },
+      {
+        "file": "button-gold-10@3x.png",
+        "width": 60,
+        "height": 42,
+        "bytes": 3753
+      },
+      {
+        "file": "button-gold-11.png",
+        "width": 208,
+        "height": 14,
+        "bytes": 3736
+      },
+      {
+        "file": "button-gold-11@2x.png",
+        "width": 416,
+        "height": 28,
+        "bytes": 13295
+      },
+      {
+        "file": "button-gold-11@3x.png",
+        "width": 624,
+        "height": 42,
+        "bytes": 28584
+      },
+      {
+        "file": "button-gold-12.png",
+        "width": 20,
+        "height": 14,
+        "bytes": 596
+      },
+      {
+        "file": "button-gold-12@2x.png",
+        "width": 40,
+        "height": 28,
+        "bytes": 1842
+      },
+      {
+        "file": "button-gold-12@3x.png",
+        "width": 60,
+        "height": 42,
+        "bytes": 3679
+      },
+      {
+        "file": "button-gold-20.png",
+        "width": 20,
+        "height": 20,
+        "bytes": 875
+      },
+      {
+        "file": "button-gold-20@2x.png",
+        "width": 40,
+        "height": 40,
+        "bytes": 2651
+      },
+      {
+        "file": "button-gold-20@3x.png",
+        "width": 60,
+        "height": 60,
+        "bytes": 5291
+      },
+      {
+        "file": "button-gold-21.png",
+        "width": 208,
+        "height": 20,
+        "bytes": 5866
+      },
+      {
+        "file": "button-gold-21@2x.png",
+        "width": 416,
+        "height": 40,
+        "bytes": 20372
+      },
+      {
+        "file": "button-gold-21@3x.png",
+        "width": 624,
+        "height": 60,
+        "bytes": 41457
+      },
+      {
+        "file": "button-gold-22.png",
+        "width": 20,
+        "height": 20,
+        "bytes": 946
+      },
+      {
+        "file": "button-gold-22@2x.png",
+        "width": 40,
+        "height": 40,
+        "bytes": 2802
+      },
+      {
+        "file": "button-gold-22@3x.png",
+        "width": 60,
+        "height": 60,
+        "bytes": 5430
+      }
+    ]
+  },
+  {
+    "name": "panel-cream",
+    "logicalWidth": 240,
+    "logicalHeight": 144,
+    "cap": 20,
+    "files": [
+      {
+        "file": "panel-cream-00.png",
+        "width": 20,
+        "height": 20,
+        "bytes": 834
+      },
+      {
+        "file": "panel-cream-00@2x.png",
+        "width": 40,
+        "height": 40,
+        "bytes": 2614
+      },
+      {
+        "file": "panel-cream-00@3x.png",
+        "width": 60,
+        "height": 60,
+        "bytes": 5077
+      },
+      {
+        "file": "panel-cream-01.png",
+        "width": 200,
+        "height": 20,
+        "bytes": 4894
+      },
+      {
+        "file": "panel-cream-01@2x.png",
+        "width": 400,
+        "height": 40,
+        "bytes": 16978
+      },
+      {
+        "file": "panel-cream-01@3x.png",
+        "width": 600,
+        "height": 60,
+        "bytes": 34500
+      },
+      {
+        "file": "panel-cream-02.png",
+        "width": 20,
+        "height": 20,
+        "bytes": 912
+      },
+      {
+        "file": "panel-cream-02@2x.png",
+        "width": 40,
+        "height": 40,
+        "bytes": 2742
+      },
+      {
+        "file": "panel-cream-02@3x.png",
+        "width": 60,
+        "height": 60,
+        "bytes": 5290
+      },
+      {
+        "file": "panel-cream-10.png",
+        "width": 20,
+        "height": 104,
+        "bytes": 3563
+      },
+      {
+        "file": "panel-cream-10@2x.png",
+        "width": 40,
+        "height": 208,
+        "bytes": 12329
+      },
+      {
+        "file": "panel-cream-10@3x.png",
+        "width": 60,
+        "height": 312,
+        "bytes": 24800
+      },
+      {
+        "file": "panel-cream-11.png",
+        "width": 200,
+        "height": 104,
+        "bytes": 23621
+      },
+      {
+        "file": "panel-cream-11@2x.png",
+        "width": 400,
+        "height": 208,
+        "bytes": 86946
+      },
+      {
+        "file": "panel-cream-11@3x.png",
+        "width": 600,
+        "height": 312,
+        "bytes": 181682
+      },
+      {
+        "file": "panel-cream-12.png",
+        "width": 20,
+        "height": 104,
+        "bytes": 3576
+      },
+      {
+        "file": "panel-cream-12@2x.png",
+        "width": 40,
+        "height": 208,
+        "bytes": 11798
+      },
+      {
+        "file": "panel-cream-12@3x.png",
+        "width": 60,
+        "height": 312,
+        "bytes": 24585
+      },
+      {
+        "file": "panel-cream-20.png",
+        "width": 20,
+        "height": 20,
+        "bytes": 875
+      },
+      {
+        "file": "panel-cream-20@2x.png",
+        "width": 40,
+        "height": 40,
+        "bytes": 2685
+      },
+      {
+        "file": "panel-cream-20@3x.png",
+        "width": 60,
+        "height": 60,
+        "bytes": 5226
+      },
+      {
+        "file": "panel-cream-21.png",
+        "width": 200,
+        "height": 20,
+        "bytes": 4917
+      },
+      {
+        "file": "panel-cream-21@2x.png",
+        "width": 400,
+        "height": 40,
+        "bytes": 17256
+      },
+      {
+        "file": "panel-cream-21@3x.png",
+        "width": 600,
+        "height": 60,
+        "bytes": 35191
+      },
+      {
+        "file": "panel-cream-22.png",
+        "width": 20,
+        "height": 20,
+        "bytes": 916
+      },
+      {
+        "file": "panel-cream-22@2x.png",
+        "width": 40,
+        "height": 40,
+        "bytes": 2733
+      },
+      {
+        "file": "panel-cream-22@3x.png",
+        "width": 60,
+        "height": 60,
+        "bytes": 5386
+      }
+    ]
+  }
+]

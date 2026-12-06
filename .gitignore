@@ -41,3 +41,8 @@ example
 # generated native folders
 /ios
 /android
+
+# Original browser export retained locally as a conversion reference
+/.source-reference/
+/.native-check/
+/outputs/
