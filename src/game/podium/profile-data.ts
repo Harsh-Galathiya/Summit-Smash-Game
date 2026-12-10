@@ -20,7 +20,7 @@ export interface Profile {
 export const initial: Profile = {
   hero: "chai",
   ownedHeroes: heroes.filter(hero => hero.cost === 0).map(hero => hero.id),
-  arena: "global",
+  arena: "palace",
   coins: 12480,
   gems: 86,
   battles: 0,
@@ -92,8 +92,20 @@ export const coinPacks = [
   { id: "vault", amount: 5000, price: 50 },
 ] as const;
 
+export const diamondPacks = [
+  { id: "gem-pouch", amount: 5, price: 600 },
+  { id: "gem-stash", amount: 15, price: 1650 },
+  { id: "gem-vault", amount: 50, price: 5000 },
+] as const;
+
 export function exchangeCoins(profile: Profile, id: (typeof coinPacks)[number]["id"]): Profile {
   const pack = coinPacks.find(item => item.id === id);
   if (!pack || profile.gems < pack.price || !Number.isSafeInteger(profile.coins + pack.amount)) return profile;
   return { ...profile, coins: profile.coins + pack.amount, gems: profile.gems - pack.price };
+}
+
+export function exchangeDiamonds(profile: Profile, id: (typeof diamondPacks)[number]["id"]): Profile {
+  const pack = diamondPacks.find(item => item.id === id);
+  if (!pack || profile.coins < pack.price || !Number.isSafeInteger(profile.gems + pack.amount)) return profile;
+  return { ...profile, gems: profile.gems + pack.amount, coins: profile.coins - pack.price };
 }

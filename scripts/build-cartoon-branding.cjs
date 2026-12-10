@@ -1,0 +1,25 @@
+// Compose generated UI framing with the unchanged original fighter export.
+const fs=require('node:fs');
+const sharp=require('sharp');
+async function run(){
+ fs.mkdirSync('assets/branding',{recursive:true});
+ const fighter=await sharp('assets/podium/battle/fighter-chai@3x.webp').trim().resize(560,680,{fit:'inside'}).png().toBuffer();
+ const frame=await sharp('assets/ui/source/utility.webp').trim().resize(960,960).png().toBuffer();
+ const bustSource=await sharp('assets/podium/battle/fighter-chai@3x.webp').trim().png().toBuffer();
+ const bm=await sharp(bustSource).metadata();
+ const bust=await sharp(bustSource).extract({left:0,top:0,width:bm.width,height:Math.round(bm.height*0.49)}).resize(740,740,{fit:'inside'}).png().toBuffer();
+ const bum=await sharp(bust).metadata();
+ const innerMask=Buffer.from('<svg width="960" height="960"><rect x="92" y="92" width="776" height="776" rx="140" ry="140" fill="#fff"/></svg>');
+ const clippedBust=await sharp({create:{width:960,height:960,channels:4,background:'#00000000'}})
+   .composite([{input:bust,left:Math.round((960-bum.width)/2),top:868-bum.height},{input:innerMask,blend:'dest-in'}])
+   .png().toBuffer();
+ const badge=await sharp(frame).composite([{input:clippedBust,left:0,top:0}]).png().toBuffer();
+ await sharp({create:{width:1024,height:1024,channels:4,background:'#302039'}})
+   .composite([{input:badge,left:32,top:32}])
+   .png().toFile('assets/branding/icon.png');
+ const fm=await sharp(fighter).metadata();
+ await sharp({create:{width:1024,height:1024,channels:4,background:'#00000000'}}).composite([{input:fighter,left:Math.round((1024-fm.width)/2),top:Math.round((1024-fm.height)/2)}]).png().toFile('assets/branding/adaptive-foreground.png');
+ await sharp('assets/branding/icon.png').resize(64,64).png().toFile('assets/branding/favicon.png');
+ await sharp('assets/ui/source/wordmark.webp').trim().resize(690,460,{fit:'inside'}).extend({top:16,bottom:16,left:16,right:16,background:{r:0,g:0,b:0,alpha:0}}).png().toFile('assets/branding/splash-mark.png');
+ console.log('Built launcher icon, adaptive foreground, favicon and splash; original fighters preserved.');
+}run().catch(e=>{console.error(e);process.exitCode=1;});

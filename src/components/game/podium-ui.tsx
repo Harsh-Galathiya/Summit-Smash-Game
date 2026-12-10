@@ -19,13 +19,15 @@ import { ComponentSurface } from "./component-surface";
 import { KitActionFace, type ActionTone } from "./kit-action-face";
 import { finalArt } from "@/game/podium/final-art";
 import { battleFighters, battleAvatars } from "@/game/podium/battle-art";
+import { gameTheme } from '@/game/podium/design-system';
+import { IllustratedFrame } from './illustrated-frame';
 
 export const palette = {
-  ink: "#493044",
-  cream: "#fff0d2",
-  muted: "#86624e",
-  gold: "#ffd16e",
-  violet: "#ac88bd",
+  ink: gameTheme.colors.ink,
+  cream: gameTheme.colors.cream,
+  muted: gameTheme.colors.muted,
+  gold: gameTheme.colors.gold,
+  violet: gameTheme.colors.purple,
 };
 export const Fighter = memo(function Fighter({ hero, width = 180, height = 240, flip = false, avatar = false }: {
   hero: HeroId;
@@ -42,7 +44,7 @@ export function Icon({ name, size = 30 }: { name: string; size?: number }) {
   if (failedSource === source && (name === "back" || name === "next")) {
     return <Text style={{ fontSize: size, color: palette.ink }}>{name === "back" ? "‹" : "›"}</Text>;
   }
-  return <Image source={source} onError={() => setFailedSource(source)} accessible={false} resizeMode="contain" style={{ width: size, height: size, transform: name === "next" ? [{ scaleX: -1 }] : undefined }} />;
+  return <Image source={source} loading="eager" onError={() => setFailedSource(source)} accessible={false} resizeMode="contain" style={{ width: size, height: size, transform: name === "next" ? [{ scaleX: -1 }] : undefined }} />;
 }
 export function UtilityButton({ icon, label, onPress, disabled, style }: { icon: string; label: string; onPress: () => void; disabled?: boolean; style?: StyleProp<ViewStyle> }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} onPress={onPress} disabled={disabled} style={[ui.utility, disabled && ui.disabled, style]}>
@@ -91,17 +93,17 @@ export function Button({
         compact && { minHeight: 48, paddingVertical: 6, paddingHorizontal: 12 },
         secondary && ui.secondary,
         tone && ui.artworkButton,
-        disabled && !tone && ui.disabled,
+        disabled && ui.disabled,
         focused && ui.focused,
         pressed && ui.pressed,
         style,
       ]}
     >
-      {tone ? <KitActionFace tone={tone} /> : <SkinSurface kind={secondary || disabled ? "panel-cream" : "button-gold"} corner={compact ? 13 : 18} />}
-      {icon ? <Icon name={icon} size={compact ? 24 : 30} /> : null}
-      <Text style={[ui.buttonText, compact && { fontSize: 14 }, disabled && !tone && { color: "#866f69" }, tone && tone !== "gold" && ui.lightButtonText]}>
-        {children}
-      </Text>
+      {({pressed}) => <>
+        <KitActionFace tone={disabled ? 'gray' : tone ?? (secondary ? 'blue' : 'gold')} pressed={pressed} />
+        {icon ? <Icon name={icon} size={compact ? 24 : 30} /> : null}
+        <Text style={[ui.buttonText, compact && { fontSize: 14 }, (disabled || (tone ? tone !== 'gold' : secondary)) && ui.lightButtonText]}>{children}</Text>
+      </>}
     </Pressable>
   );
 }
@@ -122,6 +124,19 @@ export function Panel({
       <View style={[ui.panelContent, compact && { padding: 16, gap: 8 }, contentStyle]}>{children}</View>
     </View>
   );
+}
+export function GameScreenHeader({ title, onBack, compact = false, inset = true }: {
+  title: string; onBack: () => void; compact?: boolean; inset?: boolean;
+}) {
+  return <View style={[ui.heading, compact && ui.headingCompact, !inset && ui.headingFlush]}>
+    <View style={[ui.headingBack, { left: inset ? 20 : 0, top: inset ? compact ? 6 : 12 : 0 }]}>
+      <UtilityButton icon="back" onPress={onBack} label="Back" />
+    </View>
+    <View style={[ui.headingPlate, compact && ui.headingPlateCompact]}>
+      <IllustratedFrame kind="name-plate" corner={14} />
+      <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} maxFontSizeMultiplier={1.3} style={[ui.headingText, compact && ui.headingTextCompact]}>{title}</Text>
+    </View>
+  </View>;
 }
 export function Screen({
   title,
@@ -146,12 +161,7 @@ export function Screen({
       />
       <View style={[StyleSheet.absoluteFill, ui.scrim, scrimColor && { backgroundColor: scrimColor }]} />
       <SafeAreaView style={ui.safe}>
-        <View style={[ui.heading, wide && height < 500 && { paddingVertical: 6 }]}>
-          <UtilityButton icon="back" onPress={onBack} label="Back" />
-          <Text accessibilityRole="header" style={ui.headingText}>
-            {title}
-          </Text>
-        </View>
+        <GameScreenHeader title={title} onBack={onBack} compact={wide && height < 500} />
         <View style={ui.content}>
           {children}
         </View>
@@ -164,23 +174,28 @@ const ui = StyleSheet.create({
   scrim: { backgroundColor: "#33243f55" },
   safe: { flex: 1 },
   heading: {
-    flexDirection: "row",
+    height: 72,
     alignItems: "center",
-    gap: 16,
-    paddingHorizontal: 20,
-    paddingVertical: 12,
+    justifyContent: "center",
   },
+  headingCompact: { height: 60 },
+  headingFlush: { height: 48 },
+  headingBack: { position: "absolute" },
+  headingPlate: { width: "42%", maxWidth: 380, minWidth: 260, height: 48, paddingHorizontal: 20, alignItems: "center", justifyContent: "center" },
+  headingPlateCompact: { height: 44, maxWidth: 320 },
   headingText: {
-    color: "#fff0d2",
+    color: gameTheme.colors.cream,
     fontSize: 24,
     fontWeight: "900",
     textShadowColor: "#493044",
-    textShadowOffset: { width: 2, height: 3 },
-    textShadowRadius: 2,
-    flex: 1,
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 1,
+    textAlign: "center",
+    textTransform: "uppercase",
   },
+  headingTextCompact: { fontSize: 22 },
   back: { width: 48, minHeight: 48, paddingHorizontal: 6, gap: 0 },
-  utility: { width: 48, height: 48, minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center", backgroundColor: "#f5dba8", borderRadius: 11 },
+  utility: { width: 48, height: 48, minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center", backgroundColor: "transparent", borderRadius: 11 },
   content: { flex: 1, minHeight: 0, paddingHorizontal: 16, paddingBottom: 12, gap: 10, width: "100%", maxWidth: 1200, alignSelf: "center" },
   panel: {
     backgroundColor: "transparent",
@@ -192,7 +207,7 @@ const ui = StyleSheet.create({
     minHeight: 54,
     borderRadius: 13,
     borderWidth: 0,
-    backgroundColor: "#ffd16e",
+    backgroundColor: "transparent",
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
@@ -208,10 +223,10 @@ const ui = StyleSheet.create({
     flexShrink: 1,
     textAlign: "center",
   },
-  secondary: { backgroundColor: "#fff0d2" },
+  secondary: { backgroundColor: "transparent" },
   lightButtonText: { color: "#fff9e7", textShadowColor: "#26182c", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 },
-  artworkButton: { backgroundColor: "transparent", borderRadius: 0, overflow: "visible" },
-  pressed: { transform: [{ translateY: 3 }], opacity: 0.9 },
+  artworkButton: { backgroundColor: "transparent", borderRadius: 24, overflow: "visible" },
+  pressed: { transform: [{ translateY: 2 }, { scale: 0.97 }], opacity: 0.95 },
   disabled: { opacity: 0.7 },
   focused: { outlineColor: "#754386", outlineWidth: 2, outlineOffset: 1, outlineStyle: "solid" },
 });

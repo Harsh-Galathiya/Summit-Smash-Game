@@ -1,0 +1,242 @@
+{
+  "reference": "Summit Smash Cartoon UI Kit.png",
+  "date": "2026-12-06",
+  "method": "Independent high-resolution images generated with built-in image_gen; no kit-sheet cropping",
+  "assets": [
+    {
+      "name": "panel-cream",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Reference image is STYLE REFERENCE ONLY. Generate ONE standalone high-resolution UI component for the Summit Smash mobile game: a wide warm cream content panel with chunky softly rounded corners, sculpted honey-gold bevel, restrained dark cocoa outline and soft contact shadow. Soft 2.5D Cartoon matching reference. Blank smooth cream interior occupying 85% of area, straight horizontal and vertical edges suitable for nine-slice scaling. Front orthographic view, aspect ratio 3:2, centered with minimal transparent margin. Lighting from top left. Genuine transparent outside, opaque cream inside. NO text, icons, ribbons, buttons, characters, environment, checkerboard, watermark. This is one component, not a kit sheet."
+    },
+    {
+      "name": "button-gold",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent high resolution mobile game UI asset: a wide amber orange PRIMARY ACTION BUTTON background, ratio 4:1, chunky rounded rectangle, warm orange base and sunny amber face, cocoa outline, soft beveled highlights, absolutely blank without text or icon. Match the attached Summit Smash kit exactly in soft 2.5D Cartoon illustration technique, semi-matte sculpted finish, smooth controlled gradients, moderately rounded corners and consistent top-left lighting. Front orthographic view, axis aligned straight edges suitable for nine-slicing. Tight centered composition with small transparent padding. Genuine alpha transparent outside, opaque face inside. No characters, environments, words, symbols, watermark, checkerboard or sheet. Reference is style only."
+    },
+    {
+      "name": "button-blue",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent high resolution mobile game UI asset: a wide sky blue SECONDARY ACTION BUTTON background, ratio 4:1, chunky rounded rectangle, blue base and cyan blue face, cocoa outline, soft beveled highlights, absolutely blank without text or icon. Match the attached Summit Smash kit exactly in soft 2.5D Cartoon illustration technique, semi-matte sculpted finish, smooth controlled gradients, moderately rounded corners and consistent top-left lighting. Front orthographic view, axis aligned straight edges suitable for nine-slicing. Tight centered composition with small transparent padding. Genuine alpha transparent outside, opaque face inside. No characters, environments, words, symbols, watermark, checkerboard or sheet. Reference is style only."
+    },
+    {
+      "name": "button-green",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent high resolution mobile game UI asset: a wide lime green SUCCESS ACTION BUTTON background, ratio 4:1, chunky rounded rectangle, forest green base and lime face, cocoa outline, soft beveled highlights, absolutely blank without text or icon. Match the attached Summit Smash kit exactly in soft 2.5D Cartoon illustration technique, semi-matte sculpted finish, smooth controlled gradients, moderately rounded corners and consistent top-left lighting. Front orthographic view, axis aligned straight edges suitable for nine-slicing. Tight centered composition with small transparent padding. Genuine alpha transparent outside, opaque face inside. No characters, environments, words, symbols, watermark, checkerboard or sheet. Reference is style only."
+    },
+    {
+      "name": "button-red",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent high resolution mobile game UI asset: a wide coral red CANCEL ACTION BUTTON background, ratio 4:1, chunky rounded rectangle, burgundy base and coral face, cocoa outline, soft beveled highlights, absolutely blank without text or icon. Match the attached Summit Smash kit exactly in soft 2.5D Cartoon illustration technique, semi-matte sculpted finish, smooth controlled gradients, moderately rounded corners and consistent top-left lighting. Front orthographic view, axis aligned straight edges suitable for nine-slicing. Tight centered composition with small transparent padding. Genuine alpha transparent outside, opaque face inside. No characters, environments, words, symbols, watermark, checkerboard or sheet. Reference is style only."
+    },
+    {
+      "name": "button-purple",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent high resolution mobile game UI asset: a wide grape purple PREMIUM ACTION BUTTON background, ratio 4:1, chunky rounded rectangle, deep plum base and violet face, cocoa outline, soft beveled highlights, absolutely blank without text or icon. Match the attached Summit Smash kit exactly in soft 2.5D Cartoon illustration technique, semi-matte sculpted finish, smooth controlled gradients, moderately rounded corners and consistent top-left lighting. Front orthographic view, axis aligned straight edges suitable for nine-slicing. Tight centered composition with small transparent padding. Genuine alpha transparent outside, opaque face inside. No characters, environments, words, symbols, watermark, checkerboard or sheet. Reference is style only."
+    },
+    {
+      "name": "button-gray",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent high resolution mobile game UI asset: a wide neutral gray DISABLED ACTION BUTTON background, ratio 4:1, chunky rounded rectangle, charcoal base and muted gray face, cocoa outline, subtle beveled highlights, absolutely blank without text or icon. Match the attached Summit Smash kit exactly in soft 2.5D Cartoon illustration technique, semi-matte sculpted finish, smooth controlled gradients, moderately rounded corners and consistent top-left lighting. Front orthographic view, axis aligned straight edges suitable for nine-slicing. Tight centered composition with small transparent padding. Genuine alpha transparent outside, opaque face inside. No characters, environments, words, symbols, watermark, checkerboard or sheet. Reference is style only."
+    },
+    {
+      "name": "panel-purple",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Reference image is style only. Generate ONE independent high-resolution asset for a mobile arcade game: a wide horizontal blank grape-purple inset UI panel, 3:1 ratio, softly rounded rectangle, muted plum rim, violet bevel and deep purple smooth face; no header or contents. Soft 2.5D Cartoon matching reference, semi-matte polished surfaces, cocoa outlines, controlled shading and soft contact shadow. Consistent top-left lighting. Front orthographic view unless specified, clean axis-aligned edges, minimal transparent margin. Genuine alpha transparency, no checkerboard. No letters, numbers, characters, embedded labels, watermark, kit sheet or background decoration."
+    },
+    {
+      "name": "frame-card",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Reference image is style only. Generate ONE independent high-resolution asset for a mobile arcade game: one empty portrait oriented collectible card FRAME, 3:4 ratio, thick cream and amber beveled border, purple top tab, transparent empty center window and transparent outside, no silhouette, stars, text or decorations. Soft 2.5D Cartoon matching reference, semi-matte polished surfaces, cocoa outlines, controlled shading and soft contact shadow. Consistent top-left lighting. Front orthographic view unless specified, clean axis-aligned edges, minimal transparent margin. Genuine alpha transparency, no checkerboard. No letters, numbers, characters, embedded labels, watermark, kit sheet or background decoration."
+    },
+    {
+      "name": "frame-selected",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Reference image is style only. Generate ONE independent high-resolution asset for a mobile arcade game: one empty portrait oriented SELECTED collectible card FRAME, 3:4 ratio, thick amber and sunny yellow beveled border, amber top tab, small restrained edge glow, transparent center window and transparent outside, no silhouettes, stars or text. Soft 2.5D Cartoon matching reference, semi-matte polished surfaces, cocoa outlines, controlled shading and soft contact shadow. Consistent top-left lighting. Front orthographic view unless specified, clean axis-aligned edges, minimal transparent margin. Genuine alpha transparency, no checkerboard. No letters, numbers, characters, embedded labels, watermark, kit sheet or background decoration."
+    },
+    {
+      "name": "utility",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Reference image is style only. Generate ONE independent high-resolution asset for a mobile arcade game: one blank square golden cream utility button, 1:1 ratio, rounded corners, orange sidewall, warm cream face, no icon. Soft 2.5D Cartoon matching reference, semi-matte polished surfaces, cocoa outlines, controlled shading and soft contact shadow. Consistent top-left lighting. Front orthographic view unless specified, clean axis-aligned edges, minimal transparent margin. Genuine alpha transparency, no checkerboard. No letters, numbers, characters, embedded labels, watermark, kit sheet or background decoration."
+    },
+    {
+      "name": "wallet",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Reference image is style only. Generate ONE independent high-resolution asset for a mobile arcade game: one wide horizontal wallet counter background, 4:1 ratio, cocoa brown inset face, cream-gold moderately thick bevel and softly rounded ends, no coin icon or number. Soft 2.5D Cartoon matching reference, semi-matte polished surfaces, cocoa outlines, controlled shading and soft contact shadow. Consistent top-left lighting. Front orthographic view unless specified, clean axis-aligned edges, minimal transparent margin. Genuine alpha transparency, no checkerboard. No letters, numbers, characters, embedded labels, watermark, kit sheet or background decoration."
+    },
+    {
+      "name": "platform",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Reference image is style only. Generate ONE independent high-resolution asset for a mobile arcade game: one low wide oval fighter podium, 3:1 ratio, honey-gold top edge, lavender stone top and deep purple sidewall, front three-quarter game view, empty without any character. Soft 2.5D Cartoon matching reference, semi-matte polished surfaces, cocoa outlines, controlled shading and soft contact shadow. Consistent top-left lighting. Front orthographic view unless specified, clean axis-aligned edges, minimal transparent margin. Genuine alpha transparency, no checkerboard. No letters, numbers, characters, embedded labels, watermark, kit sheet or background decoration."
+    },
+    {
+      "name": "progress-track",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Reference image is style only. Generate ONE independent high-resolution asset for a mobile arcade game: one empty horizontal progress bar TRACK, 6:1 ratio, cocoa dark inset interior, cream gold bevel and rounded ends, no fill or text. Soft 2.5D Cartoon matching reference, semi-matte polished surfaces, cocoa outlines, controlled shading and soft contact shadow. Consistent top-left lighting. Front orthographic view unless specified, clean axis-aligned edges, minimal transparent margin. Genuine alpha transparency, no checkerboard. No letters, numbers, characters, embedded labels, watermark, kit sheet or background decoration."
+    },
+    {
+      "name": "progress-fill",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Reference image is style only. Generate ONE independent high-resolution asset for a mobile arcade game: one solid lime green horizontal progress bar FILL ONLY, 6:1 ratio, capsule ends, smooth dimensional sculpted highlight across upper edge, no frame, text or symbols. Soft 2.5D Cartoon matching reference, semi-matte polished surfaces, cocoa outlines, controlled shading and soft contact shadow. Consistent top-left lighting. Front orthographic view unless specified, clean axis-aligned edges, minimal transparent margin. Genuine alpha transparency, no checkerboard. No letters, numbers, characters, embedded labels, watermark, kit sheet or background decoration."
+    },
+    {
+      "name": "coin",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent high-resolution illustrated reward asset: one thick golden game coin with a simple embossed star, warm amber rim, three-quarter view. Match the attached reference kit soft 2.5D Cartoon game illustration style. Chunky rounded sculpted form, cocoa outline, clean semi-matte surface, vibrant balanced colors, directional top-left highlight, soft short contact shadow. Large centered object, tight square framing with modest padding, genuinely transparent background. No text, letters, numbers, coins with currency signs, character, scenery, watermark, checkerboard, UI card or kit sheet."
+    },
+    {
+      "name": "diamond",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent high-resolution illustrated reward asset: one large purple faceted diamond gem, chunky readable silhouette, violet and lilac facets. Match the attached reference kit soft 2.5D Cartoon game illustration style. Chunky rounded sculpted form, cocoa outline, clean semi-matte surface, vibrant balanced colors, directional top-left highlight, soft short contact shadow. Large centered object, tight square framing with modest padding, genuinely transparent background. No text, letters, numbers, coins with currency signs, character, scenery, watermark, checkerboard, UI card or kit sheet."
+    },
+    {
+      "name": "chest",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent high-resolution illustrated reward asset: one closed purple treasure chest with golden straps and latch, three-quarter front view. Match the attached reference kit soft 2.5D Cartoon game illustration style. Chunky rounded sculpted form, cocoa outline, clean semi-matte surface, vibrant balanced colors, directional top-left highlight, soft short contact shadow. Large centered object, tight square framing with modest padding, genuinely transparent background. No text, letters, numbers, coins with currency signs, character, scenery, watermark, checkerboard, UI card or kit sheet."
+    },
+    {
+      "name": "gift",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent high-resolution illustrated reward asset: one red wrapped daily gift box with a generous honey-gold ribbon and bow, three-quarter front view. Match the attached reference kit soft 2.5D Cartoon game illustration style. Chunky rounded sculpted form, cocoa outline, clean semi-matte surface, vibrant balanced colors, directional top-left highlight, soft short contact shadow. Large centered object, tight square framing with modest padding, genuinely transparent background. No text, letters, numbers, coins with currency signs, character, scenery, watermark, checkerboard, UI card or kit sheet."
+    },
+    {
+      "name": "trophy",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent high-resolution illustrated reward asset: one gold victory trophy with two curved handles and a small purple base. Match the attached reference kit soft 2.5D Cartoon game illustration style. Chunky rounded sculpted form, cocoa outline, clean semi-matte surface, vibrant balanced colors, directional top-left highlight, soft short contact shadow. Large centered object, tight square framing with modest padding, genuinely transparent background. No text, letters, numbers, coins with currency signs, character, scenery, watermark, checkerboard, UI card or kit sheet."
+    },
+    {
+      "name": "cup",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent high-resolution illustrated reward asset: one silver good-game trophy cup with gold star on its face and purple base. Match the attached reference kit soft 2.5D Cartoon game illustration style. Chunky rounded sculpted form, cocoa outline, clean semi-matte surface, vibrant balanced colors, directional top-left highlight, soft short contact shadow. Large centered object, tight square framing with modest padding, genuinely transparent background. No text, letters, numbers, coins with currency signs, character, scenery, watermark, checkerboard, UI card or kit sheet."
+    },
+    {
+      "name": "coin-stack",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent high-resolution illustrated reward asset: one compact pile of three stacks of golden coins with simple star embossing, three-quarter view. Match the attached reference kit soft 2.5D Cartoon game illustration style. Chunky rounded sculpted form, cocoa outline, clean semi-matte surface, vibrant balanced colors, directional top-left highlight, soft short contact shadow. Large centered object, tight square framing with modest padding, genuinely transparent background. No text, letters, numbers, coins with currency signs, character, scenery, watermark, checkerboard, UI card or kit sheet."
+    },
+    {
+      "name": "diamond-stack",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent high-resolution illustrated reward asset: one compact pile of three large faceted purple diamonds. Match the attached reference kit soft 2.5D Cartoon game illustration style. Chunky rounded sculpted form, cocoa outline, clean semi-matte surface, vibrant balanced colors, directional top-left highlight, soft short contact shadow. Large centered object, tight square framing with modest padding, genuinely transparent background. No text, letters, numbers, coins with currency signs, character, scenery, watermark, checkerboard, UI card or kit sheet."
+    },
+    {
+      "name": "tutorial-pull",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent illustrated game asset: a simple instructional diagram of an ivory cartoon fingertip pulling a golden aiming handle DOWN AND LEFT, with a broad curved amber arrow pointing down-left, purple dotted aiming arc toward upper right; no human figure. Match attached style reference: Soft 2.5D Cartoon, premium semi-matte surfaces, chunky sculpted edges, controlled highlights, cocoa outline and consistent upper-left light. Wide landscape tutorial composition, diagram must be simple and clear at 160px wide, absolutely no letters, words or numbers. Tight framing with transparent background, real alpha. No new fighters or character faces. No full screen, kit sheet, watermark or checkerboard."
+    },
+    {
+      "name": "tutorial-aim",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent illustrated game asset: a simple instructional diagram of a small cream chai cup on a golden dotted parabolic path arching OVER a soft lavender ridge toward a red target to the right, a tiny golden wind arrow pointing right; no human figure. Match attached style reference: Soft 2.5D Cartoon, premium semi-matte surfaces, chunky sculpted edges, controlled highlights, cocoa outline and consistent upper-left light. Wide landscape tutorial composition, diagram must be simple and clear at 160px wide, absolutely no letters, words or numbers. Tight framing with transparent background, real alpha. No new fighters or character faces. No full screen, kit sheet, watermark or checkerboard."
+    },
+    {
+      "name": "tutorial-release",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent illustrated game asset: a simple instructional diagram of an ivory fingertip lifting OFF an orange touch ring, a little cream chai cup flying up and right along an amber dotted arc; no human figure. Match attached style reference: Soft 2.5D Cartoon, premium semi-matte surfaces, chunky sculpted edges, controlled highlights, cocoa outline and consistent upper-left light. Wide landscape tutorial composition, diagram must be simple and clear at 160px wide, absolutely no letters, words or numbers. Tight framing with transparent background, real alpha. No new fighters or character faces. No full screen, kit sheet, watermark or checkerboard."
+    },
+    {
+      "name": "wordmark",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent illustrated game asset: the game title artwork with exact text SUMMIT SMASH on two bold playful lines, warm cream-to-amber rounded lettering with cocoa outline and purple dimensional shadow, smaller subtitle LEADER FIGHT in cream below on a purple ribbon, no characters, no extra words. Match attached style reference: Soft 2.5D Cartoon, premium semi-matte surfaces, chunky sculpted edges, controlled highlights, cocoa outline and consistent upper-left light. Wide landscape title composition. Tight framing with transparent background, real alpha. No new fighters or character faces. No full screen, kit sheet, watermark or checkerboard."
+    },
+    {
+      "name": "button-gold-pressed",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent UI asset: one blank wide amber orange action button in its PRESSED DOWN state, lowered shallow bevel, slightly darker orange face, softly rounded rectangle, 4:1 ratio. Match attached reference style, Soft 2.5D Cartoon, semi-matte polished shading, sculpted dimensional bevel, cocoa outline, consistent top-left lighting, front orthographic view. Tight centered composition, transparent background with REAL ALPHA. No text, no symbols, no scenery, no checkerboard, no watermark or kit sheet."
+    },
+    {
+      "name": "utility-pressed",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent UI asset: one blank square golden cream utility button in PRESSED DOWN state, shallow lowered orange bevel, no icon, 1:1. Match attached reference style, Soft 2.5D Cartoon, semi-matte polished shading, sculpted dimensional bevel, cocoa outline, consistent top-left lighting, front orthographic view. Tight centered composition, transparent background with REAL ALPHA. No text, no symbols, no scenery, no checkerboard, no watermark or kit sheet."
+    },
+    {
+      "name": "utility-disabled",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent UI asset: one blank square gray disabled utility button, muted gray face and charcoal sidewall, softly rounded corners, no icon, 1:1. Match attached reference style, Soft 2.5D Cartoon, semi-matte polished shading, sculpted dimensional bevel, cocoa outline, consistent top-left lighting, front orthographic view. Tight centered composition, transparent background with REAL ALPHA. No text, no symbols, no scenery, no checkerboard, no watermark or kit sheet."
+    },
+    {
+      "name": "toggle-on",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent UI asset: one game toggle switch in ON state, bright lime green capsule track with ivory sculpted knob at RIGHT, no text, 2:1 ratio. Match attached reference style, Soft 2.5D Cartoon, semi-matte polished shading, sculpted dimensional bevel, cocoa outline, consistent top-left lighting, front orthographic view. Tight centered composition, transparent background with REAL ALPHA. No text, no symbols, no scenery, no checkerboard, no watermark or kit sheet."
+    },
+    {
+      "name": "toggle-off",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE independent UI asset: one game toggle switch in OFF state, soft neutral gray capsule track with ivory sculpted knob at LEFT, no text, 2:1 ratio. Match attached reference style, Soft 2.5D Cartoon, semi-matte polished shading, sculpted dimensional bevel, cocoa outline, consistent top-left lighting, front orthographic view. Tight centered composition, transparent background with REAL ALPHA. No text, no symbols, no scenery, no checkerboard, no watermark or kit sheet."
+    },
+    {
+      "name": "icon-battle",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE high resolution mobile game utility icon: two crossed toy-like silver swords with warm golden handles. Style reference is the attached Summit Smash kit. Soft 2.5D Cartoon illustration, chunky simple readable silhouette, beveled sculpted depth, semi-matte finish, restrained cocoa outline, consistent top-left lighting. Must read clearly at 28px. Tight square canvas with minimal transparent padding. GENUINE ALPHA TRANSPARENCY. No button background, badge, disc, scenery, letters, labels, watermarks, checkerboard or other icons."
+    },
+    {
+      "name": "icon-fighters",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE high resolution mobile game utility icon: a pair of red cartoon boxing gloves. Style reference is the attached Summit Smash kit. Soft 2.5D Cartoon illustration, chunky simple readable silhouette, beveled sculpted depth, semi-matte finish, restrained cocoa outline, consistent top-left lighting. Must read clearly at 28px. Tight square canvas with minimal transparent padding. GENUINE ALPHA TRANSPARENCY. No button background, badge, disc, scenery, letters, labels, watermarks, checkerboard or other icons."
+    },
+    {
+      "name": "icon-arenas",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE high resolution mobile game utility icon: a small sandstone arena gateway with two bright red pennants. Style reference is the attached Summit Smash kit. Soft 2.5D Cartoon illustration, chunky simple readable silhouette, beveled sculpted depth, semi-matte finish, restrained cocoa outline, consistent top-left lighting. Must read clearly at 28px. Tight square canvas with minimal transparent padding. GENUINE ALPHA TRANSPARENCY. No button background, badge, disc, scenery, letters, labels, watermarks, checkerboard or other icons."
+    },
+    {
+      "name": "icon-settings",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE high resolution mobile game utility icon: one chunky ivory gear with orange inner shading. Style reference is the attached Summit Smash kit. Soft 2.5D Cartoon illustration, chunky simple readable silhouette, beveled sculpted depth, semi-matte finish, restrained cocoa outline, consistent top-left lighting. Must read clearly at 28px. Tight square canvas with minimal transparent padding. GENUINE ALPHA TRANSPARENCY. No button background, badge, disc, scenery, letters, labels, watermarks, checkerboard or other icons."
+    },
+    {
+      "name": "icon-pause",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE high resolution mobile game utility icon: two thick ivory vertical pause bars, small cocoa outline. Style reference is the attached Summit Smash kit. Soft 2.5D Cartoon illustration, chunky simple readable silhouette, beveled sculpted depth, semi-matte finish, restrained cocoa outline, consistent top-left lighting. Must read clearly at 28px. Tight square canvas with minimal transparent padding. GENUINE ALPHA TRANSPARENCY. No button background, badge, disc, scenery, letters, labels, watermarks, checkerboard or other icons."
+    },
+    {
+      "name": "icon-back",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE high resolution mobile game utility icon: one chunky ivory left arrow with cocoa outline. Style reference is the attached Summit Smash kit. Soft 2.5D Cartoon illustration, chunky simple readable silhouette, beveled sculpted depth, semi-matte finish, restrained cocoa outline, consistent top-left lighting. Must read clearly at 28px. Tight square canvas with minimal transparent padding. GENUINE ALPHA TRANSPARENCY. No button background, badge, disc, scenery, letters, labels, watermarks, checkerboard or other icons."
+    },
+    {
+      "name": "icon-close",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE high resolution mobile game utility icon: one chunky ivory X with cocoa outline, no surrounding button. Style reference is the attached Summit Smash kit. Soft 2.5D Cartoon illustration, chunky simple readable silhouette, beveled sculpted depth, semi-matte finish, restrained cocoa outline, consistent top-left lighting. Must read clearly at 28px. Tight square canvas with minimal transparent padding. GENUINE ALPHA TRANSPARENCY. No button background, badge, disc, scenery, letters, labels, watermarks, checkerboard or other icons."
+    },
+    {
+      "name": "icon-replay",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE high resolution mobile game utility icon: one chunky ivory curved circular replay arrow with cocoa outline. Style reference is the attached Summit Smash kit. Soft 2.5D Cartoon illustration, chunky simple readable silhouette, beveled sculpted depth, semi-matte finish, restrained cocoa outline, consistent top-left lighting. Must read clearly at 28px. Tight square canvas with minimal transparent padding. GENUINE ALPHA TRANSPARENCY. No button background, badge, disc, scenery, letters, labels, watermarks, checkerboard or other icons."
+    },
+    {
+      "name": "icon-home",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE high resolution mobile game utility icon: one ivory little house with golden roof and dark doorway. Style reference is the attached Summit Smash kit. Soft 2.5D Cartoon illustration, chunky simple readable silhouette, beveled sculpted depth, semi-matte finish, restrained cocoa outline, consistent top-left lighting. Must read clearly at 28px. Tight square canvas with minimal transparent padding. GENUINE ALPHA TRANSPARENCY. No button background, badge, disc, scenery, letters, labels, watermarks, checkerboard or other icons."
+    },
+    {
+      "name": "icon-help",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE high resolution mobile game utility icon: one chunky ivory question mark with cocoa outline. Style reference is the attached Summit Smash kit. Soft 2.5D Cartoon illustration, chunky simple readable silhouette, beveled sculpted depth, semi-matte finish, restrained cocoa outline, consistent top-left lighting. Must read clearly at 28px. Tight square canvas with minimal transparent padding. GENUINE ALPHA TRANSPARENCY. No button background, badge, disc, scenery, letters, labels, watermarks, checkerboard or other icons."
+    },
+    {
+      "name": "icon-shop",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE high resolution mobile game utility icon: one tiny shopfront with golden striped awning and purple door. Style reference is the attached Summit Smash kit. Soft 2.5D Cartoon illustration, chunky simple readable silhouette, beveled sculpted depth, semi-matte finish, restrained cocoa outline, consistent top-left lighting. Must read clearly at 28px. Tight square canvas with minimal transparent padding. GENUINE ALPHA TRANSPARENCY. No button background, badge, disc, scenery, letters, labels, watermarks, checkerboard or other icons."
+    },
+    {
+      "name": "icon-check",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE high resolution mobile game utility icon: one bold ivory checkmark with cocoa outline. Style reference is the attached Summit Smash kit. Soft 2.5D Cartoon illustration, chunky simple readable silhouette, beveled sculpted depth, semi-matte finish, restrained cocoa outline, consistent top-left lighting. Must read clearly at 28px. Tight square canvas with minimal transparent padding. GENUINE ALPHA TRANSPARENCY. No button background, badge, disc, scenery, letters, labels, watermarks, checkerboard or other icons."
+    },
+    {
+      "name": "icon-wind",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE high resolution mobile game utility icon: one chunky golden horizontal wind arrow pointing right, with two small breeze strokes. Style reference is the attached Summit Smash kit. Soft 2.5D Cartoon illustration, chunky simple readable silhouette, beveled sculpted depth, semi-matte finish, restrained cocoa outline, consistent top-left lighting. Must read clearly at 28px. Tight square canvas with minimal transparent padding. GENUINE ALPHA TRANSPARENCY. No button background, badge, disc, scenery, letters, labels, watermarks, checkerboard or other icons."
+    },
+    {
+      "name": "icon-lock",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE high resolution mobile game utility icon: one closed golden padlock with silver shackle. Style reference is the attached Summit Smash kit. Soft 2.5D Cartoon illustration, chunky simple readable silhouette, beveled sculpted depth, semi-matte finish, restrained cocoa outline, consistent top-left lighting. Must read clearly at 28px. Tight square canvas with minimal transparent padding. GENUINE ALPHA TRANSPARENCY. No button background, badge, disc, scenery, letters, labels, watermarks, checkerboard or other icons."
+    },
+    {
+      "name": "icon-chevron",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Generate ONE high resolution mobile game utility icon: one chunky golden right-pointing chevron with cocoa outline. Style reference is the attached Summit Smash kit. Soft 2.5D Cartoon illustration, chunky simple readable silhouette, beveled sculpted depth, semi-matte finish, restrained cocoa outline, consistent top-left lighting. Must read clearly at 28px. Tight square canvas with minimal transparent padding. GENUINE ALPHA TRANSPARENCY. No button background, badge, disc, scenery, letters, labels, watermarks, checkerboard or other icons."
+    }
+  ]
+}

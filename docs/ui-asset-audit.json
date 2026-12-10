@@ -1,0 +1,1696 @@
+{
+  "created": "2026-12-06",
+  "assets": [
+    {
+      "path": "assets/podium/shop/coin-pack.webp",
+      "consumers": [
+        "src/app/shop.tsx"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "src/app/shop.tsx"
+      ],
+      "replacement": "assets/ui/ centralized registry"
+    },
+    {
+      "path": "assets/podium/shop/diamond-pack.webp",
+      "consumers": [
+        "src/app/shop.tsx"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "src/app/shop.tsx"
+      ],
+      "replacement": "assets/ui/ centralized registry"
+    },
+    {
+      "path": "assets/fonts/Baloo2.ttf",
+      "consumers": [
+        "src/app/_layout.tsx"
+      ],
+      "action": "KEEP",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Retained; protected hash verified",
+      "purpose": "Typography",
+      "screens": [
+        "src/app/_layout.tsx"
+      ],
+      "replacement": "assets/fonts/Baloo2.ttf"
+    },
+    {
+      "path": "assets/podium/lobby/sandstone-modal-frame.webp",
+      "consumers": [
+        "src/components/game/game-popup.tsx"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "src/components/game/game-popup.tsx"
+      ],
+      "replacement": "assets/ui/panels/panel-cream.webp + panel-purple.webp"
+    },
+    {
+      "path": "assets/branding/summit-svg-faceoff.webp",
+      "consumers": [
+        "src/components/game/launch-splash.tsx"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "src/components/game/launch-splash.tsx"
+      ],
+      "replacement": "assets/ui/branding/wordmark.webp + retained original arena and fighters"
+    },
+    {
+      "path": "assets/branding/wordmark.webp",
+      "consumers": [
+        "src/components/game/launch-splash.tsx"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "src/components/game/launch-splash.tsx"
+      ],
+      "replacement": "assets/ui/branding/wordmark.webp + retained original arena and fighters"
+    },
+    {
+      "path": "assets/podium/battle/fighter-chai.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "KEEP",
+      "style": "Original geometric character",
+      "status": "Retained; protected hash verified",
+      "purpose": "Original fighter / portrait",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/battle/fighter-chai.webp"
+    },
+    {
+      "path": "assets/podium/battle/fighter-rival.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "KEEP",
+      "style": "Original geometric character",
+      "status": "Retained; protected hash verified",
+      "purpose": "Original fighter / portrait",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/battle/fighter-rival.webp"
+    },
+    {
+      "path": "assets/podium/shop/fighter-scout.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "KEEP",
+      "style": "Original geometric character",
+      "status": "Retained; protected hash verified",
+      "purpose": "Original fighter / portrait",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/shop/fighter-scout.webp"
+    },
+    {
+      "path": "assets/podium/battle/terrain-global.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REMOVE",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Removed at user request: replaced by supplied palace artwork",
+      "purpose": "Collision-aligned terrain",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/battle/terrain-global.webp"
+    },
+    {
+      "path": "assets/podium/battle/terrain-dunes.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REMOVE",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Removed at user request: replaced by supplied palace artwork",
+      "purpose": "Collision-aligned terrain",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/battle/terrain-dunes.webp"
+    },
+    {
+      "path": "assets/podium/battle/terrain-pines.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REMOVE",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Removed at user request: replaced by supplied palace artwork",
+      "purpose": "Collision-aligned terrain",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/battle/terrain-pines.webp"
+    },
+    {
+      "path": "assets/podium/battle/terrain-palace.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "KEEP",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Retained; protected hash verified",
+      "purpose": "Collision-aligned terrain",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/battle/terrain-palace.webp"
+    },
+    {
+      "path": "assets/podium/battle/terrain-coast.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REMOVE",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Removed at user request: replaced by supplied palace artwork",
+      "purpose": "Collision-aligned terrain",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/battle/terrain-coast.webp"
+    },
+    {
+      "path": "assets/podium/battle/cup.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Retired from app; retained source",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/ centralized registry"
+    },
+    {
+      "path": "assets/podium/battle/pause-crest.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/ centralized registry"
+    },
+    {
+      "path": "assets/podium/battle/illustrated-global.jpg",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REMOVE",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Removed at user request: replaced by supplied palace artwork",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/battle/illustrated-global.jpg"
+    },
+    {
+      "path": "assets/podium/battle/illustrated-dunes.jpg",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REMOVE",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Removed at user request: replaced by supplied palace artwork",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/battle/illustrated-dunes.jpg"
+    },
+    {
+      "path": "assets/podium/battle/illustrated-pines.jpg",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REMOVE",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Removed at user request: replaced by supplied palace artwork",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/battle/illustrated-pines.jpg"
+    },
+    {
+      "path": "assets/podium/battle/illustrated-palace.jpg",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REMOVE",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Removed at user request: replaced by supplied palace artwork",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/battle/illustrated-palace.jpg"
+    },
+    {
+      "path": "assets/podium/battle/illustrated-coast.jpg",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REMOVE",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Removed at user request: replaced by supplied palace artwork",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/battle/illustrated-coast.jpg"
+    },
+    {
+      "path": "assets/podium/battle/hud-player.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/ centralized registry"
+    },
+    {
+      "path": "assets/podium/battle/hud-cpu.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/ centralized registry"
+    },
+    {
+      "path": "assets/podium/battle/hud-turn.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/ centralized registry"
+    },
+    {
+      "path": "assets/podium/battle/hud-adjust.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/ centralized registry"
+    },
+    {
+      "path": "assets/podium/battle/hud-throw.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/ centralized registry"
+    },
+    {
+      "path": "assets/podium/battle/avatar-chai.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "KEEP",
+      "style": "Original geometric character",
+      "status": "Retained; protected hash verified",
+      "purpose": "Original fighter / portrait",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/battle/avatar-chai.webp"
+    },
+    {
+      "path": "assets/podium/battle/avatar-rival.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "KEEP",
+      "style": "Original geometric character",
+      "status": "Retained; protected hash verified",
+      "purpose": "Original fighter / portrait",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/battle/avatar-rival.webp"
+    },
+    {
+      "path": "assets/podium/shop/avatar-scout.webp",
+      "consumers": [
+        "src/game/podium/battle-art.ts"
+      ],
+      "action": "KEEP",
+      "style": "Original geometric character",
+      "status": "Retained; protected hash verified",
+      "purpose": "Original fighter / portrait",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/podium/shop/avatar-scout.webp"
+    },
+    {
+      "path": "assets/podium/ui-final/location-normal-00.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-normal-01.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-normal-02.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-normal-10.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-normal-11.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-normal-12.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-normal-20.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-normal-21.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-normal-22.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-selected-00.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-selected-01.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-selected-02.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-selected-10.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-selected-11.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-selected-12.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-selected-20.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-selected-21.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/location-selected-22.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/utility-normal.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/utility-pressed.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/utility-disabled.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/status-frame.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/result-victory.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/ui-final/result-good-game.webp",
+      "consumers": [
+        "src/game/podium/final-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/, cards/ and rewards/"
+    },
+    {
+      "path": "assets/podium/outfits/chai-royal.webp",
+      "consumers": [
+        "src/game/podium/lobby-outfits.ts"
+      ],
+      "action": "KEEP",
+      "style": "Original geometric character",
+      "status": "Retained; protected hash verified",
+      "purpose": "Original outfit artwork",
+      "screens": [
+        "src/game/podium/lobby-outfits.ts"
+      ],
+      "replacement": "assets/podium/outfits/chai-royal.webp"
+    },
+    {
+      "path": "assets/podium/outfits/chai-jade.webp",
+      "consumers": [
+        "src/game/podium/lobby-outfits.ts"
+      ],
+      "action": "KEEP",
+      "style": "Original geometric character",
+      "status": "Retained; protected hash verified",
+      "purpose": "Original outfit artwork",
+      "screens": [
+        "src/game/podium/lobby-outfits.ts"
+      ],
+      "replacement": "assets/podium/outfits/chai-jade.webp"
+    },
+    {
+      "path": "assets/podium/outfits/chai-midnight.webp",
+      "consumers": [
+        "src/game/podium/lobby-outfits.ts"
+      ],
+      "action": "KEEP",
+      "style": "Original geometric character",
+      "status": "Retained; protected hash verified",
+      "purpose": "Original outfit artwork",
+      "screens": [
+        "src/game/podium/lobby-outfits.ts"
+      ],
+      "replacement": "assets/podium/outfits/chai-midnight.webp"
+    },
+    {
+      "path": "assets/podium/outfits/rival-royal.webp",
+      "consumers": [
+        "src/game/podium/lobby-outfits.ts"
+      ],
+      "action": "KEEP",
+      "style": "Original geometric character",
+      "status": "Retained; protected hash verified",
+      "purpose": "Original outfit artwork",
+      "screens": [
+        "src/game/podium/lobby-outfits.ts"
+      ],
+      "replacement": "assets/podium/outfits/rival-royal.webp"
+    },
+    {
+      "path": "assets/podium/outfits/rival-jade.webp",
+      "consumers": [
+        "src/game/podium/lobby-outfits.ts"
+      ],
+      "action": "KEEP",
+      "style": "Original geometric character",
+      "status": "Retained; protected hash verified",
+      "purpose": "Original outfit artwork",
+      "screens": [
+        "src/game/podium/lobby-outfits.ts"
+      ],
+      "replacement": "assets/podium/outfits/rival-jade.webp"
+    },
+    {
+      "path": "assets/podium/outfits/rival-midnight.webp",
+      "consumers": [
+        "src/game/podium/lobby-outfits.ts"
+      ],
+      "action": "KEEP",
+      "style": "Original geometric character",
+      "status": "Retained; protected hash verified",
+      "purpose": "Original outfit artwork",
+      "screens": [
+        "src/game/podium/lobby-outfits.ts"
+      ],
+      "replacement": "assets/podium/outfits/rival-midnight.webp"
+    },
+    {
+      "path": "assets/podium/lobby/summit-fighter-platform.webp",
+      "consumers": [
+        "src/game/podium/menu-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "Original fighter / portrait",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/cards/ and panels/"
+    },
+    {
+      "path": "assets/podium/lobby/summit-cream-shortcut.webp",
+      "consumers": [
+        "src/game/podium/menu-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/cards/ and panels/"
+    },
+    {
+      "path": "assets/podium/lobby/summit-cream-match.webp",
+      "consumers": [
+        "src/game/podium/menu-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/cards/ and panels/"
+    },
+    {
+      "path": "assets/podium/lobby/summit-profile-parchment.webp",
+      "consumers": [
+        "src/game/podium/menu-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/cards/ and panels/"
+    },
+    {
+      "path": "assets/podium/lobby/summit-gift-parchment.webp",
+      "consumers": [
+        "src/game/podium/menu-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/cards/ and panels/"
+    },
+    {
+      "path": "assets/podium/lobby/summit-weekly-chest.webp",
+      "consumers": [
+        "src/game/podium/menu-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/cards/ and panels/"
+    },
+    {
+      "path": "assets/podium/lobby/fighter-showcase.webp",
+      "consumers": [
+        "src/game/podium/menu-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "Original fighter / portrait",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/cards/ and panels/"
+    },
+    {
+      "path": "assets/podium/lobby/fighter-roster-frame.webp",
+      "consumers": [
+        "src/game/podium/menu-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "Original fighter / portrait",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/cards/ and panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/tutorial-pull.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/ui-polish/tutorial-aim.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/ui-polish/tutorial-release.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/mobile/icon-battle.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/mobile/icon-fighters.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/mobile/icon-arenas.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/mobile/icon-settings.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/mobile/icon-pause.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/mobile/icon-back.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/mobile/icon-close.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/mobile/icon-replay.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/mobile/icon-home.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/mobile/icon-help.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/mobile/icon-gift.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/mobile/badge-coin.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/mobile/badge-gem.webp",
+      "consumers": [
+        "src/game/podium/mobile-art.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/icons/, rewards/ and tutorial/"
+    },
+    {
+      "path": "assets/podium/ui-polish/button-gold-00.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/button-gold-01.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/button-gold-02.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/button-gold-10.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/button-gold-11.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/button-gold-12.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/button-gold-20.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/button-gold-21.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/button-gold-22.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/panel-cream-00.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/panel-cream-01.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/panel-cream-02.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/panel-cream-10.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/panel-cream-11.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/panel-cream-12.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/panel-cream-20.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/panel-cream-21.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    },
+    {
+      "path": "assets/podium/ui-polish/panel-cream-22.webp",
+      "consumers": [
+        "src/game/podium/ui-skins.ts"
+      ],
+      "action": "REDESIGN",
+      "style": "Legacy illustrated UI / environment",
+      "status": "Replacement integrated and verified; old file removed",
+      "purpose": "UI decoration / illustration",
+      "screens": [
+        "Shared across home, selection, battle, shop and popup screens"
+      ],
+      "replacement": "assets/ui/buttons/ + assets/ui/panels/"
+    }
+  ],
+  "inlineSvg": [
+    "lobby-artwork.tsx",
+    "lobby-button-face.tsx",
+    "kit-action-face.tsx"
+  ],
+  "preserved": [
+    {
+      "path": "assets/podium/battle/avatar-chai.webp",
+      "sha256": "9bcadb5c9eb7a9500abef23042f762800d57e07949b226c551d9efacd8875cb2"
+    },
+    {
+      "path": "assets/podium/battle/avatar-chai@2x.webp",
+      "sha256": "aa289bb2178c35c69f681c2e205b0e8feaecc2c6e4b780a6bbf253da6e87a8f8"
+    },
+    {
+      "path": "assets/podium/battle/avatar-chai@3x.webp",
+      "sha256": "03acfe93df84bb643ce82232e3050555ee0e02f9e93ddd625235190dda17a110"
+    },
+    {
+      "path": "assets/podium/battle/avatar-rival.webp",
+      "sha256": "ae56ea55ac24ae6c6f336992f6ff7bb082dd5e0d7d763d32cecf5ce5858a1750"
+    },
+    {
+      "path": "assets/podium/battle/avatar-rival@2x.webp",
+      "sha256": "bcc2d76fdfa3e06042165d578b5ff18c37c70431d7b808b9ed342a4da528b609"
+    },
+    {
+      "path": "assets/podium/battle/avatar-rival@3x.webp",
+      "sha256": "03f23a92e80bcba5ba47d74d19ad8674c1fbf8b826968fc23a597fe0adf4eb50"
+    },
+    {
+      "path": "assets/podium/battle/fighter-chai.webp",
+      "sha256": "45464f3d37e664eed2abbe2fed495d90f9af00b2da4cd8d7dd2e132859a3173e"
+    },
+    {
+      "path": "assets/podium/battle/fighter-chai@2x.webp",
+      "sha256": "b3dbbd02d8b439f4bc98470e33261f95b08e76bbcc7c071c9d89aeac20412343"
+    },
+    {
+      "path": "assets/podium/battle/fighter-chai@3x.webp",
+      "sha256": "d4ea09b6b5162cb56054023dda640b8f9be60688e333d0d192fddbf912258471"
+    },
+    {
+      "path": "assets/podium/battle/fighter-rival.webp",
+      "sha256": "1524a25b13b17aabed6b91a7a361927c5f77eb0febf4bce35519260cb105b290"
+    },
+    {
+      "path": "assets/podium/battle/fighter-rival@2x.webp",
+      "sha256": "1e58eb239312342e2899b38122c51ebf654e68fe9b365c3997215e53f415c5c8"
+    },
+    {
+      "path": "assets/podium/battle/fighter-rival@3x.webp",
+      "sha256": "b01b8195b973e3e7f76431a4f13110fb3cd7b66422e2129ff898e50f3c928b1c"
+    },
+    {
+      "path": "assets/podium/battle/terrain-palace.webp",
+      "sha256": "58104ed14ba88a87a7df90be2e9bfaf3abad30b23d032c84ee53404ed60335bb"
+    },
+    {
+      "path": "assets/podium/characters/rival-motion.svg",
+      "sha256": "79e58fd64a3ff2d6823c0a56f83fe38677ebbffda82bed254d83ee13be82e232"
+    },
+    {
+      "path": "assets/podium/outfits/chai-jade.webp",
+      "sha256": "1f7aed608246be8ec0eb5c6b45d5a75709ba3934c4bd8ba3336ca6ca272ccb9f"
+    },
+    {
+      "path": "assets/podium/outfits/chai-jade@2x.webp",
+      "sha256": "b1fbf022b9c560cc529615a181cf5563bdd9ad45b7fd6dabd8400a541c452c99"
+    },
+    {
+      "path": "assets/podium/outfits/chai-jade@3x.webp",
+      "sha256": "f8cd8d06e4a9f16c313382b34728e328dbd1b8a541f95b99f70a06a95bdc8a9f"
+    },
+    {
+      "path": "assets/podium/outfits/chai-midnight.webp",
+      "sha256": "36979f5b9c56a3e72aa4bdfec31cc365a28f033e593ad456e6590d62f71289cb"
+    },
+    {
+      "path": "assets/podium/outfits/chai-midnight@2x.webp",
+      "sha256": "f609f34f3cf7301f9245948ff7c93875a5a87e67f9dade2453d347ec49f77fa1"
+    },
+    {
+      "path": "assets/podium/outfits/chai-midnight@3x.webp",
+      "sha256": "df0a7302867270872accca3406a53df83817649feb28281c99cc76035d8a3b01"
+    },
+    {
+      "path": "assets/podium/outfits/chai-royal.webp",
+      "sha256": "378943c007aa20029786022f282400e44ff6ef3f19a8c4dcb3247cbe0a2bebad"
+    },
+    {
+      "path": "assets/podium/outfits/chai-royal@2x.webp",
+      "sha256": "43daa760133d699ea726b0ee68b63448c87ffbe28bcca6da83f361c44c10171c"
+    },
+    {
+      "path": "assets/podium/outfits/chai-royal@3x.webp",
+      "sha256": "cc399974fc1156f63758219f77ae9330a41dc4a846aa3e1d70e72be75d7da1fd"
+    },
+    {
+      "path": "assets/podium/outfits/rival-jade.webp",
+      "sha256": "944060746cf977ba179501632ad7dd2b8162b62382a8cc473afaf5c2c686ac96"
+    },
+    {
+      "path": "assets/podium/outfits/rival-jade@2x.webp",
+      "sha256": "0291fb47c6f24df40542ee5b3d462b97654466855eee735ac9dc63e49c7aaed4"
+    },
+    {
+      "path": "assets/podium/outfits/rival-jade@3x.webp",
+      "sha256": "d6283832497b7b016147a0916b0067d8fe70df38c9dce4e4803c4793d532cfcb"
+    },
+    {
+      "path": "assets/podium/outfits/rival-midnight.webp",
+      "sha256": "ddff2d3e0a06c4515d203c8a64b7dfc08cba11cdf55e862859d6d8442f5767d8"
+    },
+    {
+      "path": "assets/podium/outfits/rival-midnight@2x.webp",
+      "sha256": "8b75071b2d264a0f8f7b363720fb89b2217e4976c9300fc3562dbba3f2ca9184"
+    },
+    {
+      "path": "assets/podium/outfits/rival-midnight@3x.webp",
+      "sha256": "14a42590a35be54d64c7a7ce466dc843fb862b6151d93e43cf0edd1b988fb877"
+    },
+    {
+      "path": "assets/podium/outfits/rival-royal.webp",
+      "sha256": "028ea42f465f50b40cf96aabf3a9b72f887d6f5736fc624f88d96259724b1f27"
+    },
+    {
+      "path": "assets/podium/outfits/rival-royal@2x.webp",
+      "sha256": "fc6582f6a1843e5fbd220877c93b7ee79549f2885469d388a2b18926d81f28ab"
+    },
+    {
+      "path": "assets/podium/outfits/rival-royal@3x.webp",
+      "sha256": "467d2019237d0b898a48bef534fdc7af7ed101eca4f393e6bba1cba8786765e7"
+    },
+    {
+      "path": "assets/podium/shop/avatar-scout.webp",
+      "sha256": "4f883d0db586460a50172b11bd8f7a5f77b23d1508f76c303929cb8d8cd7b433"
+    },
+    {
+      "path": "assets/podium/shop/avatar-scout@2x.webp",
+      "sha256": "6b028a2cb2ff62ef0f45773e0a25e695fe1023ccc26d944e3ff25f070b9c4033"
+    },
+    {
+      "path": "assets/podium/shop/avatar-scout@3x.webp",
+      "sha256": "cdd6544b456da8184a8ac7dbd3cbea0b19fc7afae3c1beb1c4a051995a5985d6"
+    },
+    {
+      "path": "assets/podium/shop/fighter-scout.webp",
+      "sha256": "249fbb97d4f7633f2e4e82253a731743b7eeb874f08ec50b5b6638f7f2de9bf7"
+    },
+    {
+      "path": "assets/podium/shop/fighter-scout@2x.webp",
+      "sha256": "c639e3c55b5b7622e11a95d8be301c0475721674338949063f4aa0bdf6a83791"
+    },
+    {
+      "path": "assets/podium/shop/fighter-scout@3x.webp",
+      "sha256": "508d23d1bf341ae48cd2d95d2389e0c242476d0fbcd67aaa2925f8fd299df6d4"
+    }
+  ],
+  "removedTargets": [
+    "assets/podium/ui-kit",
+    "assets/podium/ui-polish",
+    "assets/podium/ui-final",
+    "assets/podium/mobile",
+    "assets/podium/lobby",
+    "assets/images",
+    "assets/expo.icon",
+    "assets/podium/chai-trophy.png",
+    "assets/podium/chai-trophy.webp",
+    "assets/podium/champion-podium.png",
+    "assets/podium/champion-podium.webp",
+    "assets/podium/daily-chest.png",
+    "assets/podium/daily-chest.webp",
+    "assets/podium/shop/coin-pack.png",
+    "assets/podium/shop/coin-pack.webp",
+    "assets/podium/shop/diamond-pack.png",
+    "assets/podium/shop/diamond-pack.webp",
+    "scripts/build-mobile-assets.cjs",
+    "scripts/build-ui-skins.cjs",
+    "scripts/build-final-ui.cjs",
+    "scripts/build-splash-faceoff.cjs",
+    "scripts/build-podium-branding.cjs",
+    "scripts/build-play-store-screenshots.cjs",
+    "scripts/check-podium-assets.cjs",
+    "scripts/podium-assets.json",
+    "scripts/import-podium.cjs",
+    "scripts/migrate-cartoon-ui.cjs",
+    "assets/podium/battle/hud-adjust.png",
+    "assets/podium/battle/hud-adjust.webp",
+    "assets/podium/battle/hud-cpu.png",
+    "assets/podium/battle/hud-cpu.webp",
+    "assets/podium/battle/hud-player.png",
+    "assets/podium/battle/hud-player.webp",
+    "assets/podium/battle/hud-throw.png",
+    "assets/podium/battle/hud-throw.webp",
+    "assets/podium/battle/hud-turn.png",
+    "assets/podium/battle/hud-turn.webp",
+    "assets/podium/battle/pause-crest.png",
+    "assets/podium/battle/pause-crest.webp",
+    "assets/branding/adaptive-foreground.webp",
+    "assets/branding/arcade-wordmark.png",
+    "assets/branding/arcade-wordmark.webp",
+    "assets/branding/favicon.webp",
+    "assets/branding/icon.webp",
+    "assets/branding/launch-screen.png",
+    "assets/branding/launch-screen.webp",
+    "assets/branding/play-feature-source.png",
+    "assets/branding/play-feature-source.webp",
+    "assets/branding/play-icon.png",
+    "assets/branding/play-icon.webp",
+    "assets/branding/screenshots",
+    "assets/branding/splash-mark.svg",
+    "assets/branding/splash-mark.webp",
+    "assets/branding/summit-arena-launch.jpg",
+    "assets/branding/summit-svg-faceoff.png",
+    "assets/branding/summit-svg-faceoff.webp",
+    "assets/branding/wordmark.png",
+    "assets/branding/wordmark.webp"
+  ],
+  "inlineSvgStatus": "Replaced with illustrated assets; no inline SVG in live UI",
+  "retiredLocations": {
+    "reason": "User replaced all locations with the supplied Indian Palace image",
+    "files": [
+      {
+        "path": "assets/podium/battle/illustrated-coast.jpg",
+        "sha256": "ef39c23143be639d71fc01e6c1a847d0dbe03c352d2fca6eba11df250f1a8df6"
+      },
+      {
+        "path": "assets/podium/battle/illustrated-dunes.jpg",
+        "sha256": "69dc256748cb891e9c89b72ac6cf0604294a81466d6e8829cb5a48920b88ac21"
+      },
+      {
+        "path": "assets/podium/battle/illustrated-global.jpg",
+        "sha256": "78e35367357170b90da550417ae01f01227ee78a365ae4fd3ae31b1a274ec4d7"
+      },
+      {
+        "path": "assets/podium/battle/illustrated-palace.jpg",
+        "sha256": "a1fb9cd28d6af9ca3b9ce62d79b9d30402b9cf2446f40840da094e2f07664a12"
+      },
+      {
+        "path": "assets/podium/battle/illustrated-pines.jpg",
+        "sha256": "0fe77936eca4d2289d14ce943ef9d64a33c0d3004d84bf56ca0ca2a1658a0e16"
+      },
+      {
+        "path": "assets/podium/battle/terrain-coast.png",
+        "sha256": "2f9ad21bda7daa3adb849e8350ef69724559f7fee09c9ff259c2f62e31d3ace8"
+      },
+      {
+        "path": "assets/podium/battle/terrain-coast.webp",
+        "sha256": "2fc464ef99040d6fdaebe41d1c068cc9052aa26a6e2ea36a11b39937162b3a73"
+      },
+      {
+        "path": "assets/podium/battle/terrain-dunes.png",
+        "sha256": "59ecf573734a98e17bd03fea7c6280dc42f7536d702305788fecbadd8090e3ef"
+      },
+      {
+        "path": "assets/podium/battle/terrain-dunes.webp",
+        "sha256": "94fe78a6158c5fe99453ad965435383cb698378449a9d02ce26dff5331c89905"
+      },
+      {
+        "path": "assets/podium/battle/terrain-global.png",
+        "sha256": "c04cea8a5a234a3c12175f9884156165bcac46539f25cc0d2de5240ca3d0fed7"
+      },
+      {
+        "path": "assets/podium/battle/terrain-global.webp",
+        "sha256": "14673872930dfc658a1e9010048e4d8d64ef7e04ca80a09e853c28c38dde1e28"
+      },
+      {
+        "path": "assets/podium/battle/terrain-pines.png",
+        "sha256": "5eef983b59131a06978a3225f43e4eef172868feccfebe31dd03586b416d52a1"
+      },
+      {
+        "path": "assets/podium/battle/terrain-pines.webp",
+        "sha256": "1ce9a17c0013f872e14087bbabdf05d27892d1548552a439d08bbbe1d0e5f450"
+      }
+    ]
+  }
+}

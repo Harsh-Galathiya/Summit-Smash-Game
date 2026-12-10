@@ -19,7 +19,7 @@ export default function RewardsScreen() {
       <PopupAction tone={claimed ? "gold" : "green"} icon={ready && !claimed ? "gift" : undefined} disabled={!ready} onPress={claimed ? close : claim}>{action}</PopupAction>
     }>
       <SaveStatus />
-      <DailyBonusPanel width={Math.min(760, width - 24) * 0.7} compactHeight={height < 390} date={rewardDate} claimed={claimed} collected={collected} next={next} ready={ready} />
+      <DailyBonusPanel width={Math.min(760, width - 24) - 48} compactHeight={height < 390} date={rewardDate} claimed={claimed} collected={collected} next={next} ready={ready} />
     </PopupScreen>
   );
 }

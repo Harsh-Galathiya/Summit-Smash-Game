@@ -5,6 +5,9 @@ import { BattleHealth } from "./battle-health";
 import { BattlePlate } from "./battle-plate";
 import { PodiumText as Text } from "./podium-text";
 import { UtilityButton } from "./podium-ui";
+import { Image } from "./game-image";
+import { cartoonArt } from "@/game/podium/cartoon-art";
+import { SkinSurface } from "./skin-surface";
 
 export const BattleHud = memo(function BattleHud({
   width, player, opponent, playerHp, cpuHp, turn, arenaName, wind, feedback, onPause,
@@ -27,8 +30,34 @@ export const BattleHud = memo(function BattleHud({
   const status = (
     <View pointerEvents="none" style={[s.status, compact && s.compactStatus, stacked && s.stackedStatus]}>
       <BattlePlate kind="turn" />
-      <Text numberOfLines={1} maxFontSizeMultiplier={1.25} style={[s.turn, turn === 0 && s.playerTurn]}>{turnLabel}</Text>
-      <Text numberOfLines={1} maxFontSizeMultiplier={1.25} style={s.wind}>{windLabel}</Text>
+      <Text
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.78}
+        maxFontSizeMultiplier={1.25}
+        style={[s.turn, !arenaName && turn === 0 && s.playerTurn]}
+      >
+        {turnLabel}
+      </Text>
+      <View style={s.windRow}>
+        {wind !== 0 ? (
+          <Image
+            source={cartoonArt["icon-wind"]}
+            accessible={false}
+            resizeMode="contain"
+            style={[s.windIcon, wind < 0 && s.windLeft]}
+          />
+        ) : null}
+        <Text
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.8}
+          maxFontSizeMultiplier={1.25}
+          style={s.wind}
+        >
+          {windLabel}
+        </Text>
+      </View>
     </View>
   );
 
@@ -38,30 +67,36 @@ export const BattleHud = memo(function BattleHud({
         <BattleHealth hero={player} hp={playerHp} active={!arenaName && turn === 0} compact={compact} />
         {stacked ? null : status}
         <BattleHealth hero={opponent} hp={cpuHp} active={!arenaName && turn === 1} compact={compact} computer />
-        <UtilityButton icon="pause" label="Pause game" onPress={onPause} />
+        <UtilityButton icon="pause" label="Pause game" onPress={onPause} style={compact ? s.compactPause : undefined} />
       </View>
       {stacked ? status : null}
-      {feedback ? <Text pointerEvents="none" accessibilityLiveRegion="polite" style={s.feedback}>{feedback}</Text> : null}
+      {feedback ? (
+        <View pointerEvents="none" style={s.feedbackWrap}>
+          <SkinSurface kind="panel-cream" corner={10} />
+          <Text accessibilityLiveRegion="polite" style={s.feedback}>{feedback}</Text>
+        </View>
+      ) : null}
     </View>
   );
 });
 
 const s = StyleSheet.create({
-  hud: { width: "100%", maxWidth: 940, alignSelf: "center", paddingHorizontal: 8, paddingTop: 6, gap: 5 },
+  hud: { width: "100%", maxWidth: 960, alignSelf: "center", paddingHorizontal: 10, paddingTop: 6, gap: 5 },
   compactHud: { paddingTop: 4, paddingHorizontal: 6, gap: 4 },
   row: { flexDirection: "row", alignItems: "center", gap: 6 },
   status: {
-    width: 154, minHeight: 50,
-    alignItems: "center", justifyContent: "center", paddingHorizontal: 12, paddingBottom: 3,
+    minWidth: 156, maxWidth: 184, height: 54,
+    alignItems: "center", justifyContent: "center", paddingHorizontal: 14, paddingVertical: 5, gap: 2,
   },
-  compactStatus: { width: 110 },
-  stackedStatus: { width: "auto", maxWidth: "100%", alignSelf: "center", flexDirection: "row", minHeight: 28, gap: 12, paddingHorizontal: 14 },
-  turn: { flexShrink: 1, color: "#fff0d2", fontWeight: "900", fontSize: 13, lineHeight: 16 },
-  playerTurn: { color: "#ffe29e" },
-  wind: { color: "#dfc8dc", fontSize: 11, lineHeight: 14 },
-  feedback: {
-    alignSelf: "center", maxWidth: "100%", backgroundColor: "#fff0d2ee", color: "#694638",
-    borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4, fontSize: 13, fontWeight: "900",
-  },
+  compactStatus: { minWidth: 128, maxWidth: 148, height: 48, paddingHorizontal: 10 },
+  stackedStatus: { width: "auto", maxWidth: "100%", alignSelf: "center", flexDirection: "row", height: 36, minWidth: 0, gap: 10, paddingHorizontal: 14 },
+  turn: { flexShrink: 1, color: "#fff0d2", fontWeight: "900", fontSize: 13, lineHeight: 16, textAlign: "center" },
+  playerTurn: { color: "#ffdb87" },
+  windRow: { flexDirection: "row", alignItems: "center", gap: 4 },
+  windIcon: { width: 17, height: 12 },
+  windLeft: { transform: [{ scaleX: -1 }] },
+  wind: { color: "#e6d4e6", fontSize: 11, lineHeight: 14, fontWeight: "800" },
+  compactPause: { width: 48, height: 48 },
+  feedbackWrap: { alignSelf: "center", maxWidth: "100%", paddingHorizontal: 14, paddingVertical: 5 },
+  feedback: { color: "#482b40", fontSize: 13, fontWeight: "900", textAlign: "center" },
 });
-

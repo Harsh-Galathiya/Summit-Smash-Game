@@ -1,0 +1,918 @@
+[
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\android\\app\\build",
+    "Bytes": 1253605065
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\android\\app\\.cxx",
+    "Bytes": 171724626
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\android\\build",
+    "Bytes": 151108
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\android\\.gradle",
+    "Bytes": 8979915
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.native-check",
+    "Bytes": 10725995
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\fantasy-android-check",
+    "Bytes": 18351287
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\fantasy-ui-rollback",
+    "Bytes": 386041
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\kit-cleanup-after",
+    "Bytes": 17724621
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\kit-cleanup-after-final",
+    "Bytes": 17724869
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\kit-cleanup-before",
+    "Bytes": 18330245
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\popup-android-check",
+    "Bytes": 17044442
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\popup-web-check",
+    "Bytes": 20185660
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\retired-ui-assets",
+    "Bytes": 6020736
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\shop-android-check",
+    "Bytes": 18330085
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\shop-web-check",
+    "Bytes": 21483802
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\static-tmp",
+    "Bytes": 1265
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\aim-final-held.png",
+    "Bytes": 1427093
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\battle-screen-before-preview.tsx",
+    "Bytes": 11022
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\battle-screen-before-result-qa.tsx",
+    "Bytes": 9878
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\current-after-effects.png",
+    "Bytes": 1393357
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\device-debug.apk",
+    "Bytes": 96547044
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\device-relaunch.png",
+    "Bytes": 1464205
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\device-review.png",
+    "Bytes": 1464044
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\effects-clean-game.png",
+    "Bytes": 227102
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\effects-fresh-reset.txt",
+    "Bytes": 4439
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\fresh-native-effects.png",
+    "Bytes": 227382
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\gradle-landscape.log",
+    "Bytes": 1869740
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\home-clean-compact.png",
+    "Bytes": 1358153
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\home-final-compact.png",
+    "Bytes": 1220497
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\home-final-native.png",
+    "Bytes": 1871001
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\home-location-compact.png",
+    "Bytes": 1090761
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\home-location.png",
+    "Bytes": 1868752
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\landscape-arenas-final.png",
+    "Bytes": 1515217
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\landscape-arenas-fixed.png",
+    "Bytes": 1412936
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\landscape-arenas.png",
+    "Bytes": 1436451
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\landscape-battle-played.png",
+    "Bytes": 1581553
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\landscape-battle.png",
+    "Bytes": 1562581
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\landscape-build.log",
+    "Bytes": 38962
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\landscape-fighters-before.png",
+    "Bytes": 1366861
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\landscape-fighters.png",
+    "Bytes": 1324479
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\landscape-lobby-final.png",
+    "Bytes": 1891848
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\landscape-lobby-fixed.png",
+    "Bytes": 1884704
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\landscape-lobby.png",
+    "Bytes": 1933891
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\landscape-pause.png",
+    "Bytes": 1247195
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\latest-held.png",
+    "Bytes": 1424762
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\latest-preview.png",
+    "Bytes": 1411523
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\location-action-clean.png",
+    "Bytes": 1673819
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\location-card-action.png",
+    "Bytes": 1219669
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\location-opened.png",
+    "Bytes": 1742453
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\metro-perf-error.log",
+    "Bytes": 0
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\metro-perf.log",
+    "Bytes": 800
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\mobile-arenas-final.png",
+    "Bytes": 963550
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\mobile-assets-progress.png",
+    "Bytes": 1695201
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\mobile-battle-final.png",
+    "Bytes": 1585657
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\mobile-before.png",
+    "Bytes": 1891848
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\mobile-fighters-final.png",
+    "Bytes": 887251
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\mobile-help-final.png",
+    "Bytes": 641802
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\mobile-lobby-final.png",
+    "Bytes": 1729904
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\mobile-pause-final.png",
+    "Bytes": 545334
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\mobile-rewards-progress.png",
+    "Bytes": 987139
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\mobile-settings-final.png",
+    "Bytes": 655381
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\native-effects-held.png",
+    "Bytes": 1428377
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\pause-final.png",
+    "Bytes": 1474782
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-after-renderer.txt",
+    "Bytes": 41898
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-aim-before.png",
+    "Bytes": 1578552
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-baseline-current.png",
+    "Bytes": 1358864
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-before-renderer.txt",
+    "Bytes": 41979
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-before.png",
+    "Bytes": 1661736
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-clean-reset.txt",
+    "Bytes": 4470
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-current.bundle",
+    "Bytes": 6867346
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-current.png",
+    "Bytes": 1411523
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-final-debug.txt",
+    "Bytes": 41900
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-flight.png",
+    "Bytes": 1131107
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-native-effects-debug.txt",
+    "Bytes": 41896
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-native-effects-fresh.txt",
+    "Bytes": 41863
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-native-effects-reset.txt",
+    "Bytes": 4455
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-release-final.txt",
+    "Bytes": 41909
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-release-reset.txt",
+    "Bytes": 4460
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\perf-reset.txt",
+    "Bytes": 4459
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\prebuild-final.log",
+    "Bytes": 440
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-640-arenas.png",
+    "Bytes": 1087594
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-640-battle.png",
+    "Bytes": 1902187
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-640-fighters.png",
+    "Bytes": 785386
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-640-help.png",
+    "Bytes": 631571
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-640-lobby.png",
+    "Bytes": 1135904
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-640-rewards.png",
+    "Bytes": 710080
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-640-settings.png",
+    "Bytes": 498035
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-640-shop.png",
+    "Bytes": 542185
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-battle-fixed.png",
+    "Bytes": 1590707
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-build.log",
+    "Bytes": 40361
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-current.png",
+    "Bytes": 1159529
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-final-lobby.png",
+    "Bytes": 1661778
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-lobby.png",
+    "Bytes": 1661936
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-pause-return.png",
+    "Bytes": 606105
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-shop.png",
+    "Bytes": 654228
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-step.png",
+    "Bytes": 1122105
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-throw-fixed.png",
+    "Bytes": 1590707
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-throw-result.png",
+    "Bytes": 1635785
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\qa-throw-start.png",
+    "Bytes": 1904165
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\release-aim.png",
+    "Bytes": 1424762
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\release-build.log",
+    "Bytes": 90965
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\release-final-build.log",
+    "Bytes": 90987
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\release-home-compact.png",
+    "Bytes": 1358153
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\release-home-native.png",
+    "Bytes": 1870733
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\release-location-action.png",
+    "Bytes": 1215405
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\release-pause.png",
+    "Bytes": 1521153
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\release-splash.png",
+    "Bytes": 713329
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\release-turn.png",
+    "Bytes": 1413714
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\replacement-portrait.png",
+    "Bytes": 63052
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\svg-fighters.png",
+    "Bytes": 1111250
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\svg-final-home.png",
+    "Bytes": 1870743
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\svg-game-flight.png",
+    "Bytes": 1282583
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\svg-home.png",
+    "Bytes": 1856602
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\svg-opponent.png",
+    "Bytes": 1496369
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\svg-perf-reset.txt",
+    "Bytes": 4475
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\svg-performance.txt",
+    "Bytes": 41925
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\svg-replacement-build.log",
+    "Bytes": 60695
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\svg-rival-home.png",
+    "Bytes": 1871459
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\svg-rival-player.png",
+    "Bytes": 1424737
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\svg-rival-selection.png",
+    "Bytes": 1123204
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-640-good-game.png",
+    "Bytes": 1145494
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-640-home.png",
+    "Bytes": 1238213
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-640-locations.png",
+    "Bytes": 1237084
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-640-pressed.png",
+    "Bytes": 1240579
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-640-result-start.png",
+    "Bytes": 1265708
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-640-victory.png",
+    "Bytes": 1151049
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-battle-live.png",
+    "Bytes": 1301655
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-battle-start.png",
+    "Bytes": 1673819
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-complete-home.png",
+    "Bytes": 1661736
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-dev.png",
+    "Bytes": 107369
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-home.png",
+    "Bytes": 228458
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-load.png",
+    "Bytes": 227323
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-locations-new.png",
+    "Bytes": 1673819
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-locations.png",
+    "Bytes": 228140
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-now.png",
+    "Bytes": 1661736
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-final-pause.png",
+    "Bytes": 1511868
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-640-arenas.png",
+    "Bytes": 1130855
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-640-battle.png",
+    "Bytes": 1006130
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-640-fighters.png",
+    "Bytes": 871831
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-640-help.png",
+    "Bytes": 935043
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-640-lobby.png",
+    "Bytes": 1325110
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-640-pause-return.png",
+    "Bytes": 864686
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-640-pause.png",
+    "Bytes": 1085128
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-640-rewards.png",
+    "Bytes": 1136769
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-640-settings.png",
+    "Bytes": 975163
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-640-shop.png",
+    "Bytes": 881419
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-battle-live.png",
+    "Bytes": 1006130
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-native-battle-current.png",
+    "Bytes": 1054224
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-native-fighters.png",
+    "Bytes": 1126766
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-native-lobby.png",
+    "Bytes": 1785179
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-native-pause.png",
+    "Bytes": 1054224
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-native-rewards.png",
+    "Bytes": 1474251
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-native-settings.png",
+    "Bytes": 1226284
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-rival-outfits.png",
+    "Bytes": 1097374
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-setting-off.png",
+    "Bytes": 1253968
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-polish-setting-off.xml",
+    "Bytes": 32216
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-review-arenas-before.png",
+    "Bytes": 1499362
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-review-before.png",
+    "Bytes": 1662061
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-review-fighters-before.png",
+    "Bytes": 974922
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-review-help-after.png",
+    "Bytes": 1177403
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-review-help-before.png",
+    "Bytes": 755905
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-review-shop-after.png",
+    "Bytes": 1145078
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-review-shop-before.png",
+    "Bytes": 654426
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-review-shop-fixed.png",
+    "Bytes": 1122522
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-second-current.png",
+    "Bytes": 1792718
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-640-arenas.png",
+    "Bytes": 1180851
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-640-lobby.png",
+    "Bytes": 1208483
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-640-locations-page2.png",
+    "Bytes": 1315274
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-640-pause.png",
+    "Bytes": 1285627
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-640-rewards.png",
+    "Bytes": 1279045
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-640-settings.png",
+    "Bytes": 1184659
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-again.png",
+    "Bytes": 228122
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-arenas.xml",
+    "Bytes": 27931
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-coast-battle.png",
+    "Bytes": 1485698
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-coast-live.png",
+    "Bytes": 1485698
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-currentpause.png",
+    "Bytes": 1485698
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-final-home.png",
+    "Bytes": 2020373
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-live.png",
+    "Bytes": 228959
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-live2.png",
+    "Bytes": 228506
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-lobby-fixed.png",
+    "Bytes": 1630755
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-native-arenas-new.png",
+    "Bytes": 1608378
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-native-arenas.png",
+    "Bytes": 1524418
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-native-lobby-new.png",
+    "Bytes": 1607194
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-native-lobby.png",
+    "Bytes": 1792718
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-native-rewards-new.png",
+    "Bytes": 1601788
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-native-rewards.png",
+    "Bytes": 1474251
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-native-settings-new.png",
+    "Bytes": 1455691
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-native-settings.png",
+    "Bytes": 1226284
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-new-live.png",
+    "Bytes": 228364
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-palace-afterthrow.png",
+    "Bytes": 1578943
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-palace-live.png",
+    "Bytes": 1418467
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-palace-start.png",
+    "Bytes": 1444171
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-palace-throw.png",
+    "Bytes": 1578943
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\.expo\\ui-v2-reward-fixed.png",
+    "Bytes": 1675594
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\android-bundle-check",
+    "Bytes": 25526419
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\asset-export",
+    "Bytes": 42543980
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\asset-export-final",
+    "Bytes": 42544110
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\battle-web-qa",
+    "Bytes": 26154048
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\cleanup-android-verified",
+    "Bytes": 0
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\cleanup-bundle-20261129003651",
+    "Bytes": 43251967
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\gradle-qa",
+    "Bytes": 784489
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\launch-native-qa",
+    "Bytes": 20324083
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\launch-release-qa",
+    "Bytes": 9372165
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\launch-web-qa",
+    "Bytes": 19189414
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\production-qa-bundle",
+    "Bytes": 26262659
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\production-qa-final",
+    "Bytes": 26262912
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\production-qa-latest",
+    "Bytes": 26262859
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\summit-lobby-final-qa",
+    "Bytes": 29104987
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\summit-smash-ui-qa",
+    "Bytes": 25493844
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\summit-web-layout-qa",
+    "Bytes": 19018
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\summit-web-layout-qa-retry",
+    "Bytes": 19018
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\cleanup-bundle.log",
+    "Bytes": 21979
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\icon-round-preview.png",
+    "Bytes": 98592
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\icon-source-preview.png",
+    "Bytes": 122169
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\lobby-contact-qa.png",
+    "Bytes": 309863
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\lobby-sheet-0.png",
+    "Bytes": 978889
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\lobby-sheet-1.png",
+    "Bytes": 891684
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\lobby-sheet-2.png",
+    "Bytes": 770120
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\lobby-sheet-3.png",
+    "Bytes": 604172
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\PodiumPanic-android-qa.apk",
+    "Bytes": 51440037
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\production-qa-bundle.log",
+    "Bytes": 9603
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\production-qa-final.log",
+    "Bytes": 9602
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\production-qa-latest.log",
+    "Bytes": 9603
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\production-qa-native-config.json",
+    "Bytes": 17389
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\splash-chai-preview.png",
+    "Bytes": 26124
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\splash-compose-preview.png",
+    "Bytes": 334790
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\splash-rival-preview.png",
+    "Bytes": 37211
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\summit-lobby-final-qa.log",
+    "Bytes": 10401
+  },
+  {
+    "Path": "D:\\Apps\\Games\\fighter-game\\outputs\\summit-web-layout-qa-retry.log",
+    "Bytes": 14294
+  }
+]

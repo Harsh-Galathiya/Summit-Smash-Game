@@ -1,0 +1,61 @@
+{
+  "format": "webp",
+  "reencoded": false,
+  "totalBytes": 625202,
+  "assets": [
+    {
+      "id": "palace",
+      "file": "palace.webp",
+      "suppliedName": "Colourful Indian Palace Landscape.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 64420,
+      "sha256": "0480dc07ea8f80e62e62b90e545360b05605d41464a451c49a58f6afb8813739"
+    },
+    {
+      "id": "great-wall",
+      "file": "great-wall.webp",
+      "suppliedName": "Sunset Great Wall Panorama.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 88422,
+      "sha256": "d6d2dd938db2eaec00505c4d2391552e4e5bd7fd0281fe7463b10b9c81fc3c14"
+    },
+    {
+      "id": "taj-mahal",
+      "file": "taj-mahal.webp",
+      "suppliedName": "Taj Mahal Sunset Reflection Garden.webp",
+      "width": 1671,
+      "height": 941,
+      "bytes": 119446,
+      "sha256": "6377f1ee339813adb61691321fc1fcf0e03342cab77c9c583508048eefe0dcf7"
+    },
+    {
+      "id": "liberty-harbor",
+      "file": "liberty-harbor.webp",
+      "suppliedName": "Cartoon Statue of Liberty Harbor Scene.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 123224,
+      "sha256": "cfc7f205dd76241e87be361df5449d4ec6e4d2fc495f884cfb2642aee7054767"
+    },
+    {
+      "id": "colosseum",
+      "file": "colosseum.webp",
+      "suppliedName": "Colosseum Ruins Under Blue Skies.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 121904,
+      "sha256": "22ae7ae0b2236ed831ddafef6f427372f64a69f3a4e3989dd0b79da8c9ad7188"
+    },
+    {
+      "id": "eiffel-tower",
+      "file": "eiffel-tower.webp",
+      "suppliedName": "Parisian Sunset with the Eiffel Tower.webp",
+      "width": 1671,
+      "height": 941,
+      "bytes": 107786,
+      "sha256": "c638349c226333b11cb6f383ed8c1180b9dfdf8b6974c25c221c797068a9fbb6"
+    }
+  ]
+}

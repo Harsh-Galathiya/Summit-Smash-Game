@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Summit Smash: Leader Fight",
-    "description": "Aim and toss chai cups in a turn-based physics game across five arenas.",
+    "description": "Aim and toss chai cups in a turn-based physics game with six colourful landmark backgrounds.",
     "slug": "fighter-game",
     "version": "1.0.0",
     "orientation": "landscape",

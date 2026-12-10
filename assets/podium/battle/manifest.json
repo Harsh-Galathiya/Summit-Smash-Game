@@ -1,224 +1,98 @@
 [
   {
-    "file": "fighter-chai.png",
+    "file": "fighter-chai.webp",
     "width": 260,
     "height": 370,
-    "bytes": 23120
+    "bytes": 12316
   },
   {
-    "file": "fighter-chai@2x.png",
+    "file": "fighter-chai@2x.webp",
     "width": 520,
     "height": 740,
-    "bytes": 48287
+    "bytes": 25822
   },
   {
-    "file": "fighter-chai@3x.png",
+    "file": "fighter-chai@3x.webp",
     "width": 780,
     "height": 1110,
-    "bytes": 75846
+    "bytes": 40306
   },
   {
-    "file": "splash-guard-chai.png",
-    "width": 320,
-    "height": 370,
-    "bytes": 22705
-  },
-  {
-    "file": "splash-guard-chai@2x.png",
-    "width": 640,
-    "height": 740,
-    "bytes": 47650
-  },
-  {
-    "file": "avatar-chai.png",
+    "file": "avatar-chai.webp",
     "width": 96,
     "height": 96,
-    "bytes": 8214
+    "bytes": 3612
   },
   {
-    "file": "avatar-chai@2x.png",
+    "file": "avatar-chai@2x.webp",
     "width": 192,
     "height": 192,
-    "bytes": 16664
+    "bytes": 8432
   },
   {
-    "file": "avatar-chai@3x.png",
+    "file": "avatar-chai@3x.webp",
     "width": 288,
     "height": 288,
-    "bytes": 24449
+    "bytes": 13162
   },
   {
-    "file": "fighter-rival.png",
+    "file": "fighter-rival.webp",
     "width": 260,
     "height": 370,
-    "bytes": 29718
+    "bytes": 12810
   },
   {
-    "file": "fighter-rival@2x.png",
+    "file": "fighter-rival@2x.webp",
     "width": 520,
     "height": 740,
-    "bytes": 62375
+    "bytes": 28332
   },
   {
-    "file": "fighter-rival@3x.png",
+    "file": "fighter-rival@3x.webp",
     "width": 780,
     "height": 1110,
-    "bytes": 97293
+    "bytes": 43526
   },
   {
-    "file": "splash-guard-rival.png",
-    "width": 320,
-    "height": 370,
-    "bytes": 27923
-  },
-  {
-    "file": "splash-guard-rival@2x.png",
-    "width": 640,
-    "height": 740,
-    "bytes": 58444
-  },
-  {
-    "file": "avatar-rival.png",
+    "file": "avatar-rival.webp",
     "width": 96,
     "height": 96,
-    "bytes": 9826
+    "bytes": 3856
   },
   {
-    "file": "avatar-rival@2x.png",
+    "file": "avatar-rival@2x.webp",
     "width": 192,
     "height": 192,
-    "bytes": 20610
+    "bytes": 8972
   },
   {
-    "file": "avatar-rival@3x.png",
+    "file": "avatar-rival@3x.webp",
     "width": 288,
     "height": 288,
-    "bytes": 30690
+    "bytes": 14004
   },
   {
-    "file": "terrain-global.png",
+    "file": "terrain-palace.webp",
     "width": 1800,
     "height": 950,
-    "bytes": 313307
+    "bytes": 36074
   },
   {
-    "file": "terrain-dunes.png",
-    "width": 1800,
-    "height": 950,
-    "bytes": 330892
-  },
-  {
-    "file": "terrain-pines.png",
-    "width": 1800,
-    "height": 950,
-    "bytes": 323581
-  },
-  {
-    "file": "terrain-palace.png",
-    "width": 1800,
-    "height": 950,
-    "bytes": 312451
-  },
-  {
-    "file": "terrain-coast.png",
-    "width": 1800,
-    "height": 950,
-    "bytes": 331511
-  },
-  {
-    "file": "cup.png",
+    "file": "cup.webp",
     "width": 48,
     "height": 48,
-    "bytes": 1290
+    "bytes": 944
   },
   {
-    "file": "cup@2x.png",
+    "file": "cup@2x.webp",
     "width": 96,
     "height": 96,
-    "bytes": 2299
+    "bytes": 1584
   },
   {
-    "file": "cup@3x.png",
+    "file": "cup@3x.webp",
     "width": 144,
     "height": 144,
-    "bytes": 3296
-  },
-  {
-    "file": "hud-player.png",
-    "width": 540,
-    "height": 100,
-    "bytes": 62303
-  },
-  {
-    "file": "hud-cpu.png",
-    "width": 540,
-    "height": 100,
-    "bytes": 62296
-  },
-  {
-    "file": "hud-turn.png",
-    "width": 300,
-    "height": 100,
-    "bytes": 38792
-  },
-  {
-    "file": "hud-adjust.png",
-    "width": 240,
-    "height": 96,
-    "bytes": 30001
-  },
-  {
-    "file": "hud-throw.png",
-    "width": 170,
-    "height": 96,
-    "bytes": 24187
-  },
-  {
-    "file": "pause-crest.png",
-    "width": 112,
-    "height": 80,
-    "bytes": 4821
-  },
-  {
-    "file": "backdrop-global.png",
-    "width": 1440,
-    "height": 810,
-    "bytes": 1298548
-  },
-  {
-    "file": "backdrop-palace.png",
-    "width": 1440,
-    "height": 810,
-    "bytes": 1215457
-  },
-  {
-    "file": "scenery-global.png",
-    "width": 1440,
-    "height": 480,
-    "bytes": 881887
-  },
-  {
-    "file": "scenery-dunes.png",
-    "width": 1440,
-    "height": 302,
-    "bytes": 493197
-  },
-  {
-    "file": "scenery-pines.png",
-    "width": 1440,
-    "height": 320,
-    "bytes": 557052
-  },
-  {
-    "file": "scenery-palace.png",
-    "width": 1440,
-    "height": 498,
-    "bytes": 834015
-  },
-  {
-    "file": "scenery-coast.png",
-    "width": 1440,
-    "height": 495,
-    "bytes": 921483
+    "bytes": 2284
   }
 ]

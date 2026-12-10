@@ -1,0 +1,128 @@
+[
+  {
+    "name": "popup-body",
+    "width": 1200,
+    "height": 760,
+    "cap": 106,
+    "centerAlpha": 254,
+    "files": [
+      {
+        "file": "popup-body-00.webp",
+        "width": 106,
+        "height": 106,
+        "bytes": 2508
+      },
+      {
+        "file": "popup-body-01.webp",
+        "width": 988,
+        "height": 106,
+        "bytes": 4724
+      },
+      {
+        "file": "popup-body-02.webp",
+        "width": 106,
+        "height": 106,
+        "bytes": 2622
+      },
+      {
+        "file": "popup-body-10.webp",
+        "width": 106,
+        "height": 548,
+        "bytes": 2936
+      },
+      {
+        "file": "popup-body-11.webp",
+        "width": 988,
+        "height": 548,
+        "bytes": 3224
+      },
+      {
+        "file": "popup-body-12.webp",
+        "width": 106,
+        "height": 548,
+        "bytes": 3260
+      },
+      {
+        "file": "popup-body-20.webp",
+        "width": 106,
+        "height": 106,
+        "bytes": 2686
+      },
+      {
+        "file": "popup-body-21.webp",
+        "width": 988,
+        "height": 106,
+        "bytes": 7890
+      },
+      {
+        "file": "popup-body-22.webp",
+        "width": 106,
+        "height": 106,
+        "bytes": 2986
+      }
+    ]
+  },
+  {
+    "name": "popup-header",
+    "width": 1200,
+    "height": 238,
+    "cap": 71,
+    "centerAlpha": 254,
+    "files": [
+      {
+        "file": "popup-header-00.webp",
+        "width": 71,
+        "height": 71,
+        "bytes": 2016
+      },
+      {
+        "file": "popup-header-01.webp",
+        "width": 1058,
+        "height": 71,
+        "bytes": 4582
+      },
+      {
+        "file": "popup-header-02.webp",
+        "width": 71,
+        "height": 71,
+        "bytes": 1742
+      },
+      {
+        "file": "popup-header-10.webp",
+        "width": 71,
+        "height": 96,
+        "bytes": 1078
+      },
+      {
+        "file": "popup-header-11.webp",
+        "width": 1058,
+        "height": 96,
+        "bytes": 912
+      },
+      {
+        "file": "popup-header-12.webp",
+        "width": 71,
+        "height": 96,
+        "bytes": 1068
+      },
+      {
+        "file": "popup-header-20.webp",
+        "width": 71,
+        "height": 71,
+        "bytes": 1654
+      },
+      {
+        "file": "popup-header-21.webp",
+        "width": 1058,
+        "height": 71,
+        "bytes": 11002
+      },
+      {
+        "file": "popup-header-22.webp",
+        "width": 71,
+        "height": 71,
+        "bytes": 1776
+      }
+    ]
+  }
+]

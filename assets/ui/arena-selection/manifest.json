@@ -1,0 +1,191 @@
+[
+  {
+    "name": "preview-frame",
+    "width": 1200,
+    "height": 645,
+    "cap": 103,
+    "centerAlpha": 0,
+    "files": [
+      {
+        "file": "preview-frame-00.webp",
+        "width": 103,
+        "height": 103,
+        "bytes": 3486
+      },
+      {
+        "file": "preview-frame-01.webp",
+        "width": 994,
+        "height": 103,
+        "bytes": 11112
+      },
+      {
+        "file": "preview-frame-02.webp",
+        "width": 103,
+        "height": 103,
+        "bytes": 3488
+      },
+      {
+        "file": "preview-frame-10.webp",
+        "width": 103,
+        "height": 439,
+        "bytes": 4300
+      },
+      {
+        "file": "preview-frame-11.webp",
+        "width": 994,
+        "height": 439,
+        "bytes": 2150
+      },
+      {
+        "file": "preview-frame-12.webp",
+        "width": 103,
+        "height": 439,
+        "bytes": 5522
+      },
+      {
+        "file": "preview-frame-20.webp",
+        "width": 103,
+        "height": 103,
+        "bytes": 3460
+      },
+      {
+        "file": "preview-frame-21.webp",
+        "width": 994,
+        "height": 103,
+        "bytes": 9602
+      },
+      {
+        "file": "preview-frame-22.webp",
+        "width": 103,
+        "height": 103,
+        "bytes": 3478
+      }
+    ]
+  },
+  {
+    "name": "card-frame",
+    "width": 1200,
+    "height": 668,
+    "cap": 107,
+    "centerAlpha": 0,
+    "files": [
+      {
+        "file": "card-frame-00.webp",
+        "width": 107,
+        "height": 107,
+        "bytes": 4732
+      },
+      {
+        "file": "card-frame-01.webp",
+        "width": 986,
+        "height": 107,
+        "bytes": 13072
+      },
+      {
+        "file": "card-frame-02.webp",
+        "width": 107,
+        "height": 107,
+        "bytes": 4766
+      },
+      {
+        "file": "card-frame-10.webp",
+        "width": 107,
+        "height": 454,
+        "bytes": 9588
+      },
+      {
+        "file": "card-frame-11.webp",
+        "width": 986,
+        "height": 454,
+        "bytes": 9502
+      },
+      {
+        "file": "card-frame-12.webp",
+        "width": 107,
+        "height": 454,
+        "bytes": 7346
+      },
+      {
+        "file": "card-frame-20.webp",
+        "width": 107,
+        "height": 107,
+        "bytes": 4984
+      },
+      {
+        "file": "card-frame-21.webp",
+        "width": 986,
+        "height": 107,
+        "bytes": 15262
+      },
+      {
+        "file": "card-frame-22.webp",
+        "width": 107,
+        "height": 107,
+        "bytes": 4878
+      }
+    ]
+  },
+  {
+    "name": "name-plate",
+    "width": 1200,
+    "height": 223,
+    "cap": 67,
+    "centerAlpha": 255,
+    "files": [
+      {
+        "file": "name-plate-00.webp",
+        "width": 67,
+        "height": 67,
+        "bytes": 1744
+      },
+      {
+        "file": "name-plate-01.webp",
+        "width": 1066,
+        "height": 67,
+        "bytes": 2184
+      },
+      {
+        "file": "name-plate-02.webp",
+        "width": 67,
+        "height": 67,
+        "bytes": 1644
+      },
+      {
+        "file": "name-plate-10.webp",
+        "width": 67,
+        "height": 89,
+        "bytes": 904
+      },
+      {
+        "file": "name-plate-11.webp",
+        "width": 1066,
+        "height": 89,
+        "bytes": 1136
+      },
+      {
+        "file": "name-plate-12.webp",
+        "width": 67,
+        "height": 89,
+        "bytes": 800
+      },
+      {
+        "file": "name-plate-20.webp",
+        "width": 67,
+        "height": 67,
+        "bytes": 1476
+      },
+      {
+        "file": "name-plate-21.webp",
+        "width": 1066,
+        "height": 67,
+        "bytes": 2136
+      },
+      {
+        "file": "name-plate-22.webp",
+        "width": 67,
+        "height": 67,
+        "bytes": 1576
+      }
+    ]
+  }
+]

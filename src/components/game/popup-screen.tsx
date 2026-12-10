@@ -11,7 +11,7 @@ export function PopupScreen({ title, children, actions, onClose, maxWidth }: {
   const { profile } = useProfile();
   const arena = arenas.find(a => a.id === profile.arena)!;
   return <View style={s.root}>
-    <Image source={arena.image} resizeMode="cover" accessible={false} fadeDuration={0} style={s.background} />
+    <Image source={arena.image} loading="eager" resizeMode="cover" accessible={false} fadeDuration={0} style={s.background} />
     <PopupViewport dimmed>
       <GamePopup title={title} onClose={onClose} actions={actions} maxWidth={maxWidth}>{children}</GamePopup>
     </PopupViewport>

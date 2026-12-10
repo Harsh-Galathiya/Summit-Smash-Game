@@ -9,7 +9,7 @@ import {
 } from "react";
 import { battleReward, purchaseOutfit, type OutfitId } from "./progression";
 
-import { buyOrSelectHero, claimDailyBonus, coinPacks, exchangeCoins, initial, sanitizeProfile, localDay, type Profile } from "./profile-data";
+import { buyOrSelectHero, claimDailyBonus, coinPacks, diamondPacks, exchangeCoins, exchangeDiamonds, initial, sanitizeProfile, localDay, type Profile } from "./profile-data";
 export { sanitizeProfile, localDay, type Profile } from "./profile-data";
 const key = "podium-native-profile-v1";
 
@@ -26,6 +26,7 @@ type Store = {
   equipOutfit(id: OutfitId): void;
   chooseHero(id: Profile["hero"]): void;
   buyCoins(id: (typeof coinPacks)[number]["id"]): void;
+  buyDiamonds(id: (typeof diamondPacks)[number]["id"]): void;
 };
 const Context = createContext<Store | null>(null);
 export function ProfileProvider({ children }: { children: ReactNode }) {
@@ -131,9 +132,12 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   const buyCoins = (id: (typeof coinPacks)[number]["id"]) => {
     if (storageReady) setProfile(profile => exchangeCoins(profile, id));
   };
+  const buyDiamonds = (id: (typeof diamondPacks)[number]["id"]) => {
+    if (storageReady) setProfile(profile => exchangeDiamonds(profile, id));
+  };
   return (
     <Context.Provider
-      value={{ profile, rewardDate, ready, storageReady, storageError, retryStorage, update, claim, finish, equipOutfit, chooseHero, buyCoins }}
+      value={{ profile, rewardDate, ready, storageReady, storageError, retryStorage, update, claim, finish, equipOutfit, chooseHero, buyCoins, buyDiamonds }}
     >
       {children}
     </Context.Provider>

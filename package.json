@@ -47,14 +47,12 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test:game": "node scripts/check-podium.cjs",
-    "test:assets": "node scripts/check-podium-assets.cjs",
-    "build:branding": "node scripts/build-podium-branding.cjs",
-    "build:mobile-assets": "node scripts/build-mobile-assets.cjs",
-    "build:ui-skins": "node scripts/build-ui-skins.cjs",
-    "build:final-ui": "node scripts/build-final-ui.cjs",
+    "test:assets": "node scripts/check-cartoon-assets.cjs",
+    "test:asset-policy": "node scripts/check-asset-policy.cjs",
+    "build:branding": "node scripts/build-cartoon-branding.cjs",
+    "build:ui": "node scripts/build-cartoon-ui.cjs",
     "build:battle-art": "node scripts/build-battle-art.cjs",
     "build:outfits": "node scripts/build-outfit-assets.cjs",
-    "build:screenshots": "node scripts/build-play-store-screenshots.cjs",
     "test:progression": "node scripts/check-progression.cjs"
   },
   "private": true

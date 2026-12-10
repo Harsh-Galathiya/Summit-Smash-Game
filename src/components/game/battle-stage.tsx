@@ -1,8 +1,8 @@
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import { scheduleOnRN } from "react-native-worklets";
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useReducer, useState } from "react";
 import { Image } from "@/components/game/game-image";
-import { Pressable, StyleSheet, Vibration, View } from "react-native";
+import { StyleSheet, Vibration, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from "react-native-reanimated";
 import { type Battle, impactFeedbackDuration } from "@/game/podium/battle";
 import { arenas, type HeroId } from "@/game/podium/catalog";
@@ -10,6 +10,9 @@ import { battleBackdrops, battleCup, battleFighters, battleTerrain, battleFootAn
 import { terrainRules, type Camera } from "@/game/podium/rules";
 import type { Profile } from "@/game/podium/profile";
 import { PodiumText as Text } from "./podium-text";
+import { GamePopup, PopupAction, PopupActionRow, popupRowAction } from "./game-popup";
+import { SkinSurface } from "./skin-surface";
+import { allBattleArtwork, artworkLoadReducer, initialArtworkLoad } from '@/game/podium/artwork-loading';
 
 const guideDots = Array.from({ length: 26 }, (_, i) => i);
 const trailSegments = Array.from({ length: 17 }, (_, i) => i);
@@ -32,14 +35,13 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
 }) {
   "use no memo";
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const [loaded, setLoaded] = useState(0);
-  const [assetError, setAssetError] = useState(false);
-  const ready = loaded === 31 && size.width > 0 && size.height > 0 && !assetError;
+  const [artwork, dispatchArtwork] = useReducer(artworkLoadReducer, initialArtworkLoad);
+  const ready = artwork.loaded === allBattleArtwork && size.width > 0 && size.height > 0;
   useEffect(() => {
-    if (ready || assetError) return;
-    const timeout = setTimeout(() => setAssetError(true), 10_000);
+    if (ready || artwork.issue) return;
+    const timeout = setTimeout(() => dispatchArtwork({type:'timeout'}), 10_000);
     return () => clearTimeout(timeout);
-  }, [ready, assetError]);
+  }, [ready, artwork.issue]);
   const aspect = size.width / Math.max(1, size.height);
   const frame = useSharedValue(initialFrame(battle));
   const effects = useSharedValue<Effects>(emptyEffects);
@@ -97,10 +99,10 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
       if (start.active) scheduleOnRN(endAim, x, y, canceled || !aiming.value);
     },
   });
-  const markLoaded = (bit: number) => setLoaded(value => value | bit);
+  const markLoaded = (bit: number) => dispatchArtwork({type:'loaded',bit});
   const failAsset = (asset: string) => (message: string) => {
     if (__DEV__) console.warn(`Battle asset failed (${asset}): ${message}`);
-    setAssetError(true);
+    dispatchArtwork({type:'failed'});
   };
 
   useEffect(() => {
@@ -199,11 +201,11 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
     setSize(old => old.width === width && old.height === height ? old : { width, height });
   }}>
     <Animated.View pointerEvents="none" style={[s.scenery, sceneryStyle]}>
-      <Image source={battleBackdrops[arena.id]} accessible={false} resizeMode="cover" fadeDuration={0}
+      <Image source={battleBackdrops[arena.id]} loading="eager" accessible={false} resizeMode="cover" fadeDuration={0}
         onLoad={() => markLoaded(1)} onError={failAsset(`backdrop/${arena.id}`)} style={s.sceneryImage} />
     </Animated.View>
     <Animated.View pointerEvents="none" collapsable={false} style={[s.world, worldStyle, !ready && { opacity: 0 }]}>
-      <Image source={battleTerrain[profile.arena]} resizeMode="stretch" fadeDuration={0} onLoad={() => markLoaded(2)} onError={failAsset(`terrain/${arena.id}`)} style={s.terrain} />
+      <Image source={battleTerrain[profile.arena]} loading="eager" resizeMode="stretch" fadeDuration={0} onLoad={() => markLoaded(2)} onError={failAsset(`terrain/${arena.id}`)} style={s.terrain} />
       <Actor frame={frame} side={0} hero={profile.hero} onLoad={() => markLoaded(4)} onError={failAsset(`fighter/${profile.hero}`)} />
       <Actor frame={frame} side={1} hero={opponent} onLoad={() => markLoaded(8)} onError={failAsset(`fighter/${opponent}`)} />
       <Cup frame={frame} onLoad={() => markLoaded(16)} onError={failAsset("projectile/cup")} />
@@ -213,12 +215,28 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
       {guideDots.map(index => <GuideDot key={index} points={guide} index={index} />)}
       <NativeEffects effects={effects} pull={pull} />
     </View>
-    {!ready ? <View pointerEvents={assetError ? "auto" : "none"} style={s.loading}>
-      <Text accessibilityLiveRegion="polite" style={s.loadingText}>{assetError ? "Arena artwork could not load." : "Preparing arena…"}</Text>
-      {assetError ? <View style={s.recovery}>
-        <Pressable accessibilityRole="button" onPress={onRetry} style={s.action}><Text style={s.actionText}>Retry</Text></Pressable>
-        <Pressable accessibilityRole="button" onPress={onLeave} style={s.action}><Text style={s.actionText}>Home</Text></Pressable>
-      </View> : null}
+    {!ready ? <View pointerEvents={artwork.issue ? "auto" : "none"} style={s.loading}>
+      {artwork.issue ? (
+        <GamePopup
+          title={artwork.issue === 'failed' ? "Loading failed" : "Slow connection"}
+          maxWidth={400}
+          actions={
+            <PopupActionRow>
+              <PopupAction secondary icon="home" style={popupRowAction} onPress={onLeave}>Home</PopupAction>
+              <PopupAction icon="replay" style={popupRowAction} onPress={onRetry}>Retry</PopupAction>
+            </PopupActionRow>
+          }
+        >
+          <Text accessibilityLiveRegion="polite" style={s.issueMessage}>
+            {artwork.issue === 'failed' ? "Arena artwork could not load." : "Arena artwork is taking longer to load…"}
+          </Text>
+        </GamePopup>
+      ) : (
+        <View style={s.loadingPill}>
+          <SkinSurface kind="panel-purple" corner={12} />
+          <Text accessibilityLiveRegion="polite" style={s.loadingText}>Preparing arena…</Text>
+        </View>
+      )}
     </View> : null}
   </View></GestureDetector>;
 });
@@ -255,11 +273,11 @@ function NativeEffects({ effects, pull }: { effects: SharedValue<Effects>; pull:
 function Actor({ frame, side, hero, onLoad, onError }: { frame: SharedValue<Frame>; side: number; hero: HeroId; onLoad: () => void; onError: (message: string) => void }) {
   const foot = battleFootAnchors[hero];
   const style = useAnimatedStyle(() => ({ transform: [{ translateX: frame.value.bodies[side].x - 130 }, { translateY: frame.value.bodies[side].y - foot - 12 }, { rotate: `${frame.value.bodies[side].angle}deg` }] }));
-  return <Animated.View style={[{ position: "absolute", width: 260, height: 370, transformOrigin: [130, foot, 0] }, style]}><Image source={battleFighters[hero]} resizeMode="stretch" fadeDuration={0} onLoad={onLoad} onError={onError} style={{ width: 260, height: 370, transform: [{ scaleX: side ? -1 : 1 }] }} /></Animated.View>;
+  return <Animated.View style={[{ position: "absolute", width: 260, height: 370, transformOrigin: [130, foot, 0] }, style]}><Image source={battleFighters[hero]} loading="eager" resizeMode="stretch" fadeDuration={0} onLoad={onLoad} onError={onError} style={{ width: 260, height: 370, transform: [{ scaleX: side ? -1 : 1 }] }} /></Animated.View>;
 }
 function Cup({ frame, onLoad, onError }: { frame: SharedValue<Frame>; onLoad: () => void; onError: (message: string) => void }) {
   const style = useAnimatedStyle(() => ({ opacity: frame.value.shot.visible ? 1 : 0, transform: [{ translateX: frame.value.shot.x - 24 }, { translateY: frame.value.shot.y - 24 }, { rotate: `${frame.value.shot.rotation}deg` }] }));
-  return <Animated.View style={[{ position: "absolute", width: 48, height: 48 }, style]}><Image source={battleCup} resizeMode="contain" fadeDuration={0} onLoad={onLoad} onError={onError} style={{ width: 48, height: 48 }} /></Animated.View>;
+  return <Animated.View style={[{ position: "absolute", width: 48, height: 48 }, style]}><Image source={battleCup} loading="eager" resizeMode="contain" fadeDuration={0} onLoad={onLoad} onError={onError} style={{ width: 48, height: 48 }} /></Animated.View>;
 }
 const s = StyleSheet.create({
   dot: { position: "absolute", width: 4, height: 4, borderRadius: 2, backgroundColor: "#fff4d5" },
@@ -272,9 +290,8 @@ const s = StyleSheet.create({
   sceneryImage: { width: "100%", height: "100%" },
   world: { position: "absolute", width: 3600, height: 2400, transformOrigin: "top left" },
   terrain: { position: "absolute", left: 0, top: 300, width: 3600, height: 1900 },
-  loading: { ...StyleSheet.absoluteFill, alignItems: "center", justifyContent: "center", backgroundColor: "#30203955" },
-  recovery: { flexDirection: "row", gap: 8, marginTop: 8 },
-  action: { minHeight: 48, justifyContent: "center", paddingHorizontal: 16, borderRadius: 10, backgroundColor: "#493044" },
-  actionText: { color: "#ffd16e", fontSize: 16, fontWeight: "900" },
-  loadingText: { color: "#fff0d2", fontSize: 16, backgroundColor: "#493044", borderRadius: 10, paddingHorizontal: 16, paddingVertical: 10 },
+  loading: { ...StyleSheet.absoluteFill, alignItems: "center", justifyContent: "center", paddingHorizontal: 16, backgroundColor: "#21132c99" },
+  loadingPill: { paddingHorizontal: 22, paddingVertical: 12 },
+  loadingText: { color: "#fff0d2", fontSize: 16, fontWeight: "900" },
+  issueMessage: { color: "#482b40", fontSize: 14, lineHeight: 20, fontWeight: "800", textAlign: "center" },
 });

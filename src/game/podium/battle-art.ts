@@ -1,3 +1,4 @@
+import { cartoonArt } from './cartoon-art';
 import starterFootAnchors from "../../../assets/podium/battle/foot-anchors.json";
 
 export const battleFighters = {
@@ -5,28 +6,31 @@ export const battleFighters = {
   rival: require("../../../assets/podium/battle/fighter-rival.webp"),
   scout: require("../../../assets/podium/shop/fighter-scout.webp"),
 };
+const sharedTerrain = require("../../../assets/podium/battle/terrain-palace.webp");
 export const battleTerrain = {
-  global: require("../../../assets/podium/battle/terrain-global.webp"),
-  dunes: require("../../../assets/podium/battle/terrain-dunes.webp"),
-  pines: require("../../../assets/podium/battle/terrain-pines.webp"),
-  palace: require("../../../assets/podium/battle/terrain-palace.webp"),
-  coast: require("../../../assets/podium/battle/terrain-coast.webp"),
+  palace: sharedTerrain,
+  'great-wall': sharedTerrain,
+  'taj-mahal': sharedTerrain,
+  'liberty-harbor': sharedTerrain,
+  colosseum: sharedTerrain,
+  'eiffel-tower': sharedTerrain,
 };
 export const battleCup = require("../../../assets/podium/battle/cup.webp");
-export const battlePauseCrest = require("../../../assets/podium/battle/pause-crest.webp");
+export const battlePauseCrest = cartoonArt['icon-pause'];
 export const battleBackdrops = {
-  global: require("../../../assets/podium/battle/illustrated-global.jpg"),
-  dunes: require("../../../assets/podium/battle/illustrated-dunes.jpg"),
-  pines: require("../../../assets/podium/battle/illustrated-pines.jpg"),
-  palace: require("../../../assets/podium/battle/illustrated-palace.jpg"),
-  coast: require("../../../assets/podium/battle/illustrated-coast.jpg"),
+  palace: require("../../../assets/ui/locations/palace.webp"),
+  'great-wall': require("../../../assets/ui/locations/great-wall.webp"),
+  'taj-mahal': require("../../../assets/ui/locations/taj-mahal.webp"),
+  'liberty-harbor': require("../../../assets/ui/locations/liberty-harbor.webp"),
+  colosseum: require("../../../assets/ui/locations/colosseum.webp"),
+  'eiffel-tower': require("../../../assets/ui/locations/eiffel-tower.webp"),
 };
 export const battleHudArt = {
-  player: require("../../../assets/podium/battle/hud-player.webp"),
-  cpu: require("../../../assets/podium/battle/hud-cpu.webp"),
-  turn: require("../../../assets/podium/battle/hud-turn.webp"),
-  adjust: require("../../../assets/podium/battle/hud-adjust.webp"),
-  throw: require("../../../assets/podium/battle/hud-throw.webp"),
+  player: cartoonArt['panel-purple'],
+  cpu: cartoonArt['panel-purple'],
+  turn: cartoonArt['panel-purple'],
+  adjust: cartoonArt['panel-cream'],
+  throw: cartoonArt['button-gold'],
 };
 export const battleFootAnchors = { ...starterFootAnchors, scout: 353 };
 export const battleAvatars = {

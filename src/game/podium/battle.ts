@@ -36,9 +36,9 @@ export class Battle {
   private shotAngle = 44;
   private shotPower = 72;
   private aimSearch: AimSearch | null = null;
-  constructor(arena: ArenaId) {
-    // New scenic locations reuse established, fully reachable terrain profiles.
-    this.terrain = terrainRules.create(arena === "palace" ? "global" : arena === "coast" ? "dunes" : arena);
+  constructor(_arena: ArenaId) {
+    // Scenic backdrops share the existing, fully reachable collision terrain.
+    this.terrain = terrainRules.create("global");
   }
   setPaused(value: boolean) {
     this.paused = value;

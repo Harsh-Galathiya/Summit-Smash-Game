@@ -1,0 +1,1715 @@
+{
+  "beforeBytes": 82793200,
+  "converted": [
+    {
+      "from": "ui/source/button-blue.png",
+      "to": "ui/source/button-blue.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/button-gold-pressed.png",
+      "to": "ui/source/button-gold-pressed.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/button-gold.png",
+      "to": "ui/source/button-gold.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/button-gray.png",
+      "to": "ui/source/button-gray.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/button-green.png",
+      "to": "ui/source/button-green.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/button-purple.png",
+      "to": "ui/source/button-purple.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/button-red.png",
+      "to": "ui/source/button-red.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/chest.png",
+      "to": "ui/source/chest.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/coin-stack.png",
+      "to": "ui/source/coin-stack.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/coin.png",
+      "to": "ui/source/coin.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/cup.png",
+      "to": "ui/source/cup.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/diamond-stack.png",
+      "to": "ui/source/diamond-stack.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/diamond.png",
+      "to": "ui/source/diamond.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/frame-card.png",
+      "to": "ui/source/frame-card.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/frame-selected.png",
+      "to": "ui/source/frame-selected.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/gift.png",
+      "to": "ui/source/gift.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/icon-arenas.png",
+      "to": "ui/source/icon-arenas.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/icon-back.png",
+      "to": "ui/source/icon-back.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/icon-battle.png",
+      "to": "ui/source/icon-battle.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/icon-check.png",
+      "to": "ui/source/icon-check.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/icon-chevron.png",
+      "to": "ui/source/icon-chevron.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/icon-close.png",
+      "to": "ui/source/icon-close.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/icon-fighters.png",
+      "to": "ui/source/icon-fighters.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/icon-help.png",
+      "to": "ui/source/icon-help.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/icon-home.png",
+      "to": "ui/source/icon-home.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/icon-lock.png",
+      "to": "ui/source/icon-lock.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/icon-pause.png",
+      "to": "ui/source/icon-pause.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/icon-replay.png",
+      "to": "ui/source/icon-replay.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/icon-settings.png",
+      "to": "ui/source/icon-settings.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/icon-shop.png",
+      "to": "ui/source/icon-shop.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/icon-wind.png",
+      "to": "ui/source/icon-wind.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/panel-cream.png",
+      "to": "ui/source/panel-cream.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/panel-purple.png",
+      "to": "ui/source/panel-purple.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/platform.png",
+      "to": "ui/source/platform.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/progress-fill.png",
+      "to": "ui/source/progress-fill.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/progress-track.png",
+      "to": "ui/source/progress-track.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/toggle-off.png",
+      "to": "ui/source/toggle-off.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/toggle-on.png",
+      "to": "ui/source/toggle-on.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/trophy.png",
+      "to": "ui/source/trophy.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/tutorial-aim.png",
+      "to": "ui/source/tutorial-aim.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/tutorial-pull.png",
+      "to": "ui/source/tutorial-pull.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/tutorial-release.png",
+      "to": "ui/source/tutorial-release.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/utility-disabled.png",
+      "to": "ui/source/utility-disabled.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/utility-pressed.png",
+      "to": "ui/source/utility-pressed.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/utility.png",
+      "to": "ui/source/utility.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/wallet.png",
+      "to": "ui/source/wallet.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/source/wordmark.png",
+      "to": "ui/source/wordmark.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/popups/source/popup-body.png",
+      "to": "ui/popups/source/popup-body.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/popups/source/popup-header.png",
+      "to": "ui/popups/source/popup-header.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/arena-selection/source/card-frame.png",
+      "to": "ui/arena-selection/source/card-frame.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/arena-selection/source/name-plate.png",
+      "to": "ui/arena-selection/source/name-plate.webp",
+      "lossless": true
+    },
+    {
+      "from": "ui/arena-selection/source/preview-frame.png",
+      "to": "ui/arena-selection/source/preview-frame.webp",
+      "lossless": true
+    },
+    {
+      "from": "podium/cliff-rock-texture.png",
+      "to": "podium/cliff-rock-texture.webp",
+      "lossless": true
+    }
+  ],
+  "removed": [
+    {
+      "file": "ui/source/button-blue.png",
+      "bytes": 1350253,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/button-gold-pressed.png",
+      "bytes": 1114528,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/button-gold.png",
+      "bytes": 1623319,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/button-gray.png",
+      "bytes": 1584124,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/button-green.png",
+      "bytes": 1455859,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/button-purple.png",
+      "bytes": 1466459,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/button-red.png",
+      "bytes": 1736296,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/chest.png",
+      "bytes": 1366706,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/coin-stack.png",
+      "bytes": 1231354,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/coin.png",
+      "bytes": 1407771,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/cup.png",
+      "bytes": 1066481,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/diamond-stack.png",
+      "bytes": 1027885,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/diamond.png",
+      "bytes": 1070284,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/frame-card.png",
+      "bytes": 786339,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/frame-selected.png",
+      "bytes": 692239,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/gift.png",
+      "bytes": 1292869,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/icon-arenas.png",
+      "bytes": 1016771,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/icon-back.png",
+      "bytes": 758474,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/icon-battle.png",
+      "bytes": 1124370,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/icon-check.png",
+      "bytes": 633694,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/icon-chevron.png",
+      "bytes": 649094,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/icon-close.png",
+      "bytes": 998134,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/icon-fighters.png",
+      "bytes": 1201609,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/icon-help.png",
+      "bytes": 769238,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/icon-home.png",
+      "bytes": 1118420,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/icon-lock.png",
+      "bytes": 953388,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/icon-pause.png",
+      "bytes": 825697,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/icon-replay.png",
+      "bytes": 890692,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/icon-settings.png",
+      "bytes": 1121645,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/icon-shop.png",
+      "bytes": 1447674,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/icon-wind.png",
+      "bytes": 760756,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/panel-cream.png",
+      "bytes": 1303910,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/panel-purple.png",
+      "bytes": 1597353,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/platform.png",
+      "bytes": 1356904,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/progress-fill.png",
+      "bytes": 884259,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/progress-track.png",
+      "bytes": 1144893,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/toggle-off.png",
+      "bytes": 1111530,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/toggle-on.png",
+      "bytes": 1037423,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/trophy.png",
+      "bytes": 1113611,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/tutorial-aim.png",
+      "bytes": 667111,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/tutorial-pull.png",
+      "bytes": 666212,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/tutorial-release.png",
+      "bytes": 732880,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/utility-disabled.png",
+      "bytes": 1155554,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/utility-pressed.png",
+      "bytes": 1210522,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/utility.png",
+      "bytes": 1470869,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/wallet.png",
+      "bytes": 1515327,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/source/wordmark.png",
+      "bytes": 1868430,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/popups/source/popup-body.png",
+      "bytes": 1069800,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/popups/source/popup-header.png",
+      "bytes": 895532,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/arena-selection/source/card-frame.png",
+      "bytes": 579537,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/arena-selection/source/name-plate.png",
+      "bytes": 1012106,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "ui/arena-selection/source/preview-frame.png",
+      "bytes": 456883,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "podium/cliff-rock-texture.png",
+      "bytes": 1329650,
+      "reason": "Losslessly converted source"
+    },
+    {
+      "file": "podium/pine-valley.png",
+      "bytes": 1390929,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/sunset-dunes.png",
+      "bytes": 1336748,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/shop/avatar-scout.png",
+      "bytes": 14417,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/shop/avatar-scout@2x.png",
+      "bytes": 47899,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/shop/avatar-scout@3x.png",
+      "bytes": 95822,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/shop/coin-pack@2x.png",
+      "bytes": 78176,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/shop/coin-pack@3x.png",
+      "bytes": 158325,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/shop/diamond-pack@2x.png",
+      "bytes": 61964,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/shop/diamond-pack@3x.png",
+      "bytes": 126075,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/shop/fighter-scout.png",
+      "bytes": 58963,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/shop/fighter-scout@2x.png",
+      "bytes": 194734,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/shop/fighter-scout@3x.png",
+      "bytes": 392946,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/chai-jade.png",
+      "bytes": 8503,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/chai-jade@2x.png",
+      "bytes": 17591,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/chai-jade@3x.png",
+      "bytes": 27113,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/chai-midnight.png",
+      "bytes": 8508,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/chai-midnight@2x.png",
+      "bytes": 17677,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/chai-midnight@3x.png",
+      "bytes": 27195,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/chai-royal.png",
+      "bytes": 8501,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/chai-royal@2x.png",
+      "bytes": 17579,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/chai-royal@3x.png",
+      "bytes": 27085,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/rival-jade.png",
+      "bytes": 9603,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/rival-jade@2x.png",
+      "bytes": 21347,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/rival-jade@3x.png",
+      "bytes": 33273,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/rival-midnight.png",
+      "bytes": 9573,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/rival-midnight@2x.png",
+      "bytes": 21367,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/rival-midnight@3x.png",
+      "bytes": 33278,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/rival-royal.png",
+      "bytes": 9569,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/rival-royal@2x.png",
+      "bytes": 21303,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/outfits/rival-royal@3x.png",
+      "bytes": 33284,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/locations/palm-coast.png",
+      "bytes": 1527414,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/locations/rose-palace.png",
+      "bytes": 1470311,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/avatar-chai.png",
+      "bytes": 8214,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/avatar-chai@2x.png",
+      "bytes": 16664,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/avatar-chai@3x.png",
+      "bytes": 24449,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/avatar-rival.png",
+      "bytes": 9826,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/avatar-rival@2x.png",
+      "bytes": 20610,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/avatar-rival@3x.png",
+      "bytes": 30690,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/backdrop-global.png",
+      "bytes": 1298548,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/backdrop-palace.png",
+      "bytes": 1215457,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/cup.png",
+      "bytes": 1290,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/cup@2x.png",
+      "bytes": 2299,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/cup@3x.png",
+      "bytes": 3296,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/fighter-chai.png",
+      "bytes": 23120,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/fighter-chai@2x.png",
+      "bytes": 48287,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/fighter-chai@3x.png",
+      "bytes": 75846,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/fighter-rival.png",
+      "bytes": 29718,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/fighter-rival@2x.png",
+      "bytes": 62375,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/fighter-rival@3x.png",
+      "bytes": 97293,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/scenery-coast.png",
+      "bytes": 921483,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/scenery-dunes.png",
+      "bytes": 493197,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/scenery-global.png",
+      "bytes": 881887,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/scenery-palace.png",
+      "bytes": 834015,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/scenery-pines.png",
+      "bytes": 557052,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/splash-guard-chai.png",
+      "bytes": 22705,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/splash-guard-chai@2x.png",
+      "bytes": 47650,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/splash-guard-rival.png",
+      "bytes": 27923,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/splash-guard-rival@2x.png",
+      "bytes": 58444,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "podium/battle/terrain-palace.png",
+      "bytes": 312451,
+      "reason": "Final WebP already present"
+    },
+    {
+      "file": "branding/splash-chai.svg",
+      "bytes": 64855,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "branding/splash-rival.svg",
+      "bytes": 121021,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/global-arena.jpg",
+      "bytes": 178532,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/pine-valley.webp",
+      "bytes": 82744,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/sunset-dunes.webp",
+      "bytes": 71604,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/battle/backdrop-global.webp",
+      "bytes": 91764,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/battle/backdrop-palace.webp",
+      "bytes": 66316,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/battle/scenery-coast.webp",
+      "bytes": 58034,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/battle/scenery-dunes.webp",
+      "bytes": 27644,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/battle/scenery-global.webp",
+      "bytes": 62298,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/battle/scenery-palace.webp",
+      "bytes": 50112,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/battle/scenery-pines.webp",
+      "bytes": 36334,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/battle/splash-guard-chai.webp",
+      "bytes": 11928,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/battle/splash-guard-chai@2x.webp",
+      "bytes": 25632,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/battle/splash-guard-rival.webp",
+      "bytes": 12060,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/battle/splash-guard-rival@2x.webp",
+      "bytes": 26892,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/locations/palm-coast.webp",
+      "bytes": 104314,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/locations/rose-palace.webp",
+      "bytes": 86432,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/outfits/chai-jade.svg",
+      "bytes": 47940,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/outfits/chai-midnight.svg",
+      "bytes": 47940,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/outfits/chai-royal.svg",
+      "bytes": 47940,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/outfits/rival-jade.svg",
+      "bytes": 116586,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/outfits/rival-midnight.svg",
+      "bytes": 116586,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/outfits/rival-royal.svg",
+      "bytes": 116586,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/shop/coin-pack@2x.webp",
+      "bytes": 17290,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/shop/coin-pack@3x.webp",
+      "bytes": 28674,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/shop/diamond-pack@2x.webp",
+      "bytes": 15198,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "podium/shop/diamond-pack@3x.webp",
+      "bytes": 26706,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "ui/arena-selection/card-frame.webp",
+      "bytes": 70572,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "ui/arena-selection/name-plate.webp",
+      "bytes": 21530,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "ui/arena-selection/preview-frame.webp",
+      "bytes": 42764,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "ui/popups/popup-body.webp",
+      "bytes": 29908,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "ui/popups/popup-header.webp",
+      "bytes": 24212,
+      "reason": "No runtime or maintained build input references"
+    },
+    {
+      "file": "branding/favicon.webp",
+      "bytes": 5824,
+      "reason": "No runtime or maintained build input references"
+    }
+  ],
+  "nativePng": [
+    "branding/icon.png",
+    "branding/adaptive-foreground.png",
+    "branding/splash-mark.png",
+    "branding/favicon.png"
+  ],
+  "afterBytes": 40108221,
+  "remainingPng": [
+    "branding/adaptive-foreground.png",
+    "branding/favicon.png",
+    "branding/icon.png",
+    "branding/splash-mark.png"
+  ],
+  "runtime": [
+    "assets/fonts/Baloo2.ttf",
+    "assets/ui/arena-selection/preview-frame-00.webp",
+    "assets/ui/arena-selection/preview-frame-01.webp",
+    "assets/ui/arena-selection/preview-frame-02.webp",
+    "assets/ui/arena-selection/preview-frame-10.webp",
+    "assets/ui/arena-selection/preview-frame-11.webp",
+    "assets/ui/arena-selection/preview-frame-12.webp",
+    "assets/ui/arena-selection/preview-frame-20.webp",
+    "assets/ui/arena-selection/preview-frame-21.webp",
+    "assets/ui/arena-selection/preview-frame-22.webp",
+    "assets/ui/arena-selection/card-frame-00.webp",
+    "assets/ui/arena-selection/card-frame-01.webp",
+    "assets/ui/arena-selection/card-frame-02.webp",
+    "assets/ui/arena-selection/card-frame-10.webp",
+    "assets/ui/arena-selection/card-frame-11.webp",
+    "assets/ui/arena-selection/card-frame-12.webp",
+    "assets/ui/arena-selection/card-frame-20.webp",
+    "assets/ui/arena-selection/card-frame-21.webp",
+    "assets/ui/arena-selection/card-frame-22.webp",
+    "assets/ui/arena-selection/name-plate-00.webp",
+    "assets/ui/arena-selection/name-plate-01.webp",
+    "assets/ui/arena-selection/name-plate-02.webp",
+    "assets/ui/arena-selection/name-plate-10.webp",
+    "assets/ui/arena-selection/name-plate-11.webp",
+    "assets/ui/arena-selection/name-plate-12.webp",
+    "assets/ui/arena-selection/name-plate-20.webp",
+    "assets/ui/arena-selection/name-plate-21.webp",
+    "assets/ui/arena-selection/name-plate-22.webp",
+    "assets/podium/battle/foot-anchors.json",
+    "assets/podium/battle/fighter-chai.webp",
+    "assets/podium/battle/fighter-chai@2x.webp",
+    "assets/podium/battle/fighter-chai@3x.webp",
+    "assets/podium/battle/fighter-rival.webp",
+    "assets/podium/battle/fighter-rival@2x.webp",
+    "assets/podium/battle/fighter-rival@3x.webp",
+    "assets/podium/shop/fighter-scout.webp",
+    "assets/podium/shop/fighter-scout@2x.webp",
+    "assets/podium/shop/fighter-scout@3x.webp",
+    "assets/podium/battle/terrain-palace.webp",
+    "assets/podium/battle/cup.webp",
+    "assets/podium/battle/cup@2x.webp",
+    "assets/podium/battle/cup@3x.webp",
+    "assets/ui/locations/palace.webp",
+    "assets/ui/locations/great-wall.webp",
+    "assets/ui/locations/taj-mahal.webp",
+    "assets/ui/locations/liberty-harbor.webp",
+    "assets/ui/locations/colosseum.webp",
+    "assets/ui/locations/eiffel-tower.webp",
+    "assets/podium/battle/avatar-chai.webp",
+    "assets/podium/battle/avatar-chai@2x.webp",
+    "assets/podium/battle/avatar-chai@3x.webp",
+    "assets/podium/battle/avatar-rival.webp",
+    "assets/podium/battle/avatar-rival@2x.webp",
+    "assets/podium/battle/avatar-rival@3x.webp",
+    "assets/podium/shop/avatar-scout.webp",
+    "assets/podium/shop/avatar-scout@2x.webp",
+    "assets/podium/shop/avatar-scout@3x.webp",
+    "assets/ui/panels/panel-cream.webp",
+    "assets/ui/panels/panel-cream@2x.webp",
+    "assets/ui/panels/panel-cream@3x.webp",
+    "assets/ui/panels/panel-purple.webp",
+    "assets/ui/panels/panel-purple@2x.webp",
+    "assets/ui/panels/panel-purple@3x.webp",
+    "assets/ui/cards/frame-card.webp",
+    "assets/ui/cards/frame-card@2x.webp",
+    "assets/ui/cards/frame-card@3x.webp",
+    "assets/ui/cards/frame-selected.webp",
+    "assets/ui/cards/frame-selected@2x.webp",
+    "assets/ui/cards/frame-selected@3x.webp",
+    "assets/ui/buttons/utility.webp",
+    "assets/ui/buttons/utility@2x.webp",
+    "assets/ui/buttons/utility@3x.webp",
+    "assets/ui/wallet/wallet.webp",
+    "assets/ui/wallet/wallet@2x.webp",
+    "assets/ui/wallet/wallet@3x.webp",
+    "assets/ui/cards/platform.webp",
+    "assets/ui/cards/platform@2x.webp",
+    "assets/ui/cards/platform@3x.webp",
+    "assets/ui/progress/progress-track.webp",
+    "assets/ui/progress/progress-track@2x.webp",
+    "assets/ui/progress/progress-track@3x.webp",
+    "assets/ui/progress/progress-fill.webp",
+    "assets/ui/progress/progress-fill@2x.webp",
+    "assets/ui/progress/progress-fill@3x.webp",
+    "assets/ui/buttons/button-gold-pressed.webp",
+    "assets/ui/buttons/button-gold-pressed@2x.webp",
+    "assets/ui/buttons/button-gold-pressed@3x.webp",
+    "assets/ui/buttons/utility-pressed.webp",
+    "assets/ui/buttons/utility-pressed@2x.webp",
+    "assets/ui/buttons/utility-pressed@3x.webp",
+    "assets/ui/buttons/utility-disabled.webp",
+    "assets/ui/buttons/utility-disabled@2x.webp",
+    "assets/ui/buttons/utility-disabled@3x.webp",
+    "assets/ui/progress/toggle-on.webp",
+    "assets/ui/progress/toggle-on@2x.webp",
+    "assets/ui/progress/toggle-on@3x.webp",
+    "assets/ui/progress/toggle-off.webp",
+    "assets/ui/progress/toggle-off@2x.webp",
+    "assets/ui/progress/toggle-off@3x.webp",
+    "assets/ui/buttons/button-gold.webp",
+    "assets/ui/buttons/button-gold@2x.webp",
+    "assets/ui/buttons/button-gold@3x.webp",
+    "assets/ui/buttons/button-blue.webp",
+    "assets/ui/buttons/button-blue@2x.webp",
+    "assets/ui/buttons/button-blue@3x.webp",
+    "assets/ui/buttons/button-green.webp",
+    "assets/ui/buttons/button-green@2x.webp",
+    "assets/ui/buttons/button-green@3x.webp",
+    "assets/ui/buttons/button-red.webp",
+    "assets/ui/buttons/button-red@2x.webp",
+    "assets/ui/buttons/button-red@3x.webp",
+    "assets/ui/buttons/button-purple.webp",
+    "assets/ui/buttons/button-purple@2x.webp",
+    "assets/ui/buttons/button-purple@3x.webp",
+    "assets/ui/buttons/button-gray.webp",
+    "assets/ui/buttons/button-gray@2x.webp",
+    "assets/ui/buttons/button-gray@3x.webp",
+    "assets/ui/rewards/coin.webp",
+    "assets/ui/rewards/coin@2x.webp",
+    "assets/ui/rewards/coin@3x.webp",
+    "assets/ui/rewards/diamond.webp",
+    "assets/ui/rewards/diamond@2x.webp",
+    "assets/ui/rewards/diamond@3x.webp",
+    "assets/ui/rewards/chest.webp",
+    "assets/ui/rewards/chest@2x.webp",
+    "assets/ui/rewards/chest@3x.webp",
+    "assets/ui/rewards/gift.webp",
+    "assets/ui/rewards/gift@2x.webp",
+    "assets/ui/rewards/gift@3x.webp",
+    "assets/ui/rewards/trophy.webp",
+    "assets/ui/rewards/trophy@2x.webp",
+    "assets/ui/rewards/trophy@3x.webp",
+    "assets/ui/rewards/cup.webp",
+    "assets/ui/rewards/cup@2x.webp",
+    "assets/ui/rewards/cup@3x.webp",
+    "assets/ui/rewards/coin-stack.webp",
+    "assets/ui/rewards/coin-stack@2x.webp",
+    "assets/ui/rewards/coin-stack@3x.webp",
+    "assets/ui/rewards/diamond-stack.webp",
+    "assets/ui/rewards/diamond-stack@2x.webp",
+    "assets/ui/rewards/diamond-stack@3x.webp",
+    "assets/ui/icons/icon-battle.webp",
+    "assets/ui/icons/icon-battle@2x.webp",
+    "assets/ui/icons/icon-battle@3x.webp",
+    "assets/ui/icons/icon-fighters.webp",
+    "assets/ui/icons/icon-fighters@2x.webp",
+    "assets/ui/icons/icon-fighters@3x.webp",
+    "assets/ui/icons/icon-arenas.webp",
+    "assets/ui/icons/icon-arenas@2x.webp",
+    "assets/ui/icons/icon-arenas@3x.webp",
+    "assets/ui/icons/icon-settings.webp",
+    "assets/ui/icons/icon-settings@2x.webp",
+    "assets/ui/icons/icon-settings@3x.webp",
+    "assets/ui/icons/icon-pause.webp",
+    "assets/ui/icons/icon-pause@2x.webp",
+    "assets/ui/icons/icon-pause@3x.webp",
+    "assets/ui/icons/icon-back.webp",
+    "assets/ui/icons/icon-back@2x.webp",
+    "assets/ui/icons/icon-back@3x.webp",
+    "assets/ui/icons/icon-close.webp",
+    "assets/ui/icons/icon-close@2x.webp",
+    "assets/ui/icons/icon-close@3x.webp",
+    "assets/ui/icons/icon-replay.webp",
+    "assets/ui/icons/icon-replay@2x.webp",
+    "assets/ui/icons/icon-replay@3x.webp",
+    "assets/ui/icons/icon-home.webp",
+    "assets/ui/icons/icon-home@2x.webp",
+    "assets/ui/icons/icon-home@3x.webp",
+    "assets/ui/icons/icon-help.webp",
+    "assets/ui/icons/icon-help@2x.webp",
+    "assets/ui/icons/icon-help@3x.webp",
+    "assets/ui/icons/icon-shop.webp",
+    "assets/ui/icons/icon-shop@2x.webp",
+    "assets/ui/icons/icon-shop@3x.webp",
+    "assets/ui/icons/icon-check.webp",
+    "assets/ui/icons/icon-check@2x.webp",
+    "assets/ui/icons/icon-check@3x.webp",
+    "assets/ui/icons/icon-wind.webp",
+    "assets/ui/icons/icon-wind@2x.webp",
+    "assets/ui/icons/icon-wind@3x.webp",
+    "assets/ui/icons/icon-lock.webp",
+    "assets/ui/icons/icon-lock@2x.webp",
+    "assets/ui/icons/icon-lock@3x.webp",
+    "assets/ui/icons/icon-chevron.webp",
+    "assets/ui/icons/icon-chevron@2x.webp",
+    "assets/ui/icons/icon-chevron@3x.webp",
+    "assets/ui/tutorial/tutorial-pull.webp",
+    "assets/ui/tutorial/tutorial-pull@2x.webp",
+    "assets/ui/tutorial/tutorial-pull@3x.webp",
+    "assets/ui/tutorial/tutorial-aim.webp",
+    "assets/ui/tutorial/tutorial-aim@2x.webp",
+    "assets/ui/tutorial/tutorial-aim@3x.webp",
+    "assets/ui/tutorial/tutorial-release.webp",
+    "assets/ui/tutorial/tutorial-release@2x.webp",
+    "assets/ui/tutorial/tutorial-release@3x.webp",
+    "assets/ui/branding/wordmark.webp",
+    "assets/ui/branding/wordmark@2x.webp",
+    "assets/ui/branding/wordmark@3x.webp",
+    "assets/ui/panels/panel-cream-00.webp",
+    "assets/ui/panels/panel-cream-00@2x.webp",
+    "assets/ui/panels/panel-cream-00@3x.webp",
+    "assets/ui/panels/panel-cream-01.webp",
+    "assets/ui/panels/panel-cream-01@2x.webp",
+    "assets/ui/panels/panel-cream-01@3x.webp",
+    "assets/ui/panels/panel-cream-02.webp",
+    "assets/ui/panels/panel-cream-02@2x.webp",
+    "assets/ui/panels/panel-cream-02@3x.webp",
+    "assets/ui/panels/panel-cream-10.webp",
+    "assets/ui/panels/panel-cream-10@2x.webp",
+    "assets/ui/panels/panel-cream-10@3x.webp",
+    "assets/ui/panels/panel-cream-11.webp",
+    "assets/ui/panels/panel-cream-11@2x.webp",
+    "assets/ui/panels/panel-cream-11@3x.webp",
+    "assets/ui/panels/panel-cream-12.webp",
+    "assets/ui/panels/panel-cream-12@2x.webp",
+    "assets/ui/panels/panel-cream-12@3x.webp",
+    "assets/ui/panels/panel-cream-20.webp",
+    "assets/ui/panels/panel-cream-20@2x.webp",
+    "assets/ui/panels/panel-cream-20@3x.webp",
+    "assets/ui/panels/panel-cream-21.webp",
+    "assets/ui/panels/panel-cream-21@2x.webp",
+    "assets/ui/panels/panel-cream-21@3x.webp",
+    "assets/ui/panels/panel-cream-22.webp",
+    "assets/ui/panels/panel-cream-22@2x.webp",
+    "assets/ui/panels/panel-cream-22@3x.webp",
+    "assets/ui/panels/panel-purple-00.webp",
+    "assets/ui/panels/panel-purple-00@2x.webp",
+    "assets/ui/panels/panel-purple-00@3x.webp",
+    "assets/ui/panels/panel-purple-01.webp",
+    "assets/ui/panels/panel-purple-01@2x.webp",
+    "assets/ui/panels/panel-purple-01@3x.webp",
+    "assets/ui/panels/panel-purple-02.webp",
+    "assets/ui/panels/panel-purple-02@2x.webp",
+    "assets/ui/panels/panel-purple-02@3x.webp",
+    "assets/ui/panels/panel-purple-10.webp",
+    "assets/ui/panels/panel-purple-10@2x.webp",
+    "assets/ui/panels/panel-purple-10@3x.webp",
+    "assets/ui/panels/panel-purple-11.webp",
+    "assets/ui/panels/panel-purple-11@2x.webp",
+    "assets/ui/panels/panel-purple-11@3x.webp",
+    "assets/ui/panels/panel-purple-12.webp",
+    "assets/ui/panels/panel-purple-12@2x.webp",
+    "assets/ui/panels/panel-purple-12@3x.webp",
+    "assets/ui/panels/panel-purple-20.webp",
+    "assets/ui/panels/panel-purple-20@2x.webp",
+    "assets/ui/panels/panel-purple-20@3x.webp",
+    "assets/ui/panels/panel-purple-21.webp",
+    "assets/ui/panels/panel-purple-21@2x.webp",
+    "assets/ui/panels/panel-purple-21@3x.webp",
+    "assets/ui/panels/panel-purple-22.webp",
+    "assets/ui/panels/panel-purple-22@2x.webp",
+    "assets/ui/panels/panel-purple-22@3x.webp",
+    "assets/ui/cards/frame-card-00.webp",
+    "assets/ui/cards/frame-card-00@2x.webp",
+    "assets/ui/cards/frame-card-00@3x.webp",
+    "assets/ui/cards/frame-card-01.webp",
+    "assets/ui/cards/frame-card-01@2x.webp",
+    "assets/ui/cards/frame-card-01@3x.webp",
+    "assets/ui/cards/frame-card-02.webp",
+    "assets/ui/cards/frame-card-02@2x.webp",
+    "assets/ui/cards/frame-card-02@3x.webp",
+    "assets/ui/cards/frame-card-10.webp",
+    "assets/ui/cards/frame-card-10@2x.webp",
+    "assets/ui/cards/frame-card-10@3x.webp",
+    "assets/ui/cards/frame-card-11.webp",
+    "assets/ui/cards/frame-card-11@2x.webp",
+    "assets/ui/cards/frame-card-11@3x.webp",
+    "assets/ui/cards/frame-card-12.webp",
+    "assets/ui/cards/frame-card-12@2x.webp",
+    "assets/ui/cards/frame-card-12@3x.webp",
+    "assets/ui/cards/frame-card-20.webp",
+    "assets/ui/cards/frame-card-20@2x.webp",
+    "assets/ui/cards/frame-card-20@3x.webp",
+    "assets/ui/cards/frame-card-21.webp",
+    "assets/ui/cards/frame-card-21@2x.webp",
+    "assets/ui/cards/frame-card-21@3x.webp",
+    "assets/ui/cards/frame-card-22.webp",
+    "assets/ui/cards/frame-card-22@2x.webp",
+    "assets/ui/cards/frame-card-22@3x.webp",
+    "assets/ui/cards/frame-selected-00.webp",
+    "assets/ui/cards/frame-selected-00@2x.webp",
+    "assets/ui/cards/frame-selected-00@3x.webp",
+    "assets/ui/cards/frame-selected-01.webp",
+    "assets/ui/cards/frame-selected-01@2x.webp",
+    "assets/ui/cards/frame-selected-01@3x.webp",
+    "assets/ui/cards/frame-selected-02.webp",
+    "assets/ui/cards/frame-selected-02@2x.webp",
+    "assets/ui/cards/frame-selected-02@3x.webp",
+    "assets/ui/cards/frame-selected-10.webp",
+    "assets/ui/cards/frame-selected-10@2x.webp",
+    "assets/ui/cards/frame-selected-10@3x.webp",
+    "assets/ui/cards/frame-selected-11.webp",
+    "assets/ui/cards/frame-selected-11@2x.webp",
+    "assets/ui/cards/frame-selected-11@3x.webp",
+    "assets/ui/cards/frame-selected-12.webp",
+    "assets/ui/cards/frame-selected-12@2x.webp",
+    "assets/ui/cards/frame-selected-12@3x.webp",
+    "assets/ui/cards/frame-selected-20.webp",
+    "assets/ui/cards/frame-selected-20@2x.webp",
+    "assets/ui/cards/frame-selected-20@3x.webp",
+    "assets/ui/cards/frame-selected-21.webp",
+    "assets/ui/cards/frame-selected-21@2x.webp",
+    "assets/ui/cards/frame-selected-21@3x.webp",
+    "assets/ui/cards/frame-selected-22.webp",
+    "assets/ui/cards/frame-selected-22@2x.webp",
+    "assets/ui/cards/frame-selected-22@3x.webp",
+    "assets/ui/buttons/utility-00.webp",
+    "assets/ui/buttons/utility-00@2x.webp",
+    "assets/ui/buttons/utility-00@3x.webp",
+    "assets/ui/buttons/utility-01.webp",
+    "assets/ui/buttons/utility-01@2x.webp",
+    "assets/ui/buttons/utility-01@3x.webp",
+    "assets/ui/buttons/utility-02.webp",
+    "assets/ui/buttons/utility-02@2x.webp",
+    "assets/ui/buttons/utility-02@3x.webp",
+    "assets/ui/buttons/utility-10.webp",
+    "assets/ui/buttons/utility-10@2x.webp",
+    "assets/ui/buttons/utility-10@3x.webp",
+    "assets/ui/buttons/utility-11.webp",
+    "assets/ui/buttons/utility-11@2x.webp",
+    "assets/ui/buttons/utility-11@3x.webp",
+    "assets/ui/buttons/utility-12.webp",
+    "assets/ui/buttons/utility-12@2x.webp",
+    "assets/ui/buttons/utility-12@3x.webp",
+    "assets/ui/buttons/utility-20.webp",
+    "assets/ui/buttons/utility-20@2x.webp",
+    "assets/ui/buttons/utility-20@3x.webp",
+    "assets/ui/buttons/utility-21.webp",
+    "assets/ui/buttons/utility-21@2x.webp",
+    "assets/ui/buttons/utility-21@3x.webp",
+    "assets/ui/buttons/utility-22.webp",
+    "assets/ui/buttons/utility-22@2x.webp",
+    "assets/ui/buttons/utility-22@3x.webp",
+    "assets/ui/wallet/wallet-00.webp",
+    "assets/ui/wallet/wallet-00@2x.webp",
+    "assets/ui/wallet/wallet-00@3x.webp",
+    "assets/ui/wallet/wallet-01.webp",
+    "assets/ui/wallet/wallet-01@2x.webp",
+    "assets/ui/wallet/wallet-01@3x.webp",
+    "assets/ui/wallet/wallet-02.webp",
+    "assets/ui/wallet/wallet-02@2x.webp",
+    "assets/ui/wallet/wallet-02@3x.webp",
+    "assets/ui/wallet/wallet-10.webp",
+    "assets/ui/wallet/wallet-10@2x.webp",
+    "assets/ui/wallet/wallet-10@3x.webp",
+    "assets/ui/wallet/wallet-11.webp",
+    "assets/ui/wallet/wallet-11@2x.webp",
+    "assets/ui/wallet/wallet-11@3x.webp",
+    "assets/ui/wallet/wallet-12.webp",
+    "assets/ui/wallet/wallet-12@2x.webp",
+    "assets/ui/wallet/wallet-12@3x.webp",
+    "assets/ui/wallet/wallet-20.webp",
+    "assets/ui/wallet/wallet-20@2x.webp",
+    "assets/ui/wallet/wallet-20@3x.webp",
+    "assets/ui/wallet/wallet-21.webp",
+    "assets/ui/wallet/wallet-21@2x.webp",
+    "assets/ui/wallet/wallet-21@3x.webp",
+    "assets/ui/wallet/wallet-22.webp",
+    "assets/ui/wallet/wallet-22@2x.webp",
+    "assets/ui/wallet/wallet-22@3x.webp",
+    "assets/ui/progress/progress-track-00.webp",
+    "assets/ui/progress/progress-track-00@2x.webp",
+    "assets/ui/progress/progress-track-00@3x.webp",
+    "assets/ui/progress/progress-track-01.webp",
+    "assets/ui/progress/progress-track-01@2x.webp",
+    "assets/ui/progress/progress-track-01@3x.webp",
+    "assets/ui/progress/progress-track-02.webp",
+    "assets/ui/progress/progress-track-02@2x.webp",
+    "assets/ui/progress/progress-track-02@3x.webp",
+    "assets/ui/progress/progress-track-10.webp",
+    "assets/ui/progress/progress-track-10@2x.webp",
+    "assets/ui/progress/progress-track-10@3x.webp",
+    "assets/ui/progress/progress-track-11.webp",
+    "assets/ui/progress/progress-track-11@2x.webp",
+    "assets/ui/progress/progress-track-11@3x.webp",
+    "assets/ui/progress/progress-track-12.webp",
+    "assets/ui/progress/progress-track-12@2x.webp",
+    "assets/ui/progress/progress-track-12@3x.webp",
+    "assets/ui/progress/progress-track-20.webp",
+    "assets/ui/progress/progress-track-20@2x.webp",
+    "assets/ui/progress/progress-track-20@3x.webp",
+    "assets/ui/progress/progress-track-21.webp",
+    "assets/ui/progress/progress-track-21@2x.webp",
+    "assets/ui/progress/progress-track-21@3x.webp",
+    "assets/ui/progress/progress-track-22.webp",
+    "assets/ui/progress/progress-track-22@2x.webp",
+    "assets/ui/progress/progress-track-22@3x.webp",
+    "assets/ui/progress/progress-fill-00.webp",
+    "assets/ui/progress/progress-fill-00@2x.webp",
+    "assets/ui/progress/progress-fill-00@3x.webp",
+    "assets/ui/progress/progress-fill-01.webp",
+    "assets/ui/progress/progress-fill-01@2x.webp",
+    "assets/ui/progress/progress-fill-01@3x.webp",
+    "assets/ui/progress/progress-fill-02.webp",
+    "assets/ui/progress/progress-fill-02@2x.webp",
+    "assets/ui/progress/progress-fill-02@3x.webp",
+    "assets/ui/progress/progress-fill-10.webp",
+    "assets/ui/progress/progress-fill-10@2x.webp",
+    "assets/ui/progress/progress-fill-10@3x.webp",
+    "assets/ui/progress/progress-fill-11.webp",
+    "assets/ui/progress/progress-fill-11@2x.webp",
+    "assets/ui/progress/progress-fill-11@3x.webp",
+    "assets/ui/progress/progress-fill-12.webp",
+    "assets/ui/progress/progress-fill-12@2x.webp",
+    "assets/ui/progress/progress-fill-12@3x.webp",
+    "assets/ui/progress/progress-fill-20.webp",
+    "assets/ui/progress/progress-fill-20@2x.webp",
+    "assets/ui/progress/progress-fill-20@3x.webp",
+    "assets/ui/progress/progress-fill-21.webp",
+    "assets/ui/progress/progress-fill-21@2x.webp",
+    "assets/ui/progress/progress-fill-21@3x.webp",
+    "assets/ui/progress/progress-fill-22.webp",
+    "assets/ui/progress/progress-fill-22@2x.webp",
+    "assets/ui/progress/progress-fill-22@3x.webp",
+    "assets/ui/buttons/button-gold-pressed-00.webp",
+    "assets/ui/buttons/button-gold-pressed-00@2x.webp",
+    "assets/ui/buttons/button-gold-pressed-00@3x.webp",
+    "assets/ui/buttons/button-gold-pressed-01.webp",
+    "assets/ui/buttons/button-gold-pressed-01@2x.webp",
+    "assets/ui/buttons/button-gold-pressed-01@3x.webp",
+    "assets/ui/buttons/button-gold-pressed-02.webp",
+    "assets/ui/buttons/button-gold-pressed-02@2x.webp",
+    "assets/ui/buttons/button-gold-pressed-02@3x.webp",
+    "assets/ui/buttons/button-gold-pressed-10.webp",
+    "assets/ui/buttons/button-gold-pressed-10@2x.webp",
+    "assets/ui/buttons/button-gold-pressed-10@3x.webp",
+    "assets/ui/buttons/button-gold-pressed-11.webp",
+    "assets/ui/buttons/button-gold-pressed-11@2x.webp",
+    "assets/ui/buttons/button-gold-pressed-11@3x.webp",
+    "assets/ui/buttons/button-gold-pressed-12.webp",
+    "assets/ui/buttons/button-gold-pressed-12@2x.webp",
+    "assets/ui/buttons/button-gold-pressed-12@3x.webp",
+    "assets/ui/buttons/button-gold-pressed-20.webp",
+    "assets/ui/buttons/button-gold-pressed-20@2x.webp",
+    "assets/ui/buttons/button-gold-pressed-20@3x.webp",
+    "assets/ui/buttons/button-gold-pressed-21.webp",
+    "assets/ui/buttons/button-gold-pressed-21@2x.webp",
+    "assets/ui/buttons/button-gold-pressed-21@3x.webp",
+    "assets/ui/buttons/button-gold-pressed-22.webp",
+    "assets/ui/buttons/button-gold-pressed-22@2x.webp",
+    "assets/ui/buttons/button-gold-pressed-22@3x.webp",
+    "assets/ui/buttons/utility-pressed-00.webp",
+    "assets/ui/buttons/utility-pressed-00@2x.webp",
+    "assets/ui/buttons/utility-pressed-00@3x.webp",
+    "assets/ui/buttons/utility-pressed-01.webp",
+    "assets/ui/buttons/utility-pressed-01@2x.webp",
+    "assets/ui/buttons/utility-pressed-01@3x.webp",
+    "assets/ui/buttons/utility-pressed-02.webp",
+    "assets/ui/buttons/utility-pressed-02@2x.webp",
+    "assets/ui/buttons/utility-pressed-02@3x.webp",
+    "assets/ui/buttons/utility-pressed-10.webp",
+    "assets/ui/buttons/utility-pressed-10@2x.webp",
+    "assets/ui/buttons/utility-pressed-10@3x.webp",
+    "assets/ui/buttons/utility-pressed-11.webp",
+    "assets/ui/buttons/utility-pressed-11@2x.webp",
+    "assets/ui/buttons/utility-pressed-11@3x.webp",
+    "assets/ui/buttons/utility-pressed-12.webp",
+    "assets/ui/buttons/utility-pressed-12@2x.webp",
+    "assets/ui/buttons/utility-pressed-12@3x.webp",
+    "assets/ui/buttons/utility-pressed-20.webp",
+    "assets/ui/buttons/utility-pressed-20@2x.webp",
+    "assets/ui/buttons/utility-pressed-20@3x.webp",
+    "assets/ui/buttons/utility-pressed-21.webp",
+    "assets/ui/buttons/utility-pressed-21@2x.webp",
+    "assets/ui/buttons/utility-pressed-21@3x.webp",
+    "assets/ui/buttons/utility-pressed-22.webp",
+    "assets/ui/buttons/utility-pressed-22@2x.webp",
+    "assets/ui/buttons/utility-pressed-22@3x.webp",
+    "assets/ui/buttons/utility-disabled-00.webp",
+    "assets/ui/buttons/utility-disabled-00@2x.webp",
+    "assets/ui/buttons/utility-disabled-00@3x.webp",
+    "assets/ui/buttons/utility-disabled-01.webp",
+    "assets/ui/buttons/utility-disabled-01@2x.webp",
+    "assets/ui/buttons/utility-disabled-01@3x.webp",
+    "assets/ui/buttons/utility-disabled-02.webp",
+    "assets/ui/buttons/utility-disabled-02@2x.webp",
+    "assets/ui/buttons/utility-disabled-02@3x.webp",
+    "assets/ui/buttons/utility-disabled-10.webp",
+    "assets/ui/buttons/utility-disabled-10@2x.webp",
+    "assets/ui/buttons/utility-disabled-10@3x.webp",
+    "assets/ui/buttons/utility-disabled-11.webp",
+    "assets/ui/buttons/utility-disabled-11@2x.webp",
+    "assets/ui/buttons/utility-disabled-11@3x.webp",
+    "assets/ui/buttons/utility-disabled-12.webp",
+    "assets/ui/buttons/utility-disabled-12@2x.webp",
+    "assets/ui/buttons/utility-disabled-12@3x.webp",
+    "assets/ui/buttons/utility-disabled-20.webp",
+    "assets/ui/buttons/utility-disabled-20@2x.webp",
+    "assets/ui/buttons/utility-disabled-20@3x.webp",
+    "assets/ui/buttons/utility-disabled-21.webp",
+    "assets/ui/buttons/utility-disabled-21@2x.webp",
+    "assets/ui/buttons/utility-disabled-21@3x.webp",
+    "assets/ui/buttons/utility-disabled-22.webp",
+    "assets/ui/buttons/utility-disabled-22@2x.webp",
+    "assets/ui/buttons/utility-disabled-22@3x.webp",
+    "assets/ui/buttons/button-gold-00.webp",
+    "assets/ui/buttons/button-gold-00@2x.webp",
+    "assets/ui/buttons/button-gold-00@3x.webp",
+    "assets/ui/buttons/button-gold-01.webp",
+    "assets/ui/buttons/button-gold-01@2x.webp",
+    "assets/ui/buttons/button-gold-01@3x.webp",
+    "assets/ui/buttons/button-gold-02.webp",
+    "assets/ui/buttons/button-gold-02@2x.webp",
+    "assets/ui/buttons/button-gold-02@3x.webp",
+    "assets/ui/buttons/button-gold-10.webp",
+    "assets/ui/buttons/button-gold-10@2x.webp",
+    "assets/ui/buttons/button-gold-10@3x.webp",
+    "assets/ui/buttons/button-gold-11.webp",
+    "assets/ui/buttons/button-gold-11@2x.webp",
+    "assets/ui/buttons/button-gold-11@3x.webp",
+    "assets/ui/buttons/button-gold-12.webp",
+    "assets/ui/buttons/button-gold-12@2x.webp",
+    "assets/ui/buttons/button-gold-12@3x.webp",
+    "assets/ui/buttons/button-gold-20.webp",
+    "assets/ui/buttons/button-gold-20@2x.webp",
+    "assets/ui/buttons/button-gold-20@3x.webp",
+    "assets/ui/buttons/button-gold-21.webp",
+    "assets/ui/buttons/button-gold-21@2x.webp",
+    "assets/ui/buttons/button-gold-21@3x.webp",
+    "assets/ui/buttons/button-gold-22.webp",
+    "assets/ui/buttons/button-gold-22@2x.webp",
+    "assets/ui/buttons/button-gold-22@3x.webp",
+    "assets/ui/buttons/button-blue-00.webp",
+    "assets/ui/buttons/button-blue-00@2x.webp",
+    "assets/ui/buttons/button-blue-00@3x.webp",
+    "assets/ui/buttons/button-blue-01.webp",
+    "assets/ui/buttons/button-blue-01@2x.webp",
+    "assets/ui/buttons/button-blue-01@3x.webp",
+    "assets/ui/buttons/button-blue-02.webp",
+    "assets/ui/buttons/button-blue-02@2x.webp",
+    "assets/ui/buttons/button-blue-02@3x.webp",
+    "assets/ui/buttons/button-blue-10.webp",
+    "assets/ui/buttons/button-blue-10@2x.webp",
+    "assets/ui/buttons/button-blue-10@3x.webp",
+    "assets/ui/buttons/button-blue-11.webp",
+    "assets/ui/buttons/button-blue-11@2x.webp",
+    "assets/ui/buttons/button-blue-11@3x.webp",
+    "assets/ui/buttons/button-blue-12.webp",
+    "assets/ui/buttons/button-blue-12@2x.webp",
+    "assets/ui/buttons/button-blue-12@3x.webp",
+    "assets/ui/buttons/button-blue-20.webp",
+    "assets/ui/buttons/button-blue-20@2x.webp",
+    "assets/ui/buttons/button-blue-20@3x.webp",
+    "assets/ui/buttons/button-blue-21.webp",
+    "assets/ui/buttons/button-blue-21@2x.webp",
+    "assets/ui/buttons/button-blue-21@3x.webp",
+    "assets/ui/buttons/button-blue-22.webp",
+    "assets/ui/buttons/button-blue-22@2x.webp",
+    "assets/ui/buttons/button-blue-22@3x.webp",
+    "assets/ui/buttons/button-green-00.webp",
+    "assets/ui/buttons/button-green-00@2x.webp",
+    "assets/ui/buttons/button-green-00@3x.webp",
+    "assets/ui/buttons/button-green-01.webp",
+    "assets/ui/buttons/button-green-01@2x.webp",
+    "assets/ui/buttons/button-green-01@3x.webp",
+    "assets/ui/buttons/button-green-02.webp",
+    "assets/ui/buttons/button-green-02@2x.webp",
+    "assets/ui/buttons/button-green-02@3x.webp",
+    "assets/ui/buttons/button-green-10.webp",
+    "assets/ui/buttons/button-green-10@2x.webp",
+    "assets/ui/buttons/button-green-10@3x.webp",
+    "assets/ui/buttons/button-green-11.webp",
+    "assets/ui/buttons/button-green-11@2x.webp",
+    "assets/ui/buttons/button-green-11@3x.webp",
+    "assets/ui/buttons/button-green-12.webp",
+    "assets/ui/buttons/button-green-12@2x.webp",
+    "assets/ui/buttons/button-green-12@3x.webp",
+    "assets/ui/buttons/button-green-20.webp",
+    "assets/ui/buttons/button-green-20@2x.webp",
+    "assets/ui/buttons/button-green-20@3x.webp",
+    "assets/ui/buttons/button-green-21.webp",
+    "assets/ui/buttons/button-green-21@2x.webp",
+    "assets/ui/buttons/button-green-21@3x.webp",
+    "assets/ui/buttons/button-green-22.webp",
+    "assets/ui/buttons/button-green-22@2x.webp",
+    "assets/ui/buttons/button-green-22@3x.webp",
+    "assets/ui/buttons/button-red-00.webp",
+    "assets/ui/buttons/button-red-00@2x.webp",
+    "assets/ui/buttons/button-red-00@3x.webp",
+    "assets/ui/buttons/button-red-01.webp",
+    "assets/ui/buttons/button-red-01@2x.webp",
+    "assets/ui/buttons/button-red-01@3x.webp",
+    "assets/ui/buttons/button-red-02.webp",
+    "assets/ui/buttons/button-red-02@2x.webp",
+    "assets/ui/buttons/button-red-02@3x.webp",
+    "assets/ui/buttons/button-red-10.webp",
+    "assets/ui/buttons/button-red-10@2x.webp",
+    "assets/ui/buttons/button-red-10@3x.webp",
+    "assets/ui/buttons/button-red-11.webp",
+    "assets/ui/buttons/button-red-11@2x.webp",
+    "assets/ui/buttons/button-red-11@3x.webp",
+    "assets/ui/buttons/button-red-12.webp",
+    "assets/ui/buttons/button-red-12@2x.webp",
+    "assets/ui/buttons/button-red-12@3x.webp",
+    "assets/ui/buttons/button-red-20.webp",
+    "assets/ui/buttons/button-red-20@2x.webp",
+    "assets/ui/buttons/button-red-20@3x.webp",
+    "assets/ui/buttons/button-red-21.webp",
+    "assets/ui/buttons/button-red-21@2x.webp",
+    "assets/ui/buttons/button-red-21@3x.webp",
+    "assets/ui/buttons/button-red-22.webp",
+    "assets/ui/buttons/button-red-22@2x.webp",
+    "assets/ui/buttons/button-red-22@3x.webp",
+    "assets/ui/buttons/button-purple-00.webp",
+    "assets/ui/buttons/button-purple-00@2x.webp",
+    "assets/ui/buttons/button-purple-00@3x.webp",
+    "assets/ui/buttons/button-purple-01.webp",
+    "assets/ui/buttons/button-purple-01@2x.webp",
+    "assets/ui/buttons/button-purple-01@3x.webp",
+    "assets/ui/buttons/button-purple-02.webp",
+    "assets/ui/buttons/button-purple-02@2x.webp",
+    "assets/ui/buttons/button-purple-02@3x.webp",
+    "assets/ui/buttons/button-purple-10.webp",
+    "assets/ui/buttons/button-purple-10@2x.webp",
+    "assets/ui/buttons/button-purple-10@3x.webp",
+    "assets/ui/buttons/button-purple-11.webp",
+    "assets/ui/buttons/button-purple-11@2x.webp",
+    "assets/ui/buttons/button-purple-11@3x.webp",
+    "assets/ui/buttons/button-purple-12.webp",
+    "assets/ui/buttons/button-purple-12@2x.webp",
+    "assets/ui/buttons/button-purple-12@3x.webp",
+    "assets/ui/buttons/button-purple-20.webp",
+    "assets/ui/buttons/button-purple-20@2x.webp",
+    "assets/ui/buttons/button-purple-20@3x.webp",
+    "assets/ui/buttons/button-purple-21.webp",
+    "assets/ui/buttons/button-purple-21@2x.webp",
+    "assets/ui/buttons/button-purple-21@3x.webp",
+    "assets/ui/buttons/button-purple-22.webp",
+    "assets/ui/buttons/button-purple-22@2x.webp",
+    "assets/ui/buttons/button-purple-22@3x.webp",
+    "assets/ui/buttons/button-gray-00.webp",
+    "assets/ui/buttons/button-gray-00@2x.webp",
+    "assets/ui/buttons/button-gray-00@3x.webp",
+    "assets/ui/buttons/button-gray-01.webp",
+    "assets/ui/buttons/button-gray-01@2x.webp",
+    "assets/ui/buttons/button-gray-01@3x.webp",
+    "assets/ui/buttons/button-gray-02.webp",
+    "assets/ui/buttons/button-gray-02@2x.webp",
+    "assets/ui/buttons/button-gray-02@3x.webp",
+    "assets/ui/buttons/button-gray-10.webp",
+    "assets/ui/buttons/button-gray-10@2x.webp",
+    "assets/ui/buttons/button-gray-10@3x.webp",
+    "assets/ui/buttons/button-gray-11.webp",
+    "assets/ui/buttons/button-gray-11@2x.webp",
+    "assets/ui/buttons/button-gray-11@3x.webp",
+    "assets/ui/buttons/button-gray-12.webp",
+    "assets/ui/buttons/button-gray-12@2x.webp",
+    "assets/ui/buttons/button-gray-12@3x.webp",
+    "assets/ui/buttons/button-gray-20.webp",
+    "assets/ui/buttons/button-gray-20@2x.webp",
+    "assets/ui/buttons/button-gray-20@3x.webp",
+    "assets/ui/buttons/button-gray-21.webp",
+    "assets/ui/buttons/button-gray-21@2x.webp",
+    "assets/ui/buttons/button-gray-21@3x.webp",
+    "assets/ui/buttons/button-gray-22.webp",
+    "assets/ui/buttons/button-gray-22@2x.webp",
+    "assets/ui/buttons/button-gray-22@3x.webp",
+    "assets/podium/outfits/chai-royal.webp",
+    "assets/podium/outfits/chai-royal@2x.webp",
+    "assets/podium/outfits/chai-royal@3x.webp",
+    "assets/podium/outfits/chai-jade.webp",
+    "assets/podium/outfits/chai-jade@2x.webp",
+    "assets/podium/outfits/chai-jade@3x.webp",
+    "assets/podium/outfits/chai-midnight.webp",
+    "assets/podium/outfits/chai-midnight@2x.webp",
+    "assets/podium/outfits/chai-midnight@3x.webp",
+    "assets/podium/outfits/rival-royal.webp",
+    "assets/podium/outfits/rival-royal@2x.webp",
+    "assets/podium/outfits/rival-royal@3x.webp",
+    "assets/podium/outfits/rival-jade.webp",
+    "assets/podium/outfits/rival-jade@2x.webp",
+    "assets/podium/outfits/rival-jade@3x.webp",
+    "assets/podium/outfits/rival-midnight.webp",
+    "assets/podium/outfits/rival-midnight@2x.webp",
+    "assets/podium/outfits/rival-midnight@3x.webp",
+    "assets/ui/popups/popup-body-00.webp",
+    "assets/ui/popups/popup-body-01.webp",
+    "assets/ui/popups/popup-body-02.webp",
+    "assets/ui/popups/popup-body-10.webp",
+    "assets/ui/popups/popup-body-11.webp",
+    "assets/ui/popups/popup-body-12.webp",
+    "assets/ui/popups/popup-body-20.webp",
+    "assets/ui/popups/popup-body-21.webp",
+    "assets/ui/popups/popup-body-22.webp",
+    "assets/ui/popups/popup-header-00.webp",
+    "assets/ui/popups/popup-header-01.webp",
+    "assets/ui/popups/popup-header-02.webp",
+    "assets/ui/popups/popup-header-10.webp",
+    "assets/ui/popups/popup-header-11.webp",
+    "assets/ui/popups/popup-header-12.webp",
+    "assets/ui/popups/popup-header-20.webp",
+    "assets/ui/popups/popup-header-21.webp",
+    "assets/ui/popups/popup-header-22.webp",
+    "assets/branding/icon.png",
+    "assets/branding/adaptive-foreground.png",
+    "assets/branding/favicon.png",
+    "assets/branding/splash-mark.png"
+  ],
+  "runtimeWebPBytes": 3352290
+}

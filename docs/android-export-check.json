@@ -1,0 +1,13 @@
+{
+  "platform": "android",
+  "passed": true,
+  "bundleBytes": 4370760,
+  "assets": 719,
+  "extensions": {
+    "png": 24,
+    "ttf": 2,
+    "xml": 2,
+    "webp": 691
+  },
+  "note": "Dependency-owned PNG/XML assets are retained; project runtime game artwork is WebP."
+}

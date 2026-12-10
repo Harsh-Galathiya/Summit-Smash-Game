@@ -12,6 +12,25 @@ require.extensions[".ts"] = (module, filename) => {
 };
 const { Battle } = require("../src/game/podium/battle.ts");
 const { physics, terrainRules } = require("../src/game/podium/rules.ts");
+const { artworkLoadReducer, initialArtworkLoad, allBattleArtwork } = require('../src/game/podium/artwork-loading.ts');
+{
+  let state = initialArtworkLoad;
+  for (const bit of [1, 2, 4, 8]) state = artworkLoadReducer(state, {type:'loaded', bit});
+  state = artworkLoadReducer(state, {type:'timeout'});
+  assert.equal(state.issue, 'slow', 'Slow loading is not reported as a missing image');
+  assert.notEqual(state.loaded, allBattleArtwork, 'Gameplay waits for the final image');
+  state = artworkLoadReducer(state, {type:'loaded', bit:16});
+  assert.equal(state.loaded, allBattleArtwork, 'An image arriving after the timeout completes readiness');
+  assert.equal(state.issue, null, 'Late success dismisses the recovery overlay');
+  assert.equal(artworkLoadReducer(state, {type:'timeout'}), state, 'A queued timeout cannot reject a ready arena');
+  assert.equal(artworkLoadReducer(state, {type:'loaded',bit:16}), state, 'Duplicate load callbacks are harmless');
+  let failed = artworkLoadReducer(initialArtworkLoad, {type:'failed'});
+  failed = artworkLoadReducer(failed, {type:'timeout'});
+  assert.equal(failed.issue, 'failed', 'A real image failure retains its error message');
+  for (const bit of [1,2,4,8,16]) failed = artworkLoadReducer(failed, {type:'loaded',bit});
+  assert.equal(failed.issue, null, 'Successful image recovery clears a prior failure');
+  console.log('PASS slow artwork loading, late completion, real failure recovery and duplicate callbacks');
+}
 function advanceUntil(game, condition, maxSteps = 3000) {
   for (let i = 0; i < maxSteps; i++) {
     game.step(1 / 60, 16 / 9);
@@ -38,7 +57,7 @@ function exhaustiveAim(origin, direction, wind, ground, target, preferred) {
 const originalRandom = Math.random;
 Math.random = () => 0.5;
 try {
-  for (const arena of ["global", "dunes", "pines", "palace", "coast"]) {
+  for (const arena of ["palace", "great-wall", "taj-mahal", "liberty-harbor", "colosseum", "eiffel-tower"]) {
     const game = new Battle(arena);
     for (const aspect of [16 / 9, 20 / 9, 4 / 3]) {
       game.prepareViewport(aspect);
@@ -116,7 +135,7 @@ try {
     assert.equal(miss.power, 20, "AI must preserve player aim");
   }
   const sling = new terrainRules.SlingAim();
-  const invalid = new Battle("global");
+  const invalid = new Battle("palace");
   advanceUntil(invalid, () => invalid.canAim());
   invalid.aim(NaN, Infinity);
   assert.equal(invalid.angle, 44);

@@ -26,12 +26,19 @@ console.log("PASS battle rewards, streak bonuses, affordable purchases, repeat e
 require.extensions[".png"] = (module, filename) => { module.exports = filename; };
 require.extensions[".webp"] = (module, filename) => { module.exports = filename; };
 require.extensions[".jpg"] = (module, filename) => { module.exports = filename; };
-const { sanitizeProfile, localDay, claimDailyBonus, buyOrSelectHero, exchangeCoins } = require("../src/game/podium/profile-data.ts");
+const { sanitizeProfile, localDay, claimDailyBonus, buyOrSelectHero, exchangeCoins, exchangeDiamonds } = require("../src/game/podium/profile-data.ts");
 const migrated = sanitizeProfile({ hero: "rival", arena: "pines", coins: 1200, gems: 4, battles: 8, wins: 3, streak: 1, lastClaim: "2026-11-26", shake: false, vibration: true });
 assert.equal(migrated.coins, 1200);
 assert.equal(migrated.hero, "rival");
 assert.equal(sanitizeProfile({ arena: "palace" }).arena, "palace", "New palace selection persists");
-assert.equal(sanitizeProfile({ arena: "coast" }).arena, "coast", "New coast selection persists");
+for (const arena of ['great-wall', 'taj-mahal', 'liberty-harbor', 'colosseum', 'eiffel-tower']) {
+  assert.equal(sanitizeProfile({ arena }).arena, arena, 'Supplied landmark selections persist');
+}
+for (const arena of ["global", "dunes", "pines", "coast", "unknown"]) {
+  const legacy = sanitizeProfile({ arena, hero: 'rival', coins: 1200, gems: 4, battles: 8, wins: 3 });
+  assert.equal(legacy.arena, 'palace', 'Retired arena selections migrate to the palace');
+  assert.deepEqual([legacy.hero, legacy.coins, legacy.gems, legacy.battles, legacy.wins], ['rival', 1200, 4, 8, 3], 'Arena migration retains player progress');
+}
 assert.deepEqual(migrated.ownedHeroes, ["chai", "rival"], "Legacy saves retain both starter fighters");
 assert.equal(sanitizeProfile({ hero: "scout" }).hero, "chai", "A locked fighter cannot be loaded as selected");
 assert.equal(buyOrSelectHero(migrated, "scout"), migrated, "Insufficient coins cannot unlock a fighter");
@@ -44,6 +51,10 @@ const exchanged = exchangeCoins(scout, "pouch");
 assert.equal(exchanged.coins, 500);
 assert.equal(exchanged.gems, 0);
 assert.equal(exchangeCoins(exchanged, "pouch"), exchanged, "Insufficient diamonds cannot credit coins");
+const gemBought = exchangeDiamonds({ ...exchanged, coins: 600 }, "gem-pouch");
+assert.equal(gemBought.coins, 0);
+assert.equal(gemBought.gems, 5);
+assert.equal(exchangeDiamonds(gemBought, "gem-pouch"), gemBought, "Insufficient coins cannot credit diamonds");
 assert.deepEqual(migrated.ownedOutfits, ["classic"]);
 assert.equal(migrated.outfit, "classic");
 assert.equal(sanitizeProfile({ ...migrated, outfit: "royal", ownedOutfits: ["classic"] }).outfit, "classic", "An unowned saved outfit is rejected");

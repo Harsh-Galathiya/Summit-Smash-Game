@@ -1,16 +1,13 @@
 # Summit Smash art direction
 
-Use the approved UI kit as the reference for new game assets and components. Keep the existing SVG fighter designs and their flat, angular silhouettes.
+The UI style is **Illustrated 2.5D Cartoon Game UI with Faceted Gold Frames**: cream panels, cocoa outlines, amber primary actions, blue secondary actions, plum title plates and dimensional rewards.
 
-## Approved references
+Shape follows role: title/name frames use clipped faceted corners; controls keep soft sculpted bevels; reward icons and characters retain their organic silhouettes. These belong to one visual family through the shared palette, Baloo typography, upper-left highlights and lower-right depth. Do not force characters, coins or buttons into the same silhouette.
 
-| Reference | Use |
-| --- | --- |
-| [Icon sheet](assets/podium/ui-kit/icons.png) | Crossed swords, fighter portraits, folded arena map, settings gear, navigation, trophy, and gift |
-| [Wallet sheet](assets/podium/ui-kit/wallet-badges.png) | Gold star coin, faceted blue gem, and gold star |
-| [Daily Gift artwork](assets/podium/lobby/summit-daily-gift.png) | Warm gold box with an orange bow, readable at card size |
-| [Lobby artwork components](src/components/game/lobby-artwork.tsx) | Gold Battle button silhouette and the darker matching arena frame |
+Full-screen menus share `GameScreenHeader`; dialog banners and menu headers reuse `IllustratedFrame`. Default arena card labels are cream/cocoa; highlighted labels are plum/gold with a check. The preview's current-arena badge denotes the saved choice, separately from the highlighted card.
 
-Use chunky shapes, beveled edges, and a few distinct color facets. Light comes from the upper left. Build highlights with pale cream and amber, use ochre and burnt orange for lower facets, and use plum or navy for the darkest shadows. Keep the blue gem cool. Use transparent backgrounds for individual icons and avoid fine details that disappear at mobile sizes.
+Preserve the geometric original fighters, outfits, proportions, colors and poses. They remain intentional character artwork alongside the dimensional UI controls. Use the six user-supplied WebP landmark backgrounds without re-encoding, and preserve the shared terrain collision geometry.
 
-On the home screen, the gold **Battle** button is the main action. The arena selector uses the folded map and a quieter frame. Use the existing mobile icon and badge exports when the kit already has the right artwork. Keep labels, balances, arena names, and claimed states as live text. The **Your Record** panel is omitted from the lobby; wins and streaks still belong to the player profile.
+Runtime game artwork must be WebP with transparent alpha where required and density variants where used. Only the three Expo native icon/adaptive-icon/splash inputs and the web favicon stay PNG: Expo's favicon pipeline cannot decode WebP. Authoring masters are lossless WebP and remain build inputs, outside the runtime import graph. Run `npm run test:asset-policy` to reject missing, unused or non-WebP runtime images. See [the Android asset audit](docs/ANDROID-ASSET-AUDIT.md) for cleanup and mobile-frame verification.
+
+The current visual tokens, generated asset inventory, integration map and production requirements are documented in [docs/UI-REDESIGN.md](docs/UI-REDESIGN.md). Verification evidence is in [docs/UI-QA.md](docs/UI-QA.md).

@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Image } from "@/components/game/game-image";
-import { Platform, StyleSheet, View, type ImageRequireSource } from "react-native";
+import { StyleSheet, View, type ImageRequireSource } from "react-native";
 import { battleAvatars, battleCup, battleTerrain } from "@/game/podium/battle-art";
 import { arenas } from "@/game/podium/catalog";
 import { lobbyFighterArt } from "@/game/podium/lobby-outfits";
 import { menuArt } from "@/game/podium/menu-art";
 import { mobileBadges, mobileIcons } from "@/game/podium/mobile-art";
 import type { Profile } from "@/game/podium/profile-data";
+import { popupUiSlices } from "@/game/podium/popup-ui-art";
 
 const batchSize = 6;
 const batchTimeoutMs = 3500;
@@ -19,6 +20,8 @@ function startupImages(profile: Profile): ImageRequireSource[] {
     menuArt.match, menuArt.shortcut, mobileIcons.arenas, mobileIcons.fighters,
     mobileBadges.coin, mobileBadges.gem, mobileIcons.settings, mobileIcons.help, mobileIcons.battle,
     battleTerrain[profile.arena], battleCup,
+    // The small shared dialog kit warms in background batches, without blocking launch.
+    mobileIcons.close, ...Object.values(popupUiSlices).flat(),
   ])];
 }
 
@@ -26,15 +29,9 @@ export function StartupWarmup({ profile }: { profile: Profile }) {
   const [sources] = useState(() => startupImages(profile));
   const [cursor, setCursor] = useState(0);
 
-  useEffect(() => {
-    if (Platform.OS !== "web") return;
-    // Fetch web route chunks without mounting screens or starting a battle.
-    void Promise.allSettled([
-      import("../../app/fighters"), import("../../app/arenas"), import("../../app/rewards"),
-      import("../../app/battle"), import("../../app/shop"), import("../../app/profile"),
-      import("../../app/settings"), import("../../app/help"),
-    ]);
-  }, []);
+  // Keep web routes lazy. Eagerly compiling all eight screens at startup opens
+  // hundreds of image variants concurrently and can exhaust Windows file handles.
+  // Only warm the small, visible artwork batches below.
 
   if (cursor >= sources.length) return null;
   return (
@@ -61,6 +58,7 @@ function ImageBatch({ sources, onComplete }: { sources: ImageRequireSource[]; on
         <Image
           key={source}
           source={source}
+          loading="eager"
           accessible={false}
           fadeDuration={0}
           style={s.image}

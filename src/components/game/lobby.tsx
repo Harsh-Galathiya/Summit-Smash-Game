@@ -1,4 +1,6 @@
 import { menuArt } from "@/game/podium/menu-art";
+import { useEffect, useRef } from 'react';
+import Animated, { useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import { router } from "expo-router";
 import { Image } from "@/components/game/game-image";
 import { Pressable, StyleSheet, View, type ImageRequireSource } from "react-native";
@@ -26,15 +28,22 @@ function KitIcon({ source, size }: { source: ImageRequireSource; size: number })
 }
 
 function Counter({ icon, value, label }: { icon: "coin" | "gem"; value: number; label: string }) {
+  const previous = useRef(value);
+  const pulse = useSharedValue(1);
+  useEffect(() => {
+    if (previous.current !== value) pulse.set(withSequence(withTiming(1.06,{duration:120}),withTiming(1,{duration:180})));
+    previous.current = value;
+  },[value,pulse]);
+  const pulseStyle = useAnimatedStyle(() => ({transform:[{scale:pulse.get()}]}));
   const exact = value.toLocaleString();
   const display = value >= 100_000 ? compactBalance.format(value) : exact;
-  return <View accessible accessibilityLabel={exact + " " + label} style={s.counter}>
+  return <Animated.View accessible accessibilityLabel={exact + " " + label} style={[s.counter,pulseStyle]}>
     <View pointerEvents="none" style={StyleSheet.absoluteFill}><LobbyButtonFace kind={icon === "coin" ? "coins" : "gems"} /></View>
     <View style={s.counterContent}>
       <KitIcon source={mobileBadges[icon]} size={20} />
       <Text style={s.counterText} numberOfLines={1}>{display}</Text>
     </View>
-  </View>;
+  </Animated.View>;
 }
 
 function HeaderButton({ kind, label, onPress }: { kind: "help" | "settings"; label: string; onPress: () => void }) {
@@ -48,9 +57,9 @@ function HeaderButton({ kind, label, onPress }: { kind: "help" | "settings"; lab
 
 function RailButton({ item, compact, onPress }: { item: "Fighters" | "Shop"; compact: boolean; onPress: () => void }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={item === "Fighters" ? "Choose fighter" : "Open shop"} onPress={onPress} style={({ pressed }) => [s.railButton, compact && s.railButtonShort, pressed && s.pressed]}>
-    <ComponentSurface source={menuArt.shortcut} />
+    <ComponentSurface source={menuArt.shortcut} corner={12} />
     <View style={s.railContent}>
-      {item === "Fighters" ? <KitIcon source={mobileIcons.fighters} size={29} /> : <LobbyShopIcon />}
+      {item === "Fighters" ? <KitIcon source={mobileIcons.fighters} size={compact ? 24 : 28} /> : <LobbyShopIcon />}
       <Text style={s.railLabel}>{item}</Text>
     </View>
   </Pressable>;
@@ -129,17 +138,19 @@ export default function Lobby() {
           </View>
 
           <View style={[s.actions, { width: stacked ? "100%" : actionWidth }]}>
-            <Pressable accessibilityRole="button" accessibilityLabel={"Change arena, currently " + arena.name} onPress={() => router.push("/arenas?selection=1")} style={({ pressed }) => [s.arena, { height: compact ? 55 : 68 }, pressed && s.pressed]}>
-              <ComponentSurface source={menuArt.match} />
+            <Pressable accessibilityRole="button" accessibilityLabel={"Change arena, currently " + arena.name} onPress={() => router.push("/arenas?selection=1")} style={({ pressed }) => [s.arena, { minHeight: compact ? 58 : 68 }, pressed && s.pressed]}>
+              <ComponentSurface source={menuArt.match} corner={13} />
               <View style={s.arenaContent}>
-                <KitIcon source={mobileIcons.arenas} size={compact ? 25 : 42} />
-                <View style={s.copy}><Text style={s.arenaCaption}>CHANGE ARENA</Text><Text style={s.label}>{arena.name}</Text></View>
+                <KitIcon source={mobileIcons.arenas} size={compact ? 26 : 38} />
+                <View style={s.copy}><Text style={s.arenaCaption}>CHANGE ARENA</Text><Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.78} style={s.label}>{arena.name}</Text></View>
                 <LobbyGlyph name="chevron" color="#694638" size={15} />
               </View>
             </Pressable>
             <Pressable accessibilityRole="button" accessibilityState={{ disabled: !storageReady }} accessibilityLabel={"Battle against the computer in " + arena.name} disabled={!storageReady} onPress={() => router.navigate("/battle")} style={({ pressed }) => [s.battle, compact && s.battleCompact, pressed && s.pressed, !storageReady && s.disabled]}>
-              <View pointerEvents="none" style={StyleSheet.absoluteFill}><LobbyBattleFace /></View>
+              {({pressed}) => <>
+              <View pointerEvents="none" style={StyleSheet.absoluteFill}><LobbyBattleFace pressed={pressed} disabled={!storageReady} /></View>
               <View style={s.battleContent}><KitIcon source={mobileIcons.battle} size={27} /><Text style={s.battleText}>BATTLE</Text></View>
+              </>}
             </Pressable>
           </View>
         </View>
@@ -171,8 +182,8 @@ const s = StyleSheet.create({
   railActions: { flex: 1, alignItems: "flex-start", justifyContent: "center", gap: 8 },
   railActionsStacked: { flex: 0, flexDirection: "row" },
   railActionsShort: { flex: 1, alignItems: "center", justifyContent: "flex-start", gap: 6 },
-  railButton: { width: 76, minHeight: 60, justifyContent: "center", paddingBottom: 4 },
-  railButtonShort: { width: 60, minHeight: 52 },
+  railButton: { width: 82, minHeight: 62, justifyContent: "center", paddingHorizontal: 6, paddingVertical: 6 },
+  railButtonShort: { width: 68, minHeight: 54, paddingHorizontal: 4, paddingVertical: 4 },
   railContent: { alignItems: "center", zIndex: 1 },
   railLabel: { color: "#40273c", fontSize: 11, fontWeight: "900", lineHeight: 14 },
   copy: { flex: 1, minWidth: 0 },
@@ -182,10 +193,10 @@ const s = StyleSheet.create({
   figure: { width: "100%", alignItems: "center", justifyContent: "flex-end" },
   platform: { position: "absolute", bottom: 0, alignSelf: "center" },
   platformImage: { width: "100%", height: "100%" },
-  fighterPicker: { width: "100%", maxWidth: 222, paddingHorizontal: 14, paddingBottom: 3, justifyContent: "center" },
+  fighterPicker: { width: "100%", maxWidth: 222, paddingHorizontal: 14, paddingVertical: 6, justifyContent: "center" },
   fighterName: { color: "#fff3dc", fontSize: 17, fontWeight: "900", textAlign: "center", zIndex: 1 },
   actions: { gap: 7 },
-  arena: { justifyContent: "center", paddingHorizontal: 10, paddingBottom: 4 },
+  arena: { justifyContent: "center", paddingHorizontal: 12, paddingVertical: 7 },
   arenaContent: { flexDirection: "row", alignItems: "center", gap: 6, zIndex: 1 },
   arenaCaption: { color: "#694638", fontSize: 9, fontWeight: "800", letterSpacing: .55 },
   battle: { minHeight: 62, paddingHorizontal: 8, paddingBottom: 4, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
@@ -195,5 +206,3 @@ const s = StyleSheet.create({
   pressed: { transform: [{ translateY: 2 }], opacity: .88 },
   disabled: { opacity: .44 },
 });
-
-

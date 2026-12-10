@@ -1,10 +1,6 @@
+import { cartoonArt } from './cartoon-art';
 export const menuArt = {
-  platform: require("../../../assets/podium/lobby/summit-fighter-platform.webp"),
-  shortcut: require("../../../assets/podium/lobby/summit-cream-shortcut.webp"),
-  match: require("../../../assets/podium/lobby/summit-cream-match.webp"),
-  profile: require("../../../assets/podium/lobby/summit-profile-parchment.webp"),
-  gift: require("../../../assets/podium/lobby/summit-gift-parchment.webp"),
-  weeklyChest: require("../../../assets/podium/lobby/summit-weekly-chest.webp"),
-  fighterShowcase: require("../../../assets/podium/lobby/fighter-showcase.webp"),
-  fighterFrame: require("../../../assets/podium/lobby/fighter-roster-frame.webp"),
+  platform:cartoonArt.platform, shortcut:cartoonArt['panel-cream'], match:cartoonArt['panel-cream'],
+  profile:cartoonArt['panel-cream'], gift:cartoonArt['panel-cream'], weeklyChest:cartoonArt.chest,
+  fighterShowcase:cartoonArt.platform, fighterFrame:cartoonArt['frame-card'],
 };
