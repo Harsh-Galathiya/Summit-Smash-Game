@@ -49,6 +49,16 @@ export interface Body {
   impulse(velocity: number, damage: number): void;
   step(dt: number, width: number, ground: (x: number) => number): void;
 }
+export type RigJoint = "torso" | "head" | "armL" | "armR" | "legL" | "legR" | "squatY";
+export type RigPose = Record<RigJoint, number>;
+export interface Rig {
+  primed: boolean;
+  snap(target: RigPose, body?: Body): void;
+  kick(joint: RigJoint, velocity: number): void;
+  hit(damage: number): void;
+  step(dt: number, target: RigPose, body: Body, facing: number): void;
+  pose(): RigPose;
+}
 export const physics = require("./battle-physics") as {
   guide(origin: number[], direction: number, angle: number, power: number, wind: number, ground: (x: number) => number, target: Target, maxPoints?: number): number[][];
   createSolver(origin: number[], direction: number, wind: number, ground: (x: number) => number, target: Target, preferred?: number): AimSearch;
@@ -88,6 +98,8 @@ export const physics = require("./battle-physics") as {
 };
 export const model = require("./duel-model") as {
   ImpactBody: new (x: number) => Body;
+  JointRig: new () => Rig;
+  RIG_JOINTS: Record<RigJoint, { f: number; z: number; min: number; max: number }>;
   FollowCamera: new (
     width: number,
     height: number,

@@ -6,6 +6,7 @@ const dir = path.join(root, 'assets/ui');
 const definitions = {
   'panel-cream':['panels',240,160,24], 'panel-purple':['panels',240,100,26],
   'frame-card':['cards',120,160,24], 'frame-selected':['cards',120,160,24],
+  'reward-today':['cards',180,140,24], 'reward-claimed':['cards',180,140,24], 'reward-finale':['cards',144,192,26],
   utility:['buttons',48,48,16], wallet:['wallet',180,44,20],
   platform:['cards',280,96,0], 'progress-track':['progress',120,24,10], 'progress-fill':['progress',120,20,8], 'progress-fill-red':['progress',120,20,8],
   'button-gold-pressed':['buttons',240,56,22], 'utility-pressed':['buttons',48,48,16], 'utility-disabled':['buttons',48,48,16],

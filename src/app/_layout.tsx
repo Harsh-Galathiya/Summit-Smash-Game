@@ -9,7 +9,7 @@ import { useFonts } from "expo-font";
 import { SafeAreaProvider, initialWindowMetrics } from "react-native-safe-area-context";
 import { ImmersiveDisplay } from "@/components/game/immersive-display";
 import { LaunchSplash } from "@/components/game/launch-splash";
-import { StartupWarmup } from "@/components/game/startup-warmup";
+import { StartupWarmup, totalAppImageCount } from "@/components/game/startup-warmup";
 
 const font = { Podium: require("../../assets/fonts/Baloo2.ttf") };
 const ink = "#302039";
@@ -36,7 +36,13 @@ function Startup() {
   const fontReady = fontLoaded || !!fontError;
   const pathname = usePathname();
   const [splashFinished, setSplashFinished] = useState(false);
+  const [assetProgress, setAssetProgress] = useState({ loaded: 0, total: totalAppImageCount });
   const onSplashComplete = useCallback(() => setSplashFinished(true), []);
+  const onAssetProgress = useCallback((loaded: number, total: number) => {
+    setAssetProgress((current) =>
+      current.loaded === loaded && current.total === total ? current : { loaded, total },
+    );
+  }, []);
   const hideNativeSplash = useCallback(() => {
     if (Platform.OS !== "web") void SplashScreen.hideAsync().catch(() => {});
   }, []);
@@ -49,7 +55,7 @@ function Startup() {
     <View style={styles.root}>
       <ImmersiveDisplay />
       <StatusBar style="light" hidden />
-      {ready ? <StartupWarmup profile={profile} /> : null}
+      {ready ? <StartupWarmup profile={profile} onProgress={onAssetProgress} /> : null}
       {canMountRoutes ? (
         <View
           style={[styles.root, showLaunch && styles.concealed]}
@@ -66,7 +72,16 @@ function Startup() {
           }} />
         </View>
       ) : null}
-      {showLaunch ? <LaunchSplash profileReady={ready} fontReady={fontReady} onReveal={hideNativeSplash} onComplete={onSplashComplete} /> : null}
+      {showLaunch ? (
+        <LaunchSplash
+          profileReady={ready}
+          fontReady={fontReady}
+          assetsLoaded={assetProgress.loaded}
+          assetsTotal={assetProgress.total}
+          onReveal={hideNativeSplash}
+          onComplete={onSplashComplete}
+        />
+      ) : null}
     </View>
   );
 }

@@ -640,6 +640,486 @@
     ]
   },
   {
+    "name": "reward-today",
+    "source": "assets/ui/source/reward-today.webp",
+    "category": "cards",
+    "width": 180,
+    "height": 140,
+    "cap": 24,
+    "files": [
+      {
+        "file": "cards/reward-today.webp",
+        "width": 180,
+        "height": 140
+      },
+      {
+        "file": "cards/reward-today-00.webp",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "file": "cards/reward-today-01.webp",
+        "width": 132,
+        "height": 24
+      },
+      {
+        "file": "cards/reward-today-02.webp",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "file": "cards/reward-today-10.webp",
+        "width": 24,
+        "height": 92
+      },
+      {
+        "file": "cards/reward-today-11.webp",
+        "width": 132,
+        "height": 92
+      },
+      {
+        "file": "cards/reward-today-12.webp",
+        "width": 24,
+        "height": 92
+      },
+      {
+        "file": "cards/reward-today-20.webp",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "file": "cards/reward-today-21.webp",
+        "width": 132,
+        "height": 24
+      },
+      {
+        "file": "cards/reward-today-22.webp",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "file": "cards/reward-today@2x.webp",
+        "width": 360,
+        "height": 280
+      },
+      {
+        "file": "cards/reward-today-00@2x.webp",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "cards/reward-today-01@2x.webp",
+        "width": 264,
+        "height": 48
+      },
+      {
+        "file": "cards/reward-today-02@2x.webp",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "cards/reward-today-10@2x.webp",
+        "width": 48,
+        "height": 184
+      },
+      {
+        "file": "cards/reward-today-11@2x.webp",
+        "width": 264,
+        "height": 184
+      },
+      {
+        "file": "cards/reward-today-12@2x.webp",
+        "width": 48,
+        "height": 184
+      },
+      {
+        "file": "cards/reward-today-20@2x.webp",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "cards/reward-today-21@2x.webp",
+        "width": 264,
+        "height": 48
+      },
+      {
+        "file": "cards/reward-today-22@2x.webp",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "cards/reward-today@3x.webp",
+        "width": 540,
+        "height": 420
+      },
+      {
+        "file": "cards/reward-today-00@3x.webp",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "file": "cards/reward-today-01@3x.webp",
+        "width": 396,
+        "height": 72
+      },
+      {
+        "file": "cards/reward-today-02@3x.webp",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "file": "cards/reward-today-10@3x.webp",
+        "width": 72,
+        "height": 276
+      },
+      {
+        "file": "cards/reward-today-11@3x.webp",
+        "width": 396,
+        "height": 276
+      },
+      {
+        "file": "cards/reward-today-12@3x.webp",
+        "width": 72,
+        "height": 276
+      },
+      {
+        "file": "cards/reward-today-20@3x.webp",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "file": "cards/reward-today-21@3x.webp",
+        "width": 396,
+        "height": 72
+      },
+      {
+        "file": "cards/reward-today-22@3x.webp",
+        "width": 72,
+        "height": 72
+      }
+    ]
+  },
+  {
+    "name": "reward-claimed",
+    "source": "assets/ui/source/reward-claimed.webp",
+    "category": "cards",
+    "width": 180,
+    "height": 140,
+    "cap": 24,
+    "files": [
+      {
+        "file": "cards/reward-claimed.webp",
+        "width": 180,
+        "height": 140
+      },
+      {
+        "file": "cards/reward-claimed-00.webp",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "file": "cards/reward-claimed-01.webp",
+        "width": 132,
+        "height": 24
+      },
+      {
+        "file": "cards/reward-claimed-02.webp",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "file": "cards/reward-claimed-10.webp",
+        "width": 24,
+        "height": 92
+      },
+      {
+        "file": "cards/reward-claimed-11.webp",
+        "width": 132,
+        "height": 92
+      },
+      {
+        "file": "cards/reward-claimed-12.webp",
+        "width": 24,
+        "height": 92
+      },
+      {
+        "file": "cards/reward-claimed-20.webp",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "file": "cards/reward-claimed-21.webp",
+        "width": 132,
+        "height": 24
+      },
+      {
+        "file": "cards/reward-claimed-22.webp",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "file": "cards/reward-claimed@2x.webp",
+        "width": 360,
+        "height": 280
+      },
+      {
+        "file": "cards/reward-claimed-00@2x.webp",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "cards/reward-claimed-01@2x.webp",
+        "width": 264,
+        "height": 48
+      },
+      {
+        "file": "cards/reward-claimed-02@2x.webp",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "cards/reward-claimed-10@2x.webp",
+        "width": 48,
+        "height": 184
+      },
+      {
+        "file": "cards/reward-claimed-11@2x.webp",
+        "width": 264,
+        "height": 184
+      },
+      {
+        "file": "cards/reward-claimed-12@2x.webp",
+        "width": 48,
+        "height": 184
+      },
+      {
+        "file": "cards/reward-claimed-20@2x.webp",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "cards/reward-claimed-21@2x.webp",
+        "width": 264,
+        "height": 48
+      },
+      {
+        "file": "cards/reward-claimed-22@2x.webp",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "cards/reward-claimed@3x.webp",
+        "width": 540,
+        "height": 420
+      },
+      {
+        "file": "cards/reward-claimed-00@3x.webp",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "file": "cards/reward-claimed-01@3x.webp",
+        "width": 396,
+        "height": 72
+      },
+      {
+        "file": "cards/reward-claimed-02@3x.webp",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "file": "cards/reward-claimed-10@3x.webp",
+        "width": 72,
+        "height": 276
+      },
+      {
+        "file": "cards/reward-claimed-11@3x.webp",
+        "width": 396,
+        "height": 276
+      },
+      {
+        "file": "cards/reward-claimed-12@3x.webp",
+        "width": 72,
+        "height": 276
+      },
+      {
+        "file": "cards/reward-claimed-20@3x.webp",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "file": "cards/reward-claimed-21@3x.webp",
+        "width": 396,
+        "height": 72
+      },
+      {
+        "file": "cards/reward-claimed-22@3x.webp",
+        "width": 72,
+        "height": 72
+      }
+    ]
+  },
+  {
+    "name": "reward-finale",
+    "source": "assets/ui/source/reward-finale.webp",
+    "category": "cards",
+    "width": 144,
+    "height": 192,
+    "cap": 26,
+    "files": [
+      {
+        "file": "cards/reward-finale.webp",
+        "width": 144,
+        "height": 192
+      },
+      {
+        "file": "cards/reward-finale-00.webp",
+        "width": 26,
+        "height": 26
+      },
+      {
+        "file": "cards/reward-finale-01.webp",
+        "width": 92,
+        "height": 26
+      },
+      {
+        "file": "cards/reward-finale-02.webp",
+        "width": 26,
+        "height": 26
+      },
+      {
+        "file": "cards/reward-finale-10.webp",
+        "width": 26,
+        "height": 140
+      },
+      {
+        "file": "cards/reward-finale-11.webp",
+        "width": 92,
+        "height": 140
+      },
+      {
+        "file": "cards/reward-finale-12.webp",
+        "width": 26,
+        "height": 140
+      },
+      {
+        "file": "cards/reward-finale-20.webp",
+        "width": 26,
+        "height": 26
+      },
+      {
+        "file": "cards/reward-finale-21.webp",
+        "width": 92,
+        "height": 26
+      },
+      {
+        "file": "cards/reward-finale-22.webp",
+        "width": 26,
+        "height": 26
+      },
+      {
+        "file": "cards/reward-finale@2x.webp",
+        "width": 288,
+        "height": 384
+      },
+      {
+        "file": "cards/reward-finale-00@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "cards/reward-finale-01@2x.webp",
+        "width": 184,
+        "height": 52
+      },
+      {
+        "file": "cards/reward-finale-02@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "cards/reward-finale-10@2x.webp",
+        "width": 52,
+        "height": 280
+      },
+      {
+        "file": "cards/reward-finale-11@2x.webp",
+        "width": 184,
+        "height": 280
+      },
+      {
+        "file": "cards/reward-finale-12@2x.webp",
+        "width": 52,
+        "height": 280
+      },
+      {
+        "file": "cards/reward-finale-20@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "cards/reward-finale-21@2x.webp",
+        "width": 184,
+        "height": 52
+      },
+      {
+        "file": "cards/reward-finale-22@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "cards/reward-finale@3x.webp",
+        "width": 432,
+        "height": 576
+      },
+      {
+        "file": "cards/reward-finale-00@3x.webp",
+        "width": 78,
+        "height": 78
+      },
+      {
+        "file": "cards/reward-finale-01@3x.webp",
+        "width": 276,
+        "height": 78
+      },
+      {
+        "file": "cards/reward-finale-02@3x.webp",
+        "width": 78,
+        "height": 78
+      },
+      {
+        "file": "cards/reward-finale-10@3x.webp",
+        "width": 78,
+        "height": 420
+      },
+      {
+        "file": "cards/reward-finale-11@3x.webp",
+        "width": 276,
+        "height": 420
+      },
+      {
+        "file": "cards/reward-finale-12@3x.webp",
+        "width": 78,
+        "height": 420
+      },
+      {
+        "file": "cards/reward-finale-20@3x.webp",
+        "width": 78,
+        "height": 78
+      },
+      {
+        "file": "cards/reward-finale-21@3x.webp",
+        "width": 276,
+        "height": 78
+      },
+      {
+        "file": "cards/reward-finale-22@3x.webp",
+        "width": 78,
+        "height": 78
+      }
+    ]
+  },
+  {
     "name": "utility",
     "source": "assets/ui/source/utility.webp",
     "category": "buttons",

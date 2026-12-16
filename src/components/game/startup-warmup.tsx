@@ -1,55 +1,124 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Image } from "@/components/game/game-image";
 import { StyleSheet, View, type ImageRequireSource } from "react-native";
-import { battleAvatars, battleCup, battleTerrain } from "@/game/podium/battle-art";
+import { arenaUiSlices } from "@/game/podium/arena-ui-art";
+import {
+  battleAvatars,
+  battleBackdrops,
+  battleCup,
+  battleFighterParts,
+  battleFighters,
+  battleHudArt,
+  battlePauseCrest,
+  battleTerrain,
+} from "@/game/podium/battle-art";
+import { cartoonArt, cartoonSlices } from "@/game/podium/cartoon-art";
 import { arenas } from "@/game/podium/catalog";
-import { lobbyFighterArt } from "@/game/podium/lobby-outfits";
+import { allLobbyOutfits, lobbyFighterArt } from "@/game/podium/lobby-outfits";
 import { menuArt } from "@/game/podium/menu-art";
 import { mobileBadges, mobileIcons } from "@/game/podium/mobile-art";
-import type { Profile } from "@/game/podium/profile-data";
 import { popupUiSlices } from "@/game/podium/popup-ui-art";
+import type { Profile } from "@/game/podium/profile-data";
 
-const batchSize = 6;
-const batchTimeoutMs = 3500;
+const batchSize = 10;
+const batchTimeoutMs = 3000;
 
-function startupImages(profile: Profile): ImageRequireSource[] {
-  return [...new Set<ImageRequireSource>([
-    arenas.find((arena) => arena.id === profile.arena)?.image ?? arenas[0].image,
-    lobbyFighterArt(profile.hero, profile.outfit),
-    battleAvatars[profile.hero], menuArt.platform, menuArt.profile, menuArt.gift,
-    menuArt.match, menuArt.shortcut, mobileIcons.arenas, mobileIcons.fighters,
-    mobileBadges.coin, mobileBadges.gem, mobileIcons.settings, mobileIcons.help, mobileIcons.battle,
-    battleTerrain[profile.arena], battleCup,
-    // The small shared dialog kit warms in background batches, without blocking launch.
-    mobileIcons.close, ...Object.values(popupUiSlices).flat(),
-  ])];
+export function allAppImages(profile?: Profile): ImageRequireSource[] {
+  const priority = profile
+    ? [
+        arenas.find((arena) => arena.id === profile.arena)?.image ?? arenas[0].image,
+        lobbyFighterArt(profile.hero, profile.outfit),
+        battleAvatars[profile.hero],
+        battleTerrain[profile.arena],
+      ]
+    : [];
+
+  return [
+    ...new Set<ImageRequireSource>([
+      ...priority,
+      ...Object.values(menuArt),
+      ...Object.values(mobileIcons),
+      ...Object.values(mobileBadges),
+      ...Object.values(battleBackdrops),
+      ...Object.values(battleTerrain),
+      ...Object.values(battleFighters),
+      ...Object.values(battleFighterParts.chai),
+      ...Object.values(battleFighterParts.rival),
+      ...Object.values(battleAvatars),
+      ...Object.values(battleHudArt),
+      battleCup,
+      battlePauseCrest,
+      ...allLobbyOutfits,
+      ...Object.values(cartoonArt),
+      ...Object.values(cartoonSlices).flat(),
+      ...Object.values(popupUiSlices).flat(),
+      ...Object.values(arenaUiSlices).flat(),
+    ]),
+  ];
 }
 
-export function StartupWarmup({ profile }: { profile: Profile }) {
-  const [sources] = useState(() => startupImages(profile));
+export const totalAppImageCount = allAppImages().length;
+
+export function StartupWarmup({
+  profile,
+  onProgress,
+}: {
+  profile: Profile;
+  onProgress?: (loaded: number, total: number) => void;
+}) {
+  const [sources] = useState(() => allAppImages(profile));
   const [cursor, setCursor] = useState(0);
+  const [batchLoaded, setBatchLoaded] = useState(0);
+  const total = sources.length;
+  const loaded = Math.min(total, cursor + batchLoaded);
+
+  useEffect(() => {
+    onProgress?.(loaded, total);
+  }, [loaded, total, onProgress]);
 
   // Keep web routes lazy. Eagerly compiling all eight screens at startup opens
   // hundreds of image variants concurrently and can exhaust Windows file handles.
   // Only warm the small, visible artwork batches below.
 
-  if (cursor >= sources.length) return null;
+  const advanceBatch = useCallback(() => {
+    setBatchLoaded(0);
+    setCursor((current) => (current < total ? current + batchSize : current));
+  }, [total]);
+
+  if (cursor >= total) return null;
   return (
     <ImageBatch
       key={cursor}
       sources={sources.slice(cursor, cursor + batchSize)}
-      onComplete={() => setCursor((current) => current === cursor ? current + batchSize : current)}
+      onBatchProgress={setBatchLoaded}
+      onComplete={advanceBatch}
     />
   );
 }
 
-function ImageBatch({ sources, onComplete }: { sources: ImageRequireSource[]; onComplete: () => void }) {
+function ImageBatch({
+  sources,
+  onBatchProgress,
+  onComplete,
+}: {
+  sources: ImageRequireSource[];
+  onBatchProgress: (count: number) => void;
+  onComplete: () => void;
+}) {
   const pending = useRef(new Set(sources));
+  const finished = useRef(false);
+
+  const finish = useCallback(() => {
+    if (finished.current) return;
+    finished.current = true;
+    onBatchProgress(sources.length);
+    onComplete();
+  }, [onBatchProgress, onComplete, sources.length]);
 
   useEffect(() => {
-    const timeout = setTimeout(onComplete, batchTimeoutMs);
+    const timeout = setTimeout(finish, batchTimeoutMs);
     return () => clearTimeout(timeout);
-  }, [onComplete]);
+  }, [finish]);
 
   // Match the asset and image renderer used by the real screens, including density variants.
   return (
@@ -63,7 +132,11 @@ function ImageBatch({ sources, onComplete }: { sources: ImageRequireSource[]; on
           fadeDuration={0}
           style={s.image}
           onLoadEnd={() => {
-            if (pending.current.delete(source) && pending.current.size === 0) onComplete();
+            if (finished.current) return;
+            if (pending.current.delete(source)) {
+              onBatchProgress(sources.length - pending.current.size);
+              if (pending.current.size === 0) finish();
+            }
           }}
         />
       ))}
