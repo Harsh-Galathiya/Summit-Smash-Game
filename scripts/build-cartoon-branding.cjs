@@ -20,6 +20,9 @@ async function run(){
  const fm=await sharp(fighter).metadata();
  await sharp({create:{width:1024,height:1024,channels:4,background:'#00000000'}}).composite([{input:fighter,left:Math.round((1024-fm.width)/2),top:Math.round((1024-fm.height)/2)}]).png().toFile('assets/branding/adaptive-foreground.png');
  await sharp('assets/branding/icon.png').resize(64,64).png().toFile('assets/branding/favicon.png');
- await sharp('assets/ui/source/wordmark.webp').trim().resize(690,460,{fit:'inside'}).extend({top:16,bottom:16,left:16,right:16,background:{r:0,g:0,b:0,alpha:0}}).png().toFile('assets/branding/splash-mark.png');
+ const splashIcon=await sharp(badge).resize(368,368,{fit:'inside'}).png().toBuffer();
+ await sharp({create:{width:512,height:512,channels:4,background:'#00000000'}})
+   .composite([{input:splashIcon,left:72,top:72}])
+   .png().toFile('assets/branding/splash-mark.png');
  console.log('Built launcher icon, adaptive foreground, favicon and splash; original fighters preserved.');
 }run().catch(e=>{console.error(e);process.exitCode=1;});

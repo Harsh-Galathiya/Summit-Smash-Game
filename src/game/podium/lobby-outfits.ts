@@ -15,6 +15,8 @@ const art = {
   },
 };
 
+export const allLobbyOutfits = Object.values(art).flatMap((group) => Object.values(group));
+
 export function lobbyFighterArt(hero: HeroId, outfit: OutfitId) {
   return hero === "scout" || outfit === "classic" ? battleFighters[hero] : art[hero][outfit];
 }

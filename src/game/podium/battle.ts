@@ -32,9 +32,15 @@ export class Battle {
   winner: number | null = null;
   resultSaved = false;
   impactVersion = 0;
+  shotAngle = 44;
+  shotPower = 72;
+  enemyAimAngle = 42;
+  enemyAimPower = 76;
+  windupDuration = 0.38;
+  flightAge = 0;
+  lastHitSide: number | null = null;
+  lastHitAge = 99;
   private accumulator = 0;
-  private shotAngle = 44;
-  private shotPower = 72;
   private aimSearch: AimSearch | null = null;
   constructor(_arena: ArenaId) {
     // Scenic backdrops share the existing, fully reachable collision terrain.
@@ -104,7 +110,9 @@ export class Battle {
       this.shotPower = Math.max(20, Math.min(100, power));
     }
     this.phase = "windup";
-    this.clock = this.turn === 0 ? 0.38 : computerWindup;
+    this.windupDuration = this.turn === 0 ? 0.38 : computerWindup;
+    this.clock = this.windupDuration;
+    this.flightAge = 0;
     this.feedback = "";
     this.trail = [];
     this.impact = null;
@@ -131,6 +139,8 @@ export class Battle {
     this.feedbackTime = impactFeedbackDuration;
     if (damage) {
       this.bodies[side].impulse(shot.vx, damage);
+      this.lastHitSide = side;
+      this.lastHitAge = 0;
       this.feedback = `${hit.type === "fighter" ? "DIRECT HIT!" : "SPLASH HIT!"}  −${damage}`;
       if (this.turn === 0) {
         this.hits++;
@@ -156,6 +166,7 @@ export class Battle {
       return this.camera.snapshot(aspect);
     dt = Number.isFinite(dt) ? Math.max(0, Math.min(dt, 0.05)) : 0;
     this.feedbackTime = Math.max(0, this.feedbackTime - dt);
+    this.lastHitAge += dt;
     this.bodies.forEach((b) => b.step(dt, 3600, this.terrain.height));
     this.clock -= dt;
     if (this.phase === "intro" && this.clock <= 0) this.phase = "aim";
@@ -169,6 +180,10 @@ export class Battle {
         42,
       );
       this.aimSearch.step(36, 2);
+      if (this.aimSearch.result) {
+        this.enemyAimAngle = this.aimSearch.result.angle;
+        this.enemyAimPower = this.aimSearch.result.power;
+      }
       if (this.clock <= 0 && (this.aimSearch.done || this.clock <= -computerSearchGrace)) {
         const solution = this.aimSearch.result || { angle: 42, power: 86 };
         this.aimSearch = null;
@@ -197,21 +212,27 @@ export class Battle {
         if (hit) this.collide(hit, this.shot);
       }
       if (this.shot) {
+        this.flightAge = this.shot.age;
         this.trail.push([this.shot.x, this.shot.y]);
         if (this.trail.length > 18) this.trail.shift();
       }
-    } else if (this.phase === "impact" && this.clock <= 0) {
-      if (this.winner !== null) this.phase = "ended";
-      else {
-        this.turn = 1 - this.turn;
-        this.turnNumber++;
-        this.phase = this.turn ? "enemy" : "aim";
-        this.aimSearch = null;
-        this.clock = this.turn ? computerAimHold : 0;
-        this.wind = Math.max(
-          -3,
-          Math.min(3, this.wind + Math.round(Math.random() * 2 - 1)),
-        );
+    } else if (this.phase === "impact") {
+      this.flightAge += dt;
+      if (this.clock <= 0) {
+        if (this.winner !== null) this.phase = "ended";
+        else {
+          this.turn = 1 - this.turn;
+          this.turnNumber++;
+          this.phase = this.turn ? "enemy" : "aim";
+          this.aimSearch = null;
+          this.enemyAimAngle = 42;
+          this.enemyAimPower = 76;
+          this.clock = this.turn ? computerAimHold : 0;
+          this.wind = Math.max(
+            -3,
+            Math.min(3, this.wind + Math.round(Math.random() * 2 - 1)),
+          );
+        }
       }
     }
     const focus =

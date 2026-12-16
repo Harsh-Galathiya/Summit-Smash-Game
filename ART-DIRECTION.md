@@ -8,6 +8,4 @@ Full-screen menus share `GameScreenHeader`; dialog banners and menu headers reus
 
 Preserve the geometric original fighters, outfits, proportions, colors and poses. They remain intentional character artwork alongside the dimensional UI controls. Use the six user-supplied WebP landmark backgrounds without re-encoding, and preserve the shared terrain collision geometry.
 
-Runtime game artwork must be WebP with transparent alpha where required and density variants where used. Only the three Expo native icon/adaptive-icon/splash inputs and the web favicon stay PNG: Expo's favicon pipeline cannot decode WebP. Authoring masters are lossless WebP and remain build inputs, outside the runtime import graph. Run `npm run test:asset-policy` to reject missing, unused or non-WebP runtime images. See [the Android asset audit](docs/ANDROID-ASSET-AUDIT.md) for cleanup and mobile-frame verification.
-
-The current visual tokens, generated asset inventory, integration map and production requirements are documented in [docs/UI-REDESIGN.md](docs/UI-REDESIGN.md). Verification evidence is in [docs/UI-QA.md](docs/UI-QA.md).
+Runtime game artwork must be WebP with transparent alpha where required and density variants where used. Only the three Expo native icon/adaptive-icon/splash inputs and the web favicon stay PNG: Expo's favicon pipeline cannot decode WebP. Authoring masters are lossless WebP and remain build inputs, outside the runtime import graph. Run `npm run test:asset-policy` to reject missing, unused or non-WebP runtime images.

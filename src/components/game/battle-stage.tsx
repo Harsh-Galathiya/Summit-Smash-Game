@@ -6,9 +6,10 @@ import { StyleSheet, Vibration, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from "react-native-reanimated";
 import { type Battle, impactFeedbackDuration } from "@/game/podium/battle";
 import { arenas, type HeroId } from "@/game/podium/catalog";
-import { battleBackdrops, battleCup, battleFighters, battleTerrain, battleFootAnchors } from "@/game/podium/battle-art";
+import { battleBackdrops, battleCup, battleTerrain } from "@/game/podium/battle-art";
 import { terrainRules, type Camera } from "@/game/podium/rules";
 import type { Profile } from "@/game/podium/profile";
+import { BattleActor, type BattleFrame } from "./battle-actor";
 import { PodiumText as Text } from "./podium-text";
 import { GamePopup, PopupAction, PopupActionRow, popupRowAction } from "./game-popup";
 import { SkinSurface } from "./skin-surface";
@@ -16,16 +17,43 @@ import { allBattleArtwork, artworkLoadReducer, initialArtworkLoad } from '@/game
 
 const guideDots = Array.from({ length: 26 }, (_, i) => i);
 const trailSegments = Array.from({ length: 17 }, (_, i) => i);
-type Frame = {
-  camera: Camera; scale: number; shake: number;
-  bodies: { x: number; y: number; angle: number }[];
-  shot: { x: number; y: number; rotation: number; visible: boolean };
-};
 type Effects = { trail: number[][]; x: number; y: number; radius: number; impact: boolean };
 const emptyEffects: Effects = { trail: [], x: 0, y: 0, radius: 0, impact: false };
 const emptyPull = { x: 0, y: 0, dx: 0, dy: 0, active: false };
-const moved = (a: number, b: number) => Math.abs(a - b) >= .01;
-const initialFrame = (battle: Battle): Frame => ({ camera: battle.camera.snapshot(16 / 9), scale: 1, shake: 0, bodies: battle.bodies.map((b, i) => ({ x: b.x, y: battle.feet(i), angle: b.angle })), shot: { x: 0, y: 0, rotation: 0, visible: false } });
+const poseSnapshot = (battle: Battle, time: number) => ({
+  phase: battle.phase,
+  turn: battle.turn,
+  clock: battle.clock,
+  windupDuration: battle.windupDuration,
+  flightAge: battle.flightAge,
+  aimAngle: battle.angle,
+  aimPower: battle.power,
+  shotAngle: battle.shotAngle,
+  shotPower: battle.shotPower,
+  enemyAimAngle: battle.enemyAimAngle,
+  enemyAimPower: battle.enemyAimPower,
+  winner: battle.winner,
+  lastHitSide: battle.lastHitSide,
+  lastHitAge: battle.lastHitAge,
+  time,
+});
+const bodySnapshots = (battle: Battle) => battle.bodies.map((b, i) => ({
+  x: b.x,
+  y: battle.feet(i),
+  angle: b.angle,
+  vx: b.vx,
+  vy: b.vy,
+  lift: b.lift,
+  spin: b.spin,
+}));
+const initialFrame = (battle: Battle): BattleFrame => ({
+  camera: battle.camera.snapshot(16 / 9),
+  scale: 1,
+  shake: 0,
+  bodies: bodySnapshots(battle),
+  shot: { x: 0, y: 0, rotation: 0, visible: false },
+  pose: poseSnapshot(battle, 0),
+});
 const screenPoints = (points: number[][], camera: Camera, scale: number, shake = 0) => points.map(([x, y]) => [(x - camera.x) * scale + shake, (y - camera.y) * scale]);
 
 // Only cached images move with the camera. No animated SVG viewBox, texture pattern,
@@ -114,8 +142,8 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
     let canAim = false;
     let request = 0, previous = 0, nextFrame = 0, active = true, impactVersion = battle.impactVersion;
     let semanticKey = "", aimHud = "", lastHud = -Infinity, aimKey = "", lastGuide = -Infinity;
-    let lastFrame: Frame | undefined;
     let hadEffects = false;
+    let animTime = 0;
     const tick = (now: number) => {
       if (!active) return;
       // High refresh Android displays otherwise schedule twice the native work.
@@ -124,6 +152,7 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
       nextFrame = Math.max(nextFrame + 1000 / 60, now + 1000 / 120);
       const dt = previous ? (now - previous) / 1000 : 0;
       previous = now;
+      animTime += Number.isFinite(dt) ? Math.min(dt, 0.05) : 0;
       const camera = battle.step(dt, aspect, !!sling.start);
       const nextCanAim = battle.canAim();
       if (nextCanAim !== canAim) {
@@ -148,17 +177,9 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
       else if (nextAimKey !== aimKey && now - lastGuide >= 33) {
         guide.set(screenPoints(battle.guide(), camera, scale)); aimKey = nextAimKey; lastGuide = now;
       }
-      const bodies = battle.bodies.map((body, i) => ({ x: body.x, y: battle.feet(i) + (battle.phase === "windup" && battle.turn === i ? Math.sin(battle.clock * 12) * 5 : 0), angle: body.angle }));
+      const bodies = bodySnapshots(battle);
       const shot = { x: battle.shot?.x ?? 0, y: battle.shot?.y ?? 0, rotation: (battle.shot?.age ?? 0) * 400, visible: !!battle.shot };
-      const prior = lastFrame;
-      if (!prior || moved(camera.x, prior.camera.x) || moved(camera.y, prior.camera.y) ||
-        moved(camera.height, prior.camera.height) || moved(shake, prior.shake) ||
-        shot.visible !== prior.shot.visible || moved(shot.x, prior.shot.x) ||
-        moved(shot.y, prior.shot.y) || moved(shot.rotation, prior.shot.rotation) ||
-        bodies.some((b, i) => moved(b.x, prior.bodies[i].x) || moved(b.y, prior.bodies[i].y) || moved(b.angle, prior.bodies[i].angle))) {
-        lastFrame = { camera, scale, shake, bodies, shot };
-        frame.set(lastFrame);
-      }
+      frame.set({ camera, scale, shake, bodies, shot, pose: poseSnapshot(battle, animTime) });
       if (battle.shot || impact) {
         effects.set({
           trail: battle.shot ? screenPoints(battle.trail, camera, scale, shake) : [],
@@ -206,8 +227,8 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
     </Animated.View>
     <Animated.View pointerEvents="none" collapsable={false} style={[s.world, worldStyle, !ready && { opacity: 0 }]}>
       <Image source={battleTerrain[profile.arena]} loading="eager" resizeMode="stretch" fadeDuration={0} onLoad={() => markLoaded(2)} onError={failAsset(`terrain/${arena.id}`)} style={s.terrain} />
-      <Actor frame={frame} side={0} hero={profile.hero} onLoad={() => markLoaded(4)} onError={failAsset(`fighter/${profile.hero}`)} />
-      <Actor frame={frame} side={1} hero={opponent} onLoad={() => markLoaded(8)} onError={failAsset(`fighter/${opponent}`)} />
+      <BattleActor frame={frame} pull={pull} pullRadius={radius} side={0} hero={profile.hero} onLoad={() => markLoaded(4)} onError={failAsset(`fighter/${profile.hero}`)} />
+      <BattleActor frame={frame} pull={pull} pullRadius={radius} side={1} hero={opponent} onLoad={() => markLoaded(8)} onError={failAsset(`fighter/${opponent}`)} />
       <Cup frame={frame} onLoad={() => markLoaded(16)} onError={failAsset("projectile/cup")} />
     </Animated.View>
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
@@ -270,12 +291,7 @@ function NativeEffects({ effects, pull }: { effects: SharedValue<Effects>; pull:
     <Animated.View style={[s.tip, tip]} />
   </>;
 }
-function Actor({ frame, side, hero, onLoad, onError }: { frame: SharedValue<Frame>; side: number; hero: HeroId; onLoad: () => void; onError: (message: string) => void }) {
-  const foot = battleFootAnchors[hero];
-  const style = useAnimatedStyle(() => ({ transform: [{ translateX: frame.value.bodies[side].x - 130 }, { translateY: frame.value.bodies[side].y - foot - 12 }, { rotate: `${frame.value.bodies[side].angle}deg` }] }));
-  return <Animated.View style={[{ position: "absolute", width: 260, height: 370, transformOrigin: [130, foot, 0] }, style]}><Image source={battleFighters[hero]} loading="eager" resizeMode="stretch" fadeDuration={0} onLoad={onLoad} onError={onError} style={{ width: 260, height: 370, transform: [{ scaleX: side ? -1 : 1 }] }} /></Animated.View>;
-}
-function Cup({ frame, onLoad, onError }: { frame: SharedValue<Frame>; onLoad: () => void; onError: (message: string) => void }) {
+function Cup({ frame, onLoad, onError }: { frame: SharedValue<BattleFrame>; onLoad: () => void; onError: (message: string) => void }) {
   const style = useAnimatedStyle(() => ({ opacity: frame.value.shot.visible ? 1 : 0, transform: [{ translateX: frame.value.shot.x - 24 }, { translateY: frame.value.shot.y - 24 }, { rotate: `${frame.value.shot.rotation}deg` }] }));
   return <Animated.View style={[{ position: "absolute", width: 48, height: 48 }, style]}><Image source={battleCup} loading="eager" resizeMode="contain" fadeDuration={0} onLoad={onLoad} onError={onError} style={{ width: 48, height: 48 }} /></Animated.View>;
 }

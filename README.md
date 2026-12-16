@@ -26,11 +26,8 @@ npx expo export --platform android --output-dir .native-check
 
 ## Artwork and UI
 
-- [Design system and asset replacement plan](docs/UI-REDESIGN.md)
 - [Pre-change asset inventory and protected hashes](docs/ui-asset-audit.json)
-- [Visual QA and limitations](docs/UI-QA.md)
-- [Generated artwork contact sheet](docs/ui-artwork-contact-sheet.png)
-- `assets/ui/source/`: 47 independent high-resolution generated PNG masters.
+- `assets/ui/source/`: high-resolution generated WebP masters.
 - `assets/ui/generation.json`: exact image-generation prompts and reference.
 - `assets/ui/manifest.json`: optimized WebP exports, dimensions and density variants.
 - `src/game/podium/cartoon-art.ts`: centralized static asset registry.

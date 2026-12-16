@@ -1,0 +1,134 @@
+{
+  "chai": {
+    "pivots": {
+      "waist": [
+        117,
+        252
+      ],
+      "neck": [
+        116,
+        102
+      ],
+      "armL": [
+        65,
+        139
+      ],
+      "armR": [
+        165,
+        139
+      ],
+      "legL": [
+        88,
+        266
+      ],
+      "legR": [
+        144,
+        266
+      ]
+    },
+    "parts": {
+      "legL": {
+        "left": 33,
+        "top": 258,
+        "width": 90,
+        "height": 97
+      },
+      "legR": {
+        "left": 118,
+        "top": 257,
+        "width": 76,
+        "height": 98
+      },
+      "armL": {
+        "left": 23,
+        "top": 112,
+        "width": 60,
+        "height": 156
+      },
+      "armR": {
+        "left": 145,
+        "top": 111,
+        "width": 59,
+        "height": 157
+      },
+      "torso": {
+        "left": 47,
+        "top": 92,
+        "width": 138,
+        "height": 188
+      },
+      "head": {
+        "left": 76,
+        "top": 28,
+        "width": 68,
+        "height": 85
+      }
+    }
+  },
+  "rival": {
+    "pivots": {
+      "waist": [
+        117,
+        222
+      ],
+      "neck": [
+        116,
+        112
+      ],
+      "armL": [
+        69,
+        142
+      ],
+      "armR": [
+        162,
+        142
+      ],
+      "legL": [
+        94,
+        232
+      ],
+      "legR": [
+        143,
+        232
+      ]
+    },
+    "parts": {
+      "legL": {
+        "left": 45,
+        "top": 221,
+        "width": 77,
+        "height": 137
+      },
+      "legR": {
+        "left": 114,
+        "top": 221,
+        "width": 77,
+        "height": 137
+      },
+      "armL": {
+        "left": 28,
+        "top": 126,
+        "width": 58,
+        "height": 144
+      },
+      "armR": {
+        "left": 148,
+        "top": 126,
+        "width": 53,
+        "height": 144
+      },
+      "torso": {
+        "left": 53,
+        "top": 101,
+        "width": 125,
+        "height": 138
+      },
+      "head": {
+        "left": 75,
+        "top": 21,
+        "width": 76,
+        "height": 108
+      }
+    }
+  }
+}
