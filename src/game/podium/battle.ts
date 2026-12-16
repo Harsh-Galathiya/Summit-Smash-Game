@@ -1,5 +1,6 @@
 import type { ArenaId } from "./catalog";
-import { model, physics, terrainRules, type AimSearch, type Hit, type Shot } from "./rules";
+import { actorPoseTarget, type ActorPoseState } from "./actor-pose";
+import { model, physics, terrainRules, type AimSearch, type Hit, type RigPose, type Shot } from "./rules";
 
 const impactHold = 0.8;
 const computerAimHold = 0.36;
@@ -10,6 +11,11 @@ export const impactFeedbackDuration = 2;
 export class Battle {
   terrain;
   bodies = [new model.ImpactBody(520), new model.ImpactBody(3080)];
+  /** Joint spring rigs: limbs follow the animated pose with momentum and react to knockback. */
+  rigs = [new model.JointRig(), new model.JointRig()];
+  /** Animation clock for breathing, waving and other looping pose targets. */
+  animTime = 0;
+  aimPull = { active: false, valid: false, strength: 0 };
   camera = new model.FollowCamera(3600, 1000);
   hp = [100, 100];
   turn = 0;
@@ -41,6 +47,7 @@ export class Battle {
   lastHitSide: number | null = null;
   lastHitAge = 99;
   private accumulator = 0;
+  private bodyAccumulator = 0;
   private aimSearch: AimSearch | null = null;
   constructor(_arena: ArenaId) {
     // Scenic backdrops share the existing, fully reachable collision terrain.
@@ -74,6 +81,40 @@ export class Battle {
       rx: 72,
       ry: 163,
     };
+  }
+  /** The live slingshot drag, so the thrower's pose follows the finger before release. */
+  setAimPull(active: boolean, valid = false, strength = 0) {
+    this.aimPull = {
+      active,
+      valid: active && valid,
+      strength: active && Number.isFinite(strength) ? Math.max(0, Math.min(1, strength)) : 0,
+    };
+  }
+  poseState(): ActorPoseState {
+    return {
+      phase: this.phase,
+      turn: this.turn,
+      clock: this.clock,
+      windupDuration: this.windupDuration,
+      flightAge: this.flightAge,
+      aimAngle: this.angle,
+      aimPower: this.power,
+      shotAngle: this.shotAngle,
+      shotPower: this.shotPower,
+      enemyAimAngle: this.enemyAimAngle,
+      enemyAimPower: this.enemyAimPower,
+      winner: this.winner,
+      lastHitSide: this.lastHitSide,
+      lastHitAge: this.lastHitAge,
+      time: this.animTime,
+      pullActive: this.aimPull.active,
+      pullValid: this.aimPull.valid,
+      pullStrength: this.aimPull.strength,
+    };
+  }
+  /** Current spring-driven joint angles for one fighter. */
+  pose(side: number): RigPose {
+    return this.rigs[side].pose();
   }
   canAim() {
     return !this.paused && this.phase === "aim" && this.turn === 0;
@@ -139,6 +180,7 @@ export class Battle {
     this.feedbackTime = impactFeedbackDuration;
     if (damage) {
       this.bodies[side].impulse(shot.vx, damage);
+      this.rigs[side].hit(damage);
       this.lastHitSide = side;
       this.lastHitAge = 0;
       this.feedback = `${hit.type === "fighter" ? "DIRECT HIT!" : "SPLASH HIT!"}  −${damage}`;
@@ -161,13 +203,31 @@ export class Battle {
             ? "Too far · pull less"
             : "Short · pull further";
   }
+  // Bodies and joint springs share the projectile's fixed 120 Hz step, so knockback and
+  // limb motion look the same on 60 Hz and 120 Hz displays.
+  private stepBodies(dt: number) {
+    const state = this.poseState();
+    const targets = this.bodies.map((b, side) => actorPoseTarget(state, b, side));
+    this.rigs.forEach((rig, side) => {
+      if (!rig.primed) rig.snap(targets[side], this.bodies[side]);
+    });
+    this.bodyAccumulator += dt;
+    while (this.bodyAccumulator >= physics.step - 1e-9) {
+      this.bodyAccumulator -= physics.step;
+      this.bodies.forEach((b, side) => {
+        b.step(physics.step, 3600, this.terrain.height);
+        this.rigs[side].step(physics.step, targets[side], b, side ? -1 : 1);
+      });
+    }
+  }
   step(dt: number, aspect: number, freezeCamera = false) {
     if (this.paused || this.phase === "ended")
       return this.camera.snapshot(aspect);
     dt = Number.isFinite(dt) ? Math.max(0, Math.min(dt, 0.05)) : 0;
     this.feedbackTime = Math.max(0, this.feedbackTime - dt);
     this.lastHitAge += dt;
-    this.bodies.forEach((b) => b.step(dt, 3600, this.terrain.height));
+    this.animTime += dt;
+    this.stepBodies(dt);
     this.clock -= dt;
     if (this.phase === "intro" && this.clock <= 0) this.phase = "aim";
     else if (this.phase === "enemy") {

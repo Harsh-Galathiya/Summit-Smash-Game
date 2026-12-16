@@ -20,23 +20,6 @@ const trailSegments = Array.from({ length: 17 }, (_, i) => i);
 type Effects = { trail: number[][]; x: number; y: number; radius: number; impact: boolean };
 const emptyEffects: Effects = { trail: [], x: 0, y: 0, radius: 0, impact: false };
 const emptyPull = { x: 0, y: 0, dx: 0, dy: 0, active: false };
-const poseSnapshot = (battle: Battle, time: number) => ({
-  phase: battle.phase,
-  turn: battle.turn,
-  clock: battle.clock,
-  windupDuration: battle.windupDuration,
-  flightAge: battle.flightAge,
-  aimAngle: battle.angle,
-  aimPower: battle.power,
-  shotAngle: battle.shotAngle,
-  shotPower: battle.shotPower,
-  enemyAimAngle: battle.enemyAimAngle,
-  enemyAimPower: battle.enemyAimPower,
-  winner: battle.winner,
-  lastHitSide: battle.lastHitSide,
-  lastHitAge: battle.lastHitAge,
-  time,
-});
 const bodySnapshots = (battle: Battle) => battle.bodies.map((b, i) => ({
   x: b.x,
   y: battle.feet(i),
@@ -45,6 +28,7 @@ const bodySnapshots = (battle: Battle) => battle.bodies.map((b, i) => ({
   vy: b.vy,
   lift: b.lift,
   spin: b.spin,
+  pose: battle.pose(i),
 }));
 const initialFrame = (battle: Battle): BattleFrame => ({
   camera: battle.camera.snapshot(16 / 9),
@@ -52,7 +36,6 @@ const initialFrame = (battle: Battle): BattleFrame => ({
   shake: 0,
   bodies: bodySnapshots(battle),
   shot: { x: 0, y: 0, rotation: 0, visible: false },
-  pose: poseSnapshot(battle, 0),
 });
 const screenPoints = (points: number[][], camera: Camera, scale: number, shake = 0) => points.map(([x, y]) => [(x - camera.x) * scale + shake, (y - camera.y) * scale]);
 
@@ -80,14 +63,21 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
   const pull = useSharedValue(emptyPull);
   const aiming = useSharedValue(false);
   const lastAimUpdate = useSharedValue(0);
+  const radius = Math.min(180, Math.max(110, size.height * .4));
   const beginAim = useCallback((x: number, y: number) => {
-    if (battle.canAim()) sling.begin(x, y, size.height);
+    if (!battle.canAim()) return;
+    sling.begin(x, y, size.height);
+    battle.setAimPull(true, false, 0);
   }, [battle, sling, size.height]);
   const moveAim = useCallback((x: number, y: number) => {
+    const start = sling.start;
     const aim = sling.move(x, y);
     if (aim.valid) battle.aim(aim.angle, aim.power);
-  }, [battle, sling]);
+    // The thrower's arm and stance follow the drag; the joint springs smooth the 30 Hz updates.
+    if (start) battle.setAimPull(true, aim.valid, Math.hypot(start[0] - x, y - start[1]) / radius);
+  }, [battle, sling, radius]);
   const endAim = useCallback((x: number, y: number, canceled: boolean) => {
+    battle.setAimPull(false);
     if (canceled) {
       sling.cancel();
       return;
@@ -95,7 +85,6 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
     const aim = sling.release(x, y);
     if (aim.valid) battle.fire(aim.angle, aim.power);
   }, [battle, sling]);
-  const radius = Math.min(180, Math.max(110, size.height * .4));
   const gesture = usePanGesture({
     enabled: ready && running,
     minDistance: 0,
@@ -135,7 +124,7 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
 
   useEffect(() => {
     if (!running || !ready) {
-      sling.cancel(); guide.set([]); effects.set(emptyEffects); aiming.set(false); pull.set(emptyPull);
+      sling.cancel(); battle.setAimPull(false); guide.set([]); effects.set(emptyEffects); aiming.set(false); pull.set(emptyPull);
       return;
     }
     battle.prepareViewport(aspect);
@@ -143,7 +132,6 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
     let request = 0, previous = 0, nextFrame = 0, active = true, impactVersion = battle.impactVersion;
     let semanticKey = "", aimHud = "", lastHud = -Infinity, aimKey = "", lastGuide = -Infinity;
     let hadEffects = false;
-    let animTime = 0;
     const tick = (now: number) => {
       if (!active) return;
       // High refresh Android displays otherwise schedule twice the native work.
@@ -152,13 +140,13 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
       nextFrame = Math.max(nextFrame + 1000 / 60, now + 1000 / 120);
       const dt = previous ? (now - previous) / 1000 : 0;
       previous = now;
-      animTime += Number.isFinite(dt) ? Math.min(dt, 0.05) : 0;
       const camera = battle.step(dt, aspect, !!sling.start);
       const nextCanAim = battle.canAim();
       if (nextCanAim !== canAim) {
         aiming.set(nextCanAim);
         if (!nextCanAim) {
           sling.cancel();
+          battle.setAimPull(false);
           pull.set(emptyPull);
         }
         canAim = nextCanAim;
@@ -179,7 +167,7 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
       }
       const bodies = bodySnapshots(battle);
       const shot = { x: battle.shot?.x ?? 0, y: battle.shot?.y ?? 0, rotation: (battle.shot?.age ?? 0) * 400, visible: !!battle.shot };
-      frame.set({ camera, scale, shake, bodies, shot, pose: poseSnapshot(battle, animTime) });
+      frame.set({ camera, scale, shake, bodies, shot });
       if (battle.shot || impact) {
         effects.set({
           trail: battle.shot ? screenPoints(battle.trail, camera, scale, shake) : [],
@@ -201,7 +189,7 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
       if (battle.phase !== "ended") request = requestAnimationFrame(tick);
     };
     request = requestAnimationFrame(tick);
-    return () => { active = false; cancelAnimationFrame(request); sling.cancel(); };
+    return () => { active = false; cancelAnimationFrame(request); sling.cancel(); battle.setAimPull(false); };
   }, [battle, running, ready, aspect, size.width, profile.shake, profile.vibration, sling, frame, effects, guide, aiming, pull, onState]);
 
   const worldStyle = useAnimatedStyle(() => ({ transform: [{ translateX: -frame.value.camera.x * frame.value.scale + frame.value.shake }, { translateY: -frame.value.camera.y * frame.value.scale }, { scale: frame.value.scale }] }));
@@ -227,8 +215,8 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
     </Animated.View>
     <Animated.View pointerEvents="none" collapsable={false} style={[s.world, worldStyle, !ready && { opacity: 0 }]}>
       <Image source={battleTerrain[profile.arena]} loading="eager" resizeMode="stretch" fadeDuration={0} onLoad={() => markLoaded(2)} onError={failAsset(`terrain/${arena.id}`)} style={s.terrain} />
-      <BattleActor frame={frame} pull={pull} pullRadius={radius} side={0} hero={profile.hero} onLoad={() => markLoaded(4)} onError={failAsset(`fighter/${profile.hero}`)} />
-      <BattleActor frame={frame} pull={pull} pullRadius={radius} side={1} hero={opponent} onLoad={() => markLoaded(8)} onError={failAsset(`fighter/${opponent}`)} />
+      <BattleActor frame={frame} side={0} hero={profile.hero} onLoad={() => markLoaded(4)} onError={failAsset(`fighter/${profile.hero}`)} />
+      <BattleActor frame={frame} side={1} hero={opponent} onLoad={() => markLoaded(8)} onError={failAsset(`fighter/${opponent}`)} />
       <Cup frame={frame} onLoad={() => markLoaded(16)} onError={failAsset("projectile/cup")} />
     </Animated.View>
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>

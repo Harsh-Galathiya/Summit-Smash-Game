@@ -41,6 +41,7 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test:game": "node scripts/check-podium.cjs",
+    "test:rig": "node scripts/check-rig.cjs",
     "test:assets": "node scripts/check-cartoon-assets.cjs",
     "test:asset-policy": "node scripts/check-asset-policy.cjs",
     "build:branding": "node scripts/build-cartoon-branding.cjs",
