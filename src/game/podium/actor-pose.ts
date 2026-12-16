@@ -25,6 +25,7 @@ export type ActorPoseState = {
   pullValid: boolean;
   /** Pull length as a fraction of the sling radius, 0..1. */
   pullStrength: number;
+  windupStart: PoseTarget | null;
 };
 
 export type PoseTarget = {
@@ -32,6 +33,10 @@ export type PoseTarget = {
   head: number;
   armL: number;
   armR: number;
+  elbowL: number;
+  elbowR: number;
+  /** Hand heading in fighter space, independently stabilized by the wrist. */
+  wristL: number;
   legL: number;
   legR: number;
   squatY: number;
@@ -50,6 +55,9 @@ export function actorPoseTarget(pose: ActorPoseState, body: PoseBody, side: numb
   let head = -breathe * 1.2;
   let armL = 5 + breathe * 2.5;
   let armR = -6 - breathe * 2.5;
+  let elbowL = 4;
+  let elbowR = -4;
+  let wristL = 0;
   let legL = 0;
   let legR = 0;
   let squatY = Math.abs(breathe);
@@ -58,18 +66,17 @@ export function actorPoseTarget(pose: ActorPoseState, body: PoseBody, side: numb
 
   if (side === 0 && pose.phase === "aim" && isTurn) {
     const angle = pose.aimAngle;
-    let powerNorm = (pose.aimPower - 20) / 80;
-    if (pose.pullActive) {
-      powerNorm = pose.pullValid
-        ? clamp((pose.pullStrength - 0.2) / 0.8, 0.15, 1)
-        : clamp(pose.pullStrength, 0.1, 0.45);
-    } else {
-      powerNorm *= 0.65;
-    }
-    armR = -(72 + angle * 0.85) - powerNorm * 12;
-    armL = 14 + powerNorm * 22;
+    const powerNorm = pose.pullActive && pose.pullValid
+      ? clamp((pose.pullStrength - 0.2) / 0.8, 0, 1) : 0;
+    // L/R name the artwork's sides in facing-right space. A positive shoulder
+    // rotation draws the rear (screen-left) hand back; the other arm balances.
+    armL = 5 + powerNorm * (72 + (angle - 42) * 0.25);
+    elbowL = -24 - powerNorm * 55;
+    armR = -6 - powerNorm * 20;
+    elbowR = -4 - powerNorm * 12;
     torso = -(3 + powerNorm * 7 + (angle - 42) * 0.08);
-    head = -(angle * 0.22);
+    head = -Math.min(6, angle * 0.075);
+    wristL = -45;
     legL = 4 + powerNorm * 6;
     legR = -(5 + powerNorm * 7);
     squatY = powerNorm * 4.5;
@@ -78,46 +85,63 @@ export function actorPoseTarget(pose: ActorPoseState, body: PoseBody, side: numb
     const searchWobble = (1 - searchProg) * Math.sin(pose.time * 7.5) * 6;
     const angle = pose.enemyAimAngle + searchWobble;
     const powerNorm = clamp(0.25 + searchProg * 0.55 * (pose.enemyAimPower / 100), 0.15, 0.9);
-    armR = -(72 + angle * 0.85) - powerNorm * 10;
-    armL = 14 + powerNorm * 20;
+    armL = 5 + powerNorm * (72 + (angle - 42) * 0.25);
+    elbowL = -24 - powerNorm * 55;
+    armR = -6 - powerNorm * 20;
+    elbowR = -4 - powerNorm * 12;
     torso = -(3 + powerNorm * 6 + (angle - 42) * 0.07);
-    head = -(angle * 0.22);
+    head = -Math.min(6, angle * 0.075);
+    wristL = -45;
     legL = 4 + powerNorm * 5;
     legR = -(5 + powerNorm * 6);
     squatY = powerNorm * 4;
   } else if (pose.phase === "windup" && isTurn) {
     const dur = Math.max(0.05, pose.windupDuration);
     const u = clamp(1 - pose.clock / dur, 0, 1);
-    const e = u * u * (3 - 2 * u);
-    const startArmR = -(72 + pose.shotAngle * 0.85) - ((pose.shotPower - 20) / 80) * 10;
-    armR = lerp(startArmR, -162, e);
-    armL = lerp(22, 42, e);
-    torso = lerp(-6, -13, e);
-    head = lerp(-9, -10, e);
-    legL = lerp(6, 12, e);
-    legR = lerp(-7, -12, e);
-    squatY = 5.5 * e;
+    const start = pose.windupStart ?? { torso, head, armL, armR, elbowL, elbowR, wristL, legL, legR, squatY };
+    const draw = clamp(u / 0.4, 0, 1);
+    const e = draw * draw * (3 - 2 * draw);
+    const release = clamp((u - 0.4) / 0.4, 0, 1);
+    const r = release * release * (3 - 2 * release);
+    armL = lerp(lerp(start.armL, 152, e), 245 - pose.shotAngle, r);
+    elbowL = lerp(lerp(start.elbowL, -130, e), clamp(pose.shotAngle - 46, -30, 15), r);
+    armR = lerp(lerp(start.armR, -34, e), -28, r);
+    elbowR = lerp(lerp(start.elbowR, -18, e), -14, r);
+    wristL = lerp(lerp(start.wristL, -45, e), -110, r);
+    torso = lerp(lerp(start.torso, -13, e), 11, r);
+    head = lerp(lerp(start.head, -4, e), -2, r);
+    legL = lerp(lerp(start.legL, 8, e), 5, r);
+    legR = lerp(lerp(start.legR, -8, e), -5, r);
+    squatY = lerp(lerp(start.squatY, 5.5, e), -4, r);
   } else if ((pose.phase === "flight" || pose.phase === "impact") && isTurn && pose.flightAge < 0.85) {
-    // The release target snaps quickly; the arm spring overshoots it for a natural follow-through.
+    // Hold the release pose briefly, then carry the arm forward into recovery.
     const ft = Math.max(0, pose.flightAge);
-    const releaseArmR = -(84 + pose.shotAngle * 0.22);
+    const releaseArmL = 245 - pose.shotAngle;
     if (ft <= 0.1) {
-      armR = releaseArmR;
-      armL = 34;
+      armL = releaseArmL;
+      elbowL = clamp(pose.shotAngle - 46, -30, 15);
+      armR = -28;
+      elbowR = -14;
+      wristL = -110;
       torso = 11;
-      head = 4;
-      legL = 10;
-      legR = -13;
+      head = -2;
+      legL = 5;
+      legR = -5;
       squatY = -4;
     } else {
       const s = clamp((ft - 0.1) / 0.75, 0, 1);
       const settle = s * s * (3 - 2 * s);
-      armR = lerp(releaseArmR, -18, settle);
-      armL = lerp(34, 8, settle);
+      // Continue the throw clockwise, then lower the arm toward rest. Circular
+      // shoulder springs cross 360 degrees without rewinding through the back.
+      armL = lerp(releaseArmL, 365, settle);
+      elbowL = lerp(clamp(pose.shotAngle - 46, -30, 15), 4, settle);
+      armR = lerp(-28, -6, settle);
+      elbowR = lerp(-14, -4, settle);
+      wristL = lerp(-110, 0, settle);
       torso = lerp(11, -1, settle);
-      head = lerp(4, -8, settle);
-      legL = lerp(10, 3, settle);
-      legR = lerp(-13, -3, settle);
+      head = lerp(-2, -3, settle);
+      legL = lerp(5, 3, settle);
+      legR = lerp(-5, -3, settle);
       squatY = lerp(-4, 0, settle);
     }
   } else if ((pose.phase === "flight" || pose.phase === "impact") && !isTurn) {
@@ -175,5 +199,5 @@ export function actorPoseTarget(pose: ActorPoseState, body: PoseBody, side: numb
     legR = lerp(legR, -16, a);
   }
 
-  return { torso, head, armL, armR, legL, legR, squatY };
+  return { torso, head, armL, armR, elbowL, elbowR, wristL, legL, legR, squatY };
 }

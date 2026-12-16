@@ -29,8 +29,11 @@
  const RIG_JOINTS={
   torso:{f:7,z:.75,gx:-.06,gy:0,gs:-.06,air:.85,min:-18,max:18},
   head:{f:6.5,z:.65,gx:-.12,gy:.05,gs:-.1,air:.8,min:-25,max:25},
-  armL:{f:6,z:.7,gx:.8,gy:-.12,gs:-.15,air:.75,min:-200,max:190},
-  armR:{f:10,z:.55,gx:.6,gy:-.1,gs:-.12,air:.8,min:-210,max:170},
+  armL:{f:10,z:.65,gx:1,gy:-.1,gs:-.12,air:.8,min:-180,max:180,circular:true},
+  armR:{f:7,z:.7,gx:.8,gy:-.12,gs:-.15,air:.75,min:-180,max:180,circular:true},
+  elbowL:{f:11,z:.85,gx:.12,gy:-.03,gs:-.03,air:.85,min:-145,max:25},
+  elbowR:{f:9,z:.85,gx:.12,gy:-.03,gs:-.03,air:.85,min:-100,max:8},
+  wristL:{f:10,z:1,gx:0,gy:0,gs:0,air:1,min:-110,max:20},
   legL:{f:9,z:.85,gx:0,gxAir:.25,gy:0,gs:-.08,air:.75,min:-30,max:30},
   legR:{f:9,z:.85,gx:0,gxAir:.25,gy:0,gs:-.08,air:.75,min:-30,max:30},
   squatY:{f:7,z:.7,gx:0,gy:.5,gs:0,air:.85,min:-10,max:12},
@@ -38,7 +41,7 @@
  const RIG_KEYS=Object.keys(RIG_JOINTS);
  class JointRig{
   constructor(){this.joints={};for(const k of RIG_KEYS)this.joints[k]={a:0,w:0};this.primed=false;this.vx=0;this.vy=0;this.spin=0;}
-  snap(target,body){for(const k of RIG_KEYS){const j=this.joints[k];j.a=clamp(target[k]||0,RIG_JOINTS[k].min,RIG_JOINTS[k].max);j.w=0;}
+  snap(target,body){for(const k of RIG_KEYS){const j=this.joints[k],p=RIG_JOINTS[k],a=Number.isFinite(target[k])?target[k]:0;j.a=p.circular?((a+180)%360+360)%360-180:clamp(a,p.min,p.max);j.w=0;}
    this.vx=body?body.vx:0;this.vy=body?body.vy:0;this.spin=body?body.spin:0;this.primed=true;}
   kick(key,velocity){const j=this.joints[key];if(j&&Number.isFinite(velocity))j.w+=velocity;}
   // A cup strike lands on the upper body: head and chest snap back first (this beats the
@@ -54,8 +57,10 @@
     const gx=p.gxAir===undefined?p.gx:p.gx+(p.gxAir-p.gx)*air;
     j.w+=gx*dvx+p.gy*dvy+p.gs*dspin;
     const om=2*Math.PI*p.f*Math.sqrt(1-air*(1-p.air));
-    j.w+=(om*om*(goal-j.a)-2*p.z*om*j.w)*dt;
+    const error=p.circular?((goal-j.a)%360+540)%360-180:goal-j.a;
+    j.w+=(om*om*error-2*p.z*om*j.w)*dt;
     j.a+=j.w*dt;
+    if(p.circular)j.a=((j.a+180)%360+360)%360-180;
     if(j.a<p.min){j.a=p.min;if(j.w<0)j.w*=-.2;}else if(j.a>p.max){j.a=p.max;if(j.w>0)j.w*=-.2;}
     if(!Number.isFinite(j.a)||!Number.isFinite(j.w)){j.a=clamp(Number.isFinite(goal)?goal:0,p.min,p.max);j.w=0;}
    }

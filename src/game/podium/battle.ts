@@ -1,5 +1,6 @@
-import type { ArenaId } from "./catalog";
-import { actorPoseTarget, type ActorPoseState } from "./actor-pose";
+import type { ArenaId, HeroId } from "./catalog";
+import { cupPosition } from "./fighter-rig";
+import { actorPoseTarget, type ActorPoseState, type PoseTarget } from "./actor-pose";
 import { model, physics, terrainRules, type AimSearch, type Hit, type RigPose, type Shot } from "./rules";
 
 const impactHold = 0.8;
@@ -16,6 +17,7 @@ export class Battle {
   /** Animation clock for breathing, waving and other looping pose targets. */
   animTime = 0;
   aimPull = { active: false, valid: false, strength: 0 };
+  windupStart: PoseTarget | null = null;
   camera = new model.FollowCamera(3600, 1000);
   hp = [100, 100];
   turn = 0;
@@ -49,7 +51,9 @@ export class Battle {
   private accumulator = 0;
   private bodyAccumulator = 0;
   private aimSearch: AimSearch | null = null;
-  constructor(_arena: ArenaId) {
+  readonly heroes: [HeroId, HeroId];
+  constructor(_arena: ArenaId, hero: HeroId = "chai") {
+    this.heroes = [hero, hero === "chai" ? "rival" : "chai"];
     // Scenic backdrops share the existing, fully reachable collision terrain.
     this.terrain = terrainRules.create("global");
   }
@@ -72,7 +76,16 @@ export class Battle {
     return this.terrain.height(this.bodies[side].x) - this.bodies[side].lift;
   }
   origin(side: number) {
-    return [this.bodies[side].x + (side ? -85 : 85), this.feet(side) - 220];
+    const hero = this.heroes[side];
+    if (hero === "scout") return [this.bodies[side].x + (side ? -85 : 85), this.feet(side) - 220];
+    return cupPosition(hero, this.releasePose(side), side, this.bodies[side].x, this.feet(side), this.bodies[side].angle);
+  }
+  private releasePose(side: number) {
+    const angle = this.phase === "windup" && this.turn === side ? this.shotAngle : side ? this.enemyAimAngle : this.angle;
+    return actorPoseTarget({ ...this.poseState(), phase: "flight", turn: side, flightAge: 0, shotAngle: angle, winner: null, lastHitSide: null }, { lift: 0 }, side);
+  }
+  holdingCup(side: number) {
+    return this.turn === side && this.winner === null && (this.phase === "aim" || this.phase === "enemy" || this.phase === "windup");
   }
   target(side: number) {
     return {
@@ -110,6 +123,7 @@ export class Battle {
       pullActive: this.aimPull.active,
       pullValid: this.aimPull.valid,
       pullStrength: this.aimPull.strength,
+      windupStart: this.windupStart,
     };
   }
   /** Current spring-driven joint angles for one fighter. */
@@ -150,6 +164,8 @@ export class Battle {
       this.shotAngle = Math.max(18, Math.min(78, angle));
       this.shotPower = Math.max(20, Math.min(100, power));
     }
+    this.windupStart = this.pose(this.turn);
+    this.setAimPull(false);
     this.phase = "windup";
     this.windupDuration = this.turn === 0 ? 0.38 : computerWindup;
     this.clock = this.windupDuration;
@@ -229,7 +245,7 @@ export class Battle {
     this.animTime += dt;
     this.stepBodies(dt);
     this.clock -= dt;
-    if (this.phase === "intro" && this.clock <= 0) this.phase = "aim";
+    if (this.phase === "intro" && this.clock <= 1e-9) this.phase = "aim";
     else if (this.phase === "enemy") {
       this.aimSearch ??= physics.createSolver(
         this.origin(1),
@@ -244,12 +260,15 @@ export class Battle {
         this.enemyAimAngle = this.aimSearch.result.angle;
         this.enemyAimPower = this.aimSearch.result.power;
       }
-      if (this.clock <= 0 && (this.aimSearch.done || this.clock <= -computerSearchGrace)) {
+      if (this.clock <= 1e-9 && (this.aimSearch.done || this.clock <= -computerSearchGrace)) {
         const solution = this.aimSearch.result || { angle: 42, power: 86 };
         this.aimSearch = null;
         this.fire(solution.angle + (Math.random() - 0.5) * 4, solution.power + (Math.random() - 0.5) * 7);
       }
-    } else if (this.phase === "windup" && this.clock <= 0) {
+    } else if (this.phase === "windup" && this.clock <= 1e-9) {
+      // Commit the release pose before handing the cup to ballistic physics.
+      // Forecast, visible grip and projectile now share the exact same origin.
+      this.rigs[this.turn].snap(this.releasePose(this.turn), this.bodies[this.turn]);
       this.shot = physics.launch(
         this.origin(this.turn),
         this.turn ? -1 : 1,
@@ -260,7 +279,7 @@ export class Battle {
       this.accumulator = 0;
     } else if (this.phase === "flight" && this.shot) {
       this.accumulator += dt;
-      while (this.accumulator >= physics.step && this.shot) {
+      while (this.accumulator >= physics.step - 1e-9 && this.shot) {
         this.accumulator -= physics.step;
         const hit = physics.advance(
           this.shot,
@@ -278,7 +297,7 @@ export class Battle {
       }
     } else if (this.phase === "impact") {
       this.flightAge += dt;
-      if (this.clock <= 0) {
+      if (this.clock <= 1e-9) {
         if (this.winner !== null) this.phase = "ended";
         else {
           this.turn = 1 - this.turn;

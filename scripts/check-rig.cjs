@@ -12,12 +12,25 @@ require.extensions[".ts"] = (module, filename) => {
 const { Battle } = require("../src/game/podium/battle.ts");
 const { physics } = require("../src/game/podium/rules.ts");
 const { actorPoseTarget } = require("../src/game/podium/actor-pose.ts");
+const { rotationDegrees } = require("../src/game/podium/rotation.ts");
+const { cupPosition, wristRotation, handHeading } = require("../src/game/podium/fighter-rig.ts");
 const { JointRig, RIG_JOINTS } = require("../src/game/podium/duel-model.js");
 
 const DT = 1 / 120;
-const rest = { torso: 0, head: 0, armL: 0, armR: 0, legL: 0, legR: 0, squatY: 0 };
+const rest = { torso: 0, head: 0, armL: 0, armR: 0, elbowL: 0, elbowR: 0, wristL: 0, legL: 0, legR: 0, squatY: 0 };
 const standing = () => ({ x: 500, lift: 0, vx: 0, vy: 0, angle: 0, spin: 0 });
 const keys = Object.keys(RIG_JOINTS);
+{
+  for (const angle of [0, -0, Number.MIN_VALUE, -Number.MIN_VALUE, 1e-310, -1e-310, 1e-12, NaN, Infinity, -Infinity, Number.MAX_VALUE]) {
+    const value = rotationDegrees(angle);
+    assert.match(value, /^-?\d+(\.\d+)?deg$/, `Native rotation is a finite decimal: ${angle}`);
+    assert.ok(Math.abs(parseFloat(value)) <= 360);
+  }
+  assert.equal(rotationDegrees(1e-310), "0deg", "Subnormal spring angles cannot reach Android's stod parser");
+  assert.equal(rotationDegrees(725), "5deg", "Long-running rotations stay bounded");
+  assert.equal(rotationDegrees(-44.123456), "-44.1235deg", "Visible angles retain subpixel precision");
+  console.log("PASS Android-safe rotation strings, subnormal values and long-running angles");
+}
 function assertSane(pose, label) {
   for (const k of keys) {
     assert.ok(Number.isFinite(pose[k]), `${label}: ${k} is finite`);
@@ -28,16 +41,32 @@ function assertSane(pose, label) {
 {
   const rig = new JointRig();
   const body = standing();
+  rig.snap({ ...rest, legL: 8, legR: -8 }, body);
+  let sawSubnormal = false;
+  for (let i = 0; i < 120 * 90; i++) {
+    rig.step(DT, rest, body, 1);
+    for (const angle of Object.values(rig.pose())) {
+      if (angle !== 0 && Math.abs(angle) < 2.2250738585072014e-308) sawSubnormal = true;
+      assert.match(rotationDegrees(angle), /^-?\d+(\.\d+)?deg$/, "Long idle never sends scientific notation to native transforms");
+    }
+  }
+  assert.ok(sawSubnormal, "The regression actually exercises subnormal angles from settled joint springs");
+  console.log("PASS 90-second idle reproduces tiny spring angles and keeps native rotations safe");
+}
+
+{
+  const rig = new JointRig();
+  const body = standing();
   rig.snap(rest, body);
-  const target = { ...rest, armR: -120 };
+  const target = { ...rest, armL: -120 };
   let peak = 0, settled = 0;
   for (let i = 0; i < 240; i++) {
     rig.step(DT, target, body, 1);
-    peak = Math.min(peak, rig.pose().armR);
-    if (Math.abs(rig.pose().armR + 120) > 1) settled = (i + 1) * DT;
+    peak = Math.min(peak, rig.pose().armL);
+    if (Math.abs(rig.pose().armL + 120) > 1) settled = (i + 1) * DT;
   }
-  assert.ok(Math.abs(rig.pose().armR + 120) < 0.5, "Arm settles on its target");
-  assert.ok(Math.abs(rig.joints.armR.w) < 5, "Arm comes to rest");
+  assert.ok(Math.abs(rig.pose().armL + 120) < 0.5, "Arm settles on its target");
+  assert.ok(Math.abs(rig.joints.armL.w) < 5, "Arm comes to rest");
   assert.ok(peak < -121, "Arm overshoots its target slightly for follow-through");
   assert.ok(peak > -135, "Overshoot stays small, not floppy");
   assert.ok(settled < 0.3, "Arm settles within 0.3 s");
@@ -105,13 +134,92 @@ function assertSane(pose, label) {
   const state = { ...game.poseState(), phase: "aim", turn: 0 };
   const loose = actorPoseTarget({ ...state, pullActive: true, pullValid: true, pullStrength: 0.25 }, { lift: 0 }, 0);
   const full = actorPoseTarget({ ...state, pullActive: true, pullValid: true, pullStrength: 1 }, { lift: 0 }, 0);
-  assert.ok(full.armR < loose.armR - 5, "A longer pull draws the throwing arm further back");
+  assert.ok(full.armL > loose.armL + 20, "A longer leftward pull draws the screen-left arm back");
+  assert.ok(full.elbowL < loose.elbowL - 20, "The throwing elbow bends naturally with the pull");
+  assert.ok(Math.abs(full.armR) < 30, "The screen-right arm only balances the throw");
+  const idle = actorPoseTarget({ ...state, pullActive: false, pullValid: false, pullStrength: 0 }, { lift: 0 }, 0);
+  const invalid = actorPoseTarget({ ...state, pullActive: true, pullValid: false, pullStrength: 1 }, { lift: 0 }, 0);
+  assert.equal(invalid.armL, idle.armL, "A forward/invalid drag does not wind up the hand");
+  assert.equal(invalid.elbowL, idle.elbowL, "An invalid drag leaves the elbow relaxed");
   assert.ok(full.squatY > loose.squatY, "A longer pull sinks the stance");
   game.setAimPull(true, true, NaN);
   assert.equal(game.aimPull.strength, 0);
   game.setAimPull(false, true, 1);
   assert.deepEqual(game.aimPull, { active: false, valid: false, strength: 0 });
   console.log("PASS live pull drives the thrower's target pose");
+}
+
+{
+  const rig = new JointRig();
+  const body = standing();
+  rig.snap({ ...rest, armL: 152 }, body);
+  rig.step(DT, { ...rest, armL: 210 }, body, 1);
+  assert.ok(rig.joints.armL.w > 0, "Release continues over the shoulder instead of rewinding");
+  for (let i = 0; i < 120; i++) rig.step(DT, { ...rest, armL: 365 }, body, 1);
+  assert.ok(Math.abs(rig.pose().armL - 5) < 0.5, "Follow-through wraps into rest without a full reverse turn");
+  console.log("PASS overarm release and circular shoulder recovery");
+}
+
+{
+  for (const side of [0, 1]) {
+    for (const angle of [18, 44, 78]) {
+      const game = new Battle("palace");
+      game.phase = side ? "enemy" : "aim";
+      game.turn = side;
+      for (let i = 0; i < 40; i++) game.step(DT, 16 / 9);
+      // Keep the CPU out of its automatic firing phase for this pose check.
+      game.phase = side ? "enemy" : "aim";
+      assert.ok(game.fire(angle, 80));
+      const state = game.poseState();
+      const start = actorPoseTarget(state, game.bodies[side], side);
+      for (const key of keys) assert.equal(start[key], game.windupStart[key], `${key}: windup starts at the live pose`);
+      const end = actorPoseTarget({ ...state, clock: 0 }, game.bodies[side], side);
+      const release = actorPoseTarget({ ...state, phase: "flight", flightAge: 0 }, game.bodies[side], side);
+      for (const key of keys)
+        assert.ok(Math.abs(end[key] - release[key]) < 1e-9, `${key}: windup and release connect on side ${side}, angle ${angle}`);
+    }
+  }
+  console.log("PASS continuous windup/release for both facings and low/high aim");
+}
+
+{
+  for (const playerHero of ['chai', 'rival']) {
+    for (const side of [0, 1]) {
+      for (const angle of [18, 44, 78]) {
+        const game = new Battle('palace', playerHero);
+        game.phase = side ? 'enemy' : 'aim';
+        game.turn = side;
+        game.angle = angle;
+        game.enemyAimAngle = angle;
+        game.clock = 999;
+        game.setAimPull(true, true, 1);
+        for (let i = 0; i < 40; i++) game.step(DT, 16 / 9);
+        assert.ok(game.holdingCup(side), 'Only the current thrower holds a cup');
+        assert.ok(!game.holdingCup(1 - side), 'The waiting fighter has no duplicate cup');
+        const aimPose = game.pose(side);
+        assert.ok(Math.abs(aimPose.head) <= 6.1, 'Aim gaze stays near level at every launch angle');
+        // In the supplied hanging hand, the thumb is 20px to the right and
+        // 19px above the fingertips. With the stabilized wrist it stays above
+        // the fingers, including after the entire fighter is mirrored.
+        const heading = handHeading(aimPose) * Math.PI / 180;
+        assert.ok(Math.abs(wristRotation(aimPose)) <= 65, 'The wrist stays within its anatomical bend limit');
+        assert.ok(20 * Math.sin(heading) - 19 * Math.cos(heading) < -10, 'Thumb points upward while holding the cup');
+        game.enemyAimAngle = angle;
+        const forecastOrigin = game.origin(side);
+        assert.ok(game.fire(angle, 80));
+        assert.ok(game.holdingCup(side), 'Cup remains in the hand throughout windup');
+        for (let i = 0; i < 120 && game.phase === 'windup'; i++) game.step(DT, 16 / 9);
+        assert.equal(game.phase, 'flight');
+        assert.ok(!game.holdingCup(side), 'Held cup disappears exactly when the projectile is released');
+        const hand = cupPosition(game.heroes[side], game.pose(side), side, game.bodies[side].x, game.feet(side), game.bodies[side].angle);
+        for (let axis = 0; axis < 2; axis++) {
+          assert.ok(Math.abs(hand[axis] - forecastOrigin[axis]) < 1e-7, 'Rendered grip matches the forecast origin');
+          assert.ok(Math.abs(hand[axis] - (axis ? game.shot.y : game.shot.x)) < 1e-7, 'Projectile starts in the visible hand without teleporting');
+        }
+      }
+    }
+  }
+  console.log('PASS both vector characters/facings: thumb-up grip, stable gaze, cup ownership and exact hand-to-projectile release');
 }
 
 const originalRandom = Math.random;
@@ -146,7 +254,7 @@ try {
     until(() => game.phase === "impact");
     assert.equal(game.lastHitSide, 1, "The test throw lands");
     const hitTime = game.animTime;
-    until(() => game.animTime >= hitTime + 0.5);
+    until(() => game.animTime >= hitTime + 0.5 - 1e-9);
     const snapshot = { x: game.bodies[1].x, pose: game.pose(1), time: game.animTime };
     until(() => game.phase === "ended" || game.turnNumber > 6);
     // Head recoil: how often it swings back through its pre-hit angle (floppiness).

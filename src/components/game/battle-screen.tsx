@@ -32,7 +32,7 @@ function PlayableBattle() {
   "use no memo";
   const { profile, finish, update } = useProfile();
   const { width } = useGameLayout();
-  const [battle, setBattle] = useState(() => new Battle(profile.arena));
+  const [battle, setBattle] = useState(() => new Battle(profile.arena, profile.hero));
   const [stageVersion, setStageVersion] = useState(0);
   const [paused, setPaused] = useState(false);
   const result = battle.phase === 'ended';
@@ -81,7 +81,7 @@ function PlayableBattle() {
     flags.current = { paused: false, result: false };
     setPaused(false); setReward({ coins: 0, gems: 0 });
     setStageVersion(version => version + 1);
-    setBattle(new Battle(profile.arena));
+    setBattle(new Battle(profile.arena, profile.hero));
   };
   const leave = () => { battle.setPaused(true); router.dismissTo("/"); };
   const opponent: HeroId = profile.hero === "chai" ? "rival" : "chai";

@@ -8,6 +8,7 @@ import { type Battle, impactFeedbackDuration } from "@/game/podium/battle";
 import { arenas, type HeroId } from "@/game/podium/catalog";
 import { battleBackdrops, battleCup, battleTerrain } from "@/game/podium/battle-art";
 import { terrainRules, type Camera } from "@/game/podium/rules";
+import { rotationDegrees } from "@/game/podium/rotation";
 import type { Profile } from "@/game/podium/profile";
 import { BattleActor, type BattleFrame } from "./battle-actor";
 import { PodiumText as Text } from "./podium-text";
@@ -29,6 +30,7 @@ const bodySnapshots = (battle: Battle) => battle.bodies.map((b, i) => ({
   lift: b.lift,
   spin: b.spin,
   pose: battle.pose(i),
+  holdingCup: battle.holdingCup(i),
 }));
 const initialFrame = (battle: Battle): BattleFrame => ({
   camera: battle.camera.snapshot(16 / 9),
@@ -260,7 +262,7 @@ function TrailSegment({ effects, index }: { effects: SharedValue<Effects>; index
   const style = useAnimatedStyle(() => {
     const a = effects.value.trail[index], b = effects.value.trail[index + 1];
     const dx = (b?.[0] ?? 0) - (a?.[0] ?? 0), dy = (b?.[1] ?? 0) - (a?.[1] ?? 0);
-    return { opacity: a && b ? .7 : 0, transform: [{ translateX: a?.[0] ?? 0 }, { translateY: (a?.[1] ?? 0) - 1.5 }, { rotate: `${Math.atan2(dy, dx)}rad` }, { scaleX: Math.max(1, Math.hypot(dx, dy)) }] };
+    return { opacity: a && b ? .7 : 0, transform: [{ translateX: a?.[0] ?? 0 }, { translateY: (a?.[1] ?? 0) - 1.5 }, { rotate: rotationDegrees(Math.atan2(dy, dx) * 180 / Math.PI) }, { scaleX: Math.max(1, Math.hypot(dx, dy)) }] };
   });
   return <Animated.View style={[s.trailSegment, style]} />;
 }
@@ -270,7 +272,7 @@ function NativeEffects({ effects, pull }: { effects: SharedValue<Effects>; pull:
   const tip = useAnimatedStyle(() => ({ opacity: pull.value.active ? 1 : 0, transform: [{ translateX: (pull.value.x + pull.value.dx) - 18 }, { translateY: (pull.value.y + pull.value.dy) - 18 }] }));
   const line = useAnimatedStyle(() => {
     const dx = pull.value.dx, dy = pull.value.dy;
-    return { opacity: pull.value.active ? .7 : 0, transform: [{ translateX: pull.value.x }, { translateY: pull.value.y - 1 }, { rotate: `${Math.atan2(dy, dx)}rad` }, { scaleX: Math.max(1, Math.hypot(dx, dy)) }] };
+    return { opacity: pull.value.active ? .7 : 0, transform: [{ translateX: pull.value.x }, { translateY: pull.value.y - 1 }, { rotate: rotationDegrees(Math.atan2(dy, dx) * 180 / Math.PI) }, { scaleX: Math.max(1, Math.hypot(dx, dy)) }] };
   });
   return <>
     <Animated.View style={[s.impact, impact]} />
@@ -280,7 +282,7 @@ function NativeEffects({ effects, pull }: { effects: SharedValue<Effects>; pull:
   </>;
 }
 function Cup({ frame, onLoad, onError }: { frame: SharedValue<BattleFrame>; onLoad: () => void; onError: (message: string) => void }) {
-  const style = useAnimatedStyle(() => ({ opacity: frame.value.shot.visible ? 1 : 0, transform: [{ translateX: frame.value.shot.x - 24 }, { translateY: frame.value.shot.y - 24 }, { rotate: `${frame.value.shot.rotation}deg` }] }));
+  const style = useAnimatedStyle(() => ({ opacity: frame.value.shot.visible ? 1 : 0, transform: [{ translateX: frame.value.shot.x - 24 }, { translateY: frame.value.shot.y - 24 }, { rotate: rotationDegrees(frame.value.shot.rotation) }] }));
   return <Animated.View style={[{ position: "absolute", width: 48, height: 48 }, style]}><Image source={battleCup} loading="eager" resizeMode="contain" fadeDuration={0} onLoad={onLoad} onError={onError} style={{ width: 48, height: 48 }} /></Animated.View>;
 }
 const s = StyleSheet.create({

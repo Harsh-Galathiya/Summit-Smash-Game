@@ -49,7 +49,7 @@ export interface Body {
   impulse(velocity: number, damage: number): void;
   step(dt: number, width: number, ground: (x: number) => number): void;
 }
-export type RigJoint = "torso" | "head" | "armL" | "armR" | "legL" | "legR" | "squatY";
+export type RigJoint = "torso" | "head" | "armL" | "armR" | "elbowL" | "elbowR" | "wristL" | "legL" | "legR" | "squatY";
 export type RigPose = Record<RigJoint, number>;
 export interface Rig {
   primed: boolean;

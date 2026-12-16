@@ -38,6 +38,7 @@ npx expo export --platform android --output-dir .native-check
 npm run build:ui
 npm run build:branding
 npm run build:battle-art
+npm run build:battle-vectors
 npm run build:outfits
 ```
 
@@ -45,7 +46,7 @@ Regenerate UI density exports from the selected generated masters; do not edit g
 
 ## Behavior
 
-Pull left/down to aim and release to throw. Angle, power and Throw buttons provide an alternative. Battles pause on backgrounding and remain paused until Resume. Unfinished battles do not record results.
+Pull left/down to aim and release to throw. Angle, power and Throw buttons provide an alternative. Chai and Rival render the supplied SVG paths with articulated shoulders, elbows and stabilized wrists. The held cup stays upright and launches from the visible grip. Battles pause on backgrounding and remain paused until Resume. Unfinished battles do not record results.
 
 Saved data includes fighter/arena selection, owned characters/outfits, wallet, match totals, streak, settings and daily reward progress. Coins unlock fighters/outfits; diamonds can be exchanged for coins. Diamond purchases are unavailable. The daily bonus follows a seven-claim track; missing days preserves your place.
 

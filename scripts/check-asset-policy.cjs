@@ -30,4 +30,4 @@ for (const file of images) {
   const buildInput = /\/source\/.*\.webp$/.test(rel) || ['podium/cliff-rock-texture.webp', 'podium/characters/rival-motion.svg'].includes(rel);
   assert.ok(buildInput || keep.has(path.join(assets, file)), 'No unreferenced artwork: ' + rel);
 }
-console.log(`PASS ${images.length} artwork files: runtime WebP, ${exceptions.size} native PNG exceptions, no unreferenced images; build masters retained.`);
+console.log(`PASS ${images.length} artwork files: raster artwork uses WebP, ${exceptions.size} native PNG exceptions, no unreferenced images; original SVG paths retained for articulated fighters.`);
