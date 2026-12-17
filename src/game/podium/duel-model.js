@@ -27,8 +27,8 @@
  // Tuned close to critical damping: joints settle in about 0.2 s with at most one small
  // rebound. Legs ignore horizontal knockback while grounded, so the feet stay planted.
  const RIG_JOINTS={
-  torso:{f:7,z:.75,gx:-.06,gy:0,gs:-.06,air:.85,min:-18,max:18},
-  head:{f:6.5,z:.65,gx:-.12,gy:.05,gs:-.1,air:.8,min:-25,max:25},
+  torso:{f:7,z:.75,gx:-.06,gy:0,gs:-.06,air:.85,min:-16,max:16},
+  head:{f:6.5,z:.65,gx:-.12,gy:.05,gs:-.1,air:.8,min:-18,max:18},
   armL:{f:6,z:.7,gx:.8,gy:-.12,gs:-.15,air:.75,min:-200,max:190},
   armR:{f:10,z:.55,gx:.6,gy:-.1,gs:-.12,air:.8,min:-210,max:170},
   legL:{f:9,z:.85,gx:0,gxAir:.25,gy:0,gs:-.08,air:.75,min:-30,max:30},
@@ -43,7 +43,7 @@
   kick(key,velocity){const j=this.joints[key];if(j&&Number.isFinite(velocity))j.w+=velocity;}
   // A cup strike lands on the upper body: head and chest snap back first (this beats the
   // forward lean from knockback inertia), arms fling forward, hips buckle.
-  hit(damage){const s=clamp(damage/26,0,1.5);this.kick('head',-620*s);this.kick('torso',-300*s);this.kick('armL',-260*s);this.kick('armR',-200*s);this.kick('squatY',90*s);}
+  hit(damage){const s=clamp(damage/26,0,1.5);this.kick('head',-400*s);this.kick('torso',-220*s);this.kick('armL',-260*s);this.kick('armR',-200*s);this.kick('squatY',90*s);}
   step(dt,target,body,facing){
    if(!this.primed||!(dt>0)){if(!this.primed)this.snap(target,body);return;}
    const dvx=(body.vx-this.vx)*facing,dvy=body.vy-this.vy,dspin=(body.spin-this.spin)*facing;

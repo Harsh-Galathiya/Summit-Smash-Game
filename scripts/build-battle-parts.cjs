@@ -70,8 +70,11 @@ async function build() {
     torso: ["pelvis", "filler", "torso"],
     head: ["head"],
   };
+  // Joint caps sit on the pivots and fill the notch a limb leaves when it rotates away.
+  // Colours are sampled from the art they overlap (sleeve, trouser, waistband), and hip
+  // caps stay under the kurta hem, so none of them shows in the rest pose.
   const chaiExtras = {
-    torso: '<circle cx="332" cy="500" r="62" fill="#F8D4A9"/><circle cx="745" cy="500" r="62" fill="#F8D4A9"/><circle cx="425" cy="1005" r="56" fill="#FCE2BD"/><circle cx="650" cy="1005" r="56" fill="#FCE2BD"/>',
+    torso: '<circle cx="332" cy="500" r="54" fill="#FCE2BD"/><circle cx="745" cy="500" r="54" fill="#FCE2BD"/><circle cx="425" cy="1000" r="44" fill="#F8D4A9"/><circle cx="650" cy="1000" r="44" fill="#F8D4A9"/>',
     armL: '<circle cx="336" cy="498" r="50" fill="#FCE2BD"/>',
     armR: '<circle cx="738" cy="498" r="50" fill="#FCE2BD"/>',
   };
@@ -88,9 +91,9 @@ async function build() {
   // Rival parts from rival-motion.svg (legL, legR, armL, armR, torso, head)
   layout.rival = { pivots: pivots.rival, parts: {} };
   const rivalExtras = {
-    torso: '<circle cx="348" cy="510" r="56" fill="#EAE6E5"/><circle cx="722" cy="510" r="56" fill="#EAE6E5"/><ellipse cx="535" cy="852" rx="185" ry="42" fill="#2F4063"/>',
-    armL: '<circle cx="346" cy="504" r="44" fill="#EAE6E5"/>',
-    armR: '<circle cx="734" cy="504" r="44" fill="#EAE6E5"/>',
+    torso: '<circle cx="348" cy="510" r="50" fill="#F5E7DE"/><circle cx="722" cy="510" r="50" fill="#F5E7DE"/><ellipse cx="535" cy="852" rx="140" ry="40" fill="#2D3C5C"/>',
+    armL: '<circle cx="346" cy="504" r="44" fill="#F5E7DE"/>',
+    armR: '<circle cx="734" cy="504" r="44" fill="#F5E7DE"/>',
   };
   for (let i = 0; i < partNames.length; i++) {
     const part = partNames[i];

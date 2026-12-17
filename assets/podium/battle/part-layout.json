@@ -52,10 +52,10 @@
         "height": 157
       },
       "torso": {
-        "left": 47,
+        "left": 49,
         "top": 92,
-        "width": 138,
-        "height": 188
+        "width": 134,
+        "height": 184
       },
       "head": {
         "left": 76,
@@ -118,10 +118,10 @@
         "height": 144
       },
       "torso": {
-        "left": 53,
+        "left": 54,
         "top": 101,
-        "width": 125,
-        "height": 138
+        "width": 122,
+        "height": 137
       },
       "head": {
         "left": 75,

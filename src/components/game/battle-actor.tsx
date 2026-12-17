@@ -8,6 +8,7 @@ import {
   battleFighters,
   battleFootAnchors,
 } from "@/game/podium/battle-art";
+import { groundPlant, legGeometryFromLayout, type LegGeometry } from "@/game/podium/actor-pose";
 import type { HeroId } from "@/game/podium/catalog";
 import type { Camera, RigPose } from "@/game/podium/rules";
 
@@ -34,15 +35,24 @@ export type BattleFrame = {
 type PartPose = RigPose & {
   scaleX: number;
   scaleY: number;
+  /** Vertical shift that keeps the lowest sole on the ground when the legs rotate. */
+  plant: number;
 };
 
 type PartKey = keyof typeof battleFighterParts.chai;
 
-function toPartPose(pose: RigPose): PartPose {
+function legGeometry(hero: HeroId, foot: number): LegGeometry | null {
+  return hero === "scout" ? null : legGeometryFromLayout(battleFighterPartLayout[hero], foot);
+}
+
+function toPartPose(pose: RigPose, legs: LegGeometry | null): PartPose {
   "worklet";
-  // Hip drop doubles as a subtle squash and stretch of the whole figure.
-  const squash = Math.max(-0.04, Math.min(0.06, pose.squatY * 0.008));
-  return { ...pose, scaleX: 1 + squash * 0.5, scaleY: 1 - squash };
+  // The single-image fighter has no legs to bend, so its hip drop is a squash about the feet.
+  const squash = legs ? 0 : Math.max(-0.04, Math.min(0.06, pose.squatY * 0.008));
+  // Rotating a leg about the hip dips one sole corner and lifts the other foot; shift the
+  // figure so its lowest sole sits exactly on the ground, like shifting weight.
+  const plant = legs ? groundPlant(pose.legL, pose.legR, legs) : 0;
+  return { ...pose, scaleX: 1 + squash * 0.5, scaleY: 1 - squash, plant };
 }
 
 export function BattleActor({
@@ -59,7 +69,8 @@ export function BattleActor({
   onError: (message: string) => void;
 }) {
   const foot = battleFootAnchors[hero];
-  const partPose = useDerivedValue(() => toPartPose(frame.value.bodies[side].pose));
+  const legs = legGeometry(hero, foot);
+  const partPose = useDerivedValue(() => toPartPose(frame.value.bodies[side].pose, legs));
   const rootStyle = useAnimatedStyle(() => {
     const body = frame.value.bodies[side];
     const p = partPose.value;
@@ -67,7 +78,7 @@ export function BattleActor({
       return {
         transform: [
           { translateX: body.x - 130 },
-          { translateY: body.y - foot - 12 + p.squatY },
+          { translateY: body.y - foot },
           { rotate: `${body.angle}deg` },
           { scaleX: p.scaleX },
           { scaleY: p.scaleY },
@@ -78,7 +89,8 @@ export function BattleActor({
     return {
       transform: [
         { translateX: body.x - 130 },
-        { translateY: body.y - foot - 12 + p.squatY },
+        // Feet stay on the ground: the hip drop (squatY) moves only the torso group below.
+        { translateY: body.y - foot + p.plant },
         { rotate: `${body.angle}deg` },
       ],
     };
@@ -141,7 +153,9 @@ function ArticulatedActor({
 
   const legLStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${partPose.value.legL}deg` }] }));
   const legRStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${partPose.value.legR}deg` }] }));
-  const torsoStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${partPose.value.torso}deg` }] }));
+  const torsoStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: partPose.value.squatY }, { rotate: `${partPose.value.torso}deg` }],
+  }));
   const headStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${partPose.value.head}deg` }] }));
   const armLStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${partPose.value.armL}deg` }] }));
   const armRStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${partPose.value.armR}deg` }] }));

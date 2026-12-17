@@ -11,7 +11,22 @@ require.extensions[".ts"] = (module, filename) => {
 };
 const { Battle } = require("../src/game/podium/battle.ts");
 const { physics } = require("../src/game/podium/rules.ts");
-const { actorPoseTarget } = require("../src/game/podium/actor-pose.ts");
+const { actorPoseTarget, groundPlant, legGeometryFromLayout } = require("../src/game/podium/actor-pose.ts");
+const partLayout = require("../assets/podium/battle/part-layout.json");
+const footAnchors = require("../assets/podium/battle/foot-anchors.json");
+const legs = {
+  chai: legGeometryFromLayout(partLayout.chai, footAnchors.chai),
+  rival: legGeometryFromLayout(partLayout.rival, footAnchors.rival),
+};
+// Lowest sole point below the foot anchor after the actor applies groundPlant (0 = on the ground).
+function soleOffset(hero, pose) {
+  const g = legs[hero];
+  const depth = (a, leg) => {
+    const r = (a * Math.PI) / 180;
+    return Math.max(leg[0] * Math.sin(r) + leg[2] * Math.cos(r), leg[1] * Math.sin(r) + leg[2] * Math.cos(r));
+  };
+  return Math.max(depth(pose.legL, g.legL), depth(pose.legR, g.legR)) - g.legL[2] + groundPlant(pose.legL, pose.legR, g);
+}
 const { JointRig, RIG_JOINTS } = require("../src/game/podium/duel-model.js");
 
 const DT = 1 / 120;
@@ -82,7 +97,7 @@ function assertSane(pose, label) {
     struck.step(DT, rest, victim, 1);
     minHead = Math.min(minHead, struck.pose().head);
   }
-  assert.ok(minHead < -3, "A direct hit snaps the head back despite knockback inertia");
+  assert.ok(minHead < -2, "The hit impulse alone already moves the head back despite knockback inertia");
   console.log(`PASS direct hit snaps head back (${minHead.toFixed(1)}°)`);
 }
 
@@ -114,6 +129,17 @@ function assertSane(pose, label) {
   console.log("PASS live pull drives the thrower's target pose");
 }
 
+{
+  for (const hero of ["chai", "rival"]) {
+    assert.equal(legs[hero].legL[2], legs[hero].legR[2], `${hero} hips are level`);
+    assert.equal(groundPlant(0, 0, legs[hero]), 0, `${hero} rest pose is not shifted`);
+    for (const [l, r] of [[14, -14], [-14, 14], [6, -8], [25, 0], [0, -25]]) {
+      assert.ok(Math.abs(soleOffset(hero, { legL: l, legR: r })) < 1e-9, `${hero} lowest sole on the ground at ${l}/${r}`);
+    }
+  }
+  console.log("PASS feet: rest pose unshifted, lowest sole planted for any leg spread");
+}
+
 const originalRandom = Math.random;
 Math.random = () => 0.5;
 try {
@@ -126,7 +152,13 @@ try {
       for (let i = 0; i < 6000 && !cond(); i++) {
         game.step(frameDt, 16 / 9);
         frames++;
-        for (const side of [0, 1]) assertSane(game.pose(side), `frame ${frames} side ${side}`);
+        for (const side of [0, 1]) {
+          assertSane(game.pose(side), `frame ${frames} side ${side}`);
+          if (game.bodies[side].lift === 0) {
+            const off = soleOffset(side ? "rival" : "chai", game.pose(side));
+            assert.ok(Math.abs(off) < 1e-6, `frame ${frames} side ${side}: grounded feet neither float nor sink (${off})`);
+          }
+        }
         if (game.lastHitSide === 1 && game.lastHitAge < 1) {
           preHit ??= { head: game.pose(1).head, torso: game.pose(1).torso };
           const pose = game.pose(1);
