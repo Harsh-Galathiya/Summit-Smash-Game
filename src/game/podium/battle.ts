@@ -54,7 +54,7 @@ export class Battle {
   readonly heroes: [HeroId, HeroId];
   constructor(_arena: ArenaId, hero: HeroId = "chai") {
     this.heroes = [hero, hero === "chai" ? "rival" : "chai"];
-    // Scenic backdrops share the existing, fully reachable collision terrain.
+    // Elevated terrain profile matches the 3D terrain ridge between both fighters.
     this.terrain = terrainRules.create("global");
   }
   setPaused(value: boolean) {

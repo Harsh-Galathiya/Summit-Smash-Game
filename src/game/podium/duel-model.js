@@ -46,7 +46,7 @@
   kick(key,velocity){const j=this.joints[key];if(j&&Number.isFinite(velocity))j.w+=velocity;}
   // A cup strike lands on the upper body: head and chest snap back first (this beats the
   // forward lean from knockback inertia), arms fling forward, hips buckle.
-  hit(damage){const s=clamp(damage/26,0,1.5);this.kick('head',-620*s);this.kick('torso',-300*s);this.kick('armL',-260*s);this.kick('armR',-200*s);this.kick('squatY',90*s);}
+  hit(damage){const s=clamp(damage/26,0,1.5);this.kick('head',-400*s);this.kick('torso',-220*s);this.kick('armL',-260*s);this.kick('armR',-200*s);this.kick('squatY',90*s);}
   step(dt,target,body,facing){
    if(!this.primed||!(dt>0)){if(!this.primed)this.snap(target,body);return;}
    const dvx=(body.vx-this.vx)*facing,dvy=body.vy-this.vy,dspin=(body.spin-this.spin)*facing;

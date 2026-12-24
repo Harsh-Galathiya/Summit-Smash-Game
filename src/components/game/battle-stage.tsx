@@ -1,92 +1,176 @@
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import { scheduleOnRN } from "react-native-worklets";
-import { memo, useCallback, useEffect, useMemo, useReducer, useState } from "react";
-import { Image } from "@/components/game/game-image";
+import { memo, useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { StyleSheet, Vibration, View } from "react-native";
-import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from "react-native-reanimated";
+import Animated, { useAnimatedStyle, useDerivedValue, useSharedValue, type SharedValue } from "react-native-reanimated";
 import { type Battle, impactFeedbackDuration } from "@/game/podium/battle";
 import { arenas, type HeroId } from "@/game/podium/catalog";
-import { battleBackdrops, battleCup, battleTerrain } from "@/game/podium/battle-art";
-import { terrainRules, type Camera } from "@/game/podium/rules";
+import { battleBackdrops } from "@/game/podium/battle-art";
+import { terrainRules, type Camera, type RigPose } from "@/game/podium/rules";
 import { rotationDegrees } from "@/game/podium/rotation";
 import type { Profile } from "@/game/podium/profile";
-import { BattleActor, type BattleFrame } from "./battle-actor";
+import { BattleScene3D, createInitialBattleScene3DState } from "./battle-scene-3d";
 import { PodiumText as Text } from "./podium-text";
 import { GamePopup, PopupAction, PopupActionRow, popupRowAction } from "./game-popup";
 import { SkinSurface } from "./skin-surface";
-import { allBattleArtwork, artworkLoadReducer, initialArtworkLoad } from '@/game/podium/artwork-loading';
+import { allBattleArtwork, artworkLoadReducer, initialArtworkLoad } from "@/game/podium/artwork-loading";
 
-const guideDots = Array.from({ length: 26 }, (_, i) => i);
-const trailSegments = Array.from({ length: 17 }, (_, i) => i);
-type Effects = { trail: number[][]; x: number; y: number; radius: number; impact: boolean };
-const emptyEffects: Effects = { trail: [], x: 0, y: 0, radius: 0, impact: false };
-const emptyPull = { x: 0, y: 0, dx: 0, dy: 0, active: false };
-const bodySnapshots = (battle: Battle) => battle.bodies.map((b, i) => ({
-  x: b.x,
-  y: battle.feet(i),
-  angle: b.angle,
-  vx: b.vx,
-  vy: b.vy,
-  lift: b.lift,
-  spin: b.spin,
-  pose: battle.pose(i),
-  holdingCup: battle.holdingCup(i),
-}));
-const initialFrame = (battle: Battle): BattleFrame => ({
-  camera: battle.camera.snapshot(16 / 9),
-  scale: 1,
-  shake: 0,
-  bodies: bodySnapshots(battle),
-  shot: { x: 0, y: 0, rotation: 0, visible: false },
-});
-const screenPoints = (points: number[][], camera: Camera, scale: number, shake = 0) => points.map(([x, y]) => [(x - camera.x) * scale + shake, (y - camera.y) * scale]);
+export type BodyFrame = {
+  x: number;
+  y: number;
+  angle: number;
+  vx: number;
+  vy: number;
+  lift: number;
+  spin: number;
+  pose: RigPose;
+  holdingCup: boolean;
+};
 
-// Only cached images move with the camera. No animated SVG viewBox, texture pattern,
-// vector fighter or world-sized bitmap is rebuilt during a frame.
-export const BattleStage = memo(function BattleStage({ battle, profile, running, onState, onRetry, onLeave }: {
-  battle: Battle; profile: Profile; running: boolean; onState: () => void; onRetry: () => void; onLeave: () => void;
+export type BattleFrame = {
+  camera: Camera;
+  scale: number;
+  shake: number;
+  bodies: BodyFrame[];
+  shot: { x: number; y: number; rotation: number; visible: boolean };
+};
+
+type PullVisual = {
+  x: number;
+  y: number;
+  dx: number;
+  dy: number;
+  rawDx: number;
+  rawDy: number;
+  valid: boolean;
+  angle: number;
+  power: number;
+  active: boolean;
+};
+
+const emptyPull: PullVisual = { x: 0, y: 0, dx: 0, dy: 0, rawDx: 0, rawDy: 0, valid: false, angle: 44, power: 20, active: false };
+
+const bodySnapshots = (battle: Battle) =>
+  battle.bodies.map((b, i) => ({
+    x: b.x,
+    y: battle.feet(i),
+    angle: b.angle,
+    vx: b.vx,
+    vy: b.vy,
+    lift: b.lift,
+    spin: b.spin,
+    pose: battle.pose(i),
+    holdingCup: battle.holdingCup(i),
+  }));
+
+export const BattleStage = memo(function BattleStage({
+  battle,
+  profile,
+  running,
+  onState,
+  onRetry,
+  onLeave,
+}: {
+  battle: Battle;
+  profile: Profile;
+  running: boolean;
+  onState: () => void;
+  onRetry: () => void;
+  onLeave: () => void;
 }) {
   "use no memo";
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [artwork, dispatchArtwork] = useReducer(artworkLoadReducer, initialArtworkLoad);
+  const [dragReadout, setDragReadout] = useState<{ active: boolean; valid: boolean; angle: number; power: number }>({
+    active: false,
+    valid: false,
+    angle: 44,
+    power: 20,
+  });
   const ready = artwork.loaded === allBattleArtwork && size.width > 0 && size.height > 0;
+
   useEffect(() => {
     if (ready || artwork.issue) return;
-    const timeout = setTimeout(() => dispatchArtwork({type:'timeout'}), 10_000);
+    const timeout = setTimeout(() => dispatchArtwork({ type: "timeout" }), 25_000);
     return () => clearTimeout(timeout);
   }, [ready, artwork.issue]);
+
   const aspect = size.width / Math.max(1, size.height);
-  const frame = useSharedValue(initialFrame(battle));
-  const effects = useSharedValue<Effects>(emptyEffects);
-  const guide = useSharedValue<number[][]>([]);
   const sling = useMemo(() => new terrainRules.SlingAim(), []);
-  const arena = arenas.find(a => a.id === profile.arena)!;
+  const arena = arenas.find((a) => a.id === profile.arena)!;
   const opponent: HeroId = profile.hero === "chai" ? "rival" : "chai";
-  const pull = useSharedValue(emptyPull);
+  const pull = useSharedValue<PullVisual>(emptyPull);
   const aiming = useSharedValue(false);
   const lastAimUpdate = useSharedValue(0);
-  const radius = Math.min(180, Math.max(110, size.height * .4));
-  const beginAim = useCallback((x: number, y: number) => {
-    if (!battle.canAim()) return;
-    sling.begin(x, y, size.height);
-    battle.setAimPull(true, false, 0);
-  }, [battle, sling, size.height]);
-  const moveAim = useCallback((x: number, y: number) => {
-    const start = sling.start;
-    const aim = sling.move(x, y);
-    if (aim.valid) battle.aim(aim.angle, aim.power);
-    // The thrower's arm and stance follow the drag; the joint springs smooth the 30 Hz updates.
-    if (start) battle.setAimPull(true, aim.valid, Math.hypot(start[0] - x, y - start[1]) / radius);
-  }, [battle, sling, radius]);
-  const endAim = useCallback((x: number, y: number, canceled: boolean) => {
-    battle.setAimPull(false);
-    if (canceled) {
-      sling.cancel();
-      return;
-    }
-    const aim = sling.release(x, y);
-    if (aim.valid) battle.fire(aim.angle, aim.power);
-  }, [battle, sling]);
+  const lastGuideKeyRef = useRef("");
+  const lastReadoutKeyRef = useRef("");
+  const scene3DRef = useRef(
+    createInitialBattleScene3DState(battle.camera.snapshot(16 / 9), (x) => battle.terrain.height(x)),
+  );
+  // Slightly shorter, more ergonomic pull radius so a natural thumb drag reaches full power smoothly.
+  const radius = Math.min(165, Math.max(95, size.height * 0.36));
+
+  const beginAim = useCallback(
+    (x: number, y: number) => {
+      if (!battle.canAim()) return;
+      sling.begin(x, y, size.height);
+      battle.setAimPull(true, false, 0);
+      lastReadoutKeyRef.current = `1/0/${battle.angle}/${battle.power}`;
+      setDragReadout({ active: true, valid: false, angle: battle.angle, power: battle.power });
+    },
+    [battle, sling, size.height],
+  );
+  const moveAim = useCallback(
+    (x: number, y: number) => {
+      if (!sling.start) {
+        if (!battle.canAim()) return;
+        sling.begin(x, y, size.height);
+      }
+      const start = sling.start!;
+      const aim = sling.move(x, y);
+      if (aim.valid) battle.aim(aim.angle, aim.power);
+      const strength = Math.min(1, Math.hypot(start[0] - x, y - start[1]) / radius);
+      battle.setAimPull(true, !!aim.valid, strength);
+      // Sync 3D arm pose & aim arc immediately with zero React re-render delay!
+      const s3d = scene3DRef.current;
+      s3d.bodies[0].aimAngle = battle.angle;
+      s3d.bodies[0].aimPower = battle.power;
+      s3d.bodies[0].pullActive = true;
+      s3d.bodies[0].pullValid = !!aim.valid;
+      s3d.bodies[0].pullStrength = strength;
+      s3d.guide = aim.valid && battle.canAim() ? battle.guide() : [];
+      const rKey = `1/${aim.valid ? 1 : 0}/${aim.valid ? aim.angle : battle.angle}/${aim.valid ? aim.power : battle.power}`;
+      if (rKey !== lastReadoutKeyRef.current) {
+        lastReadoutKeyRef.current = rKey;
+        setDragReadout({
+          active: true,
+          valid: !!aim.valid,
+          angle: aim.valid ? aim.angle : battle.angle,
+          power: aim.valid ? aim.power : battle.power,
+        });
+      }
+    },
+    [battle, sling, size.height, radius],
+  );
+  const endAim = useCallback(
+    (x: number, y: number, canceled: boolean) => {
+      battle.setAimPull(false);
+      scene3DRef.current.guide = [];
+      lastGuideKeyRef.current = "";
+      lastReadoutKeyRef.current = "";
+      setDragReadout((prev) => (prev.active ? { ...prev, active: false } : prev));
+      if (canceled || !sling.start) {
+        sling.cancel();
+        return;
+      }
+      const aim = sling.release(x, y);
+      if (aim.valid) {
+        battle.fire(aim.angle, aim.power);
+      }
+    },
+    [battle, sling],
+  );
+
   const gesture = usePanGesture({
     enabled: ready && running,
     minDistance: 0,
@@ -94,7 +178,7 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
     onBegin: ({ x, y }) => {
       "worklet";
       if (!aiming.value) return;
-      pull.value = { x, y, dx: 0, dy: 0, active: true };
+      pull.value = { x, y, dx: 0, dy: 0, rawDx: 0, rawDy: 0, valid: false, angle: 44, power: 20, active: true };
       lastAimUpdate.value = 0;
       scheduleOnRN(beginAim, x, y);
     },
@@ -102,43 +186,67 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
       "worklet";
       const start = pull.value;
       if (!start.active || !aiming.value) return;
-      const scale = Math.min(1, radius / Math.max(1, Math.hypot(translationX, translationY)));
-      pull.value = { ...start, dx: translationX * scale, dy: translationY * scale };
-      // The pull indicator follows every event. The forecast only needs ~30 updates/sec.
+      const len = Math.hypot(translationX, translationY);
+      const scale = Math.min(1, radius / Math.max(1, len));
+      const pullDx = -translationX;
+      const pullDy = translationY;
+      const valid = pullDx >= 8 && len >= 18;
+      const angle = Math.round(Math.max(18, Math.min(78, (Math.atan2(pullDy, pullDx) * 180) / Math.PI)));
+      const power = Math.round(Math.max(20, Math.min(100, (len / radius) * 100)));
+      pull.value = {
+        ...start,
+        dx: translationX * scale,
+        dy: translationY * scale,
+        rawDx: translationX,
+        rawDy: translationY,
+        valid,
+        angle,
+        power,
+      };
       const now = Date.now();
-      if (now - lastAimUpdate.value >= 32) {
+      if (now - lastAimUpdate.value >= 16) {
         lastAimUpdate.value = now;
         scheduleOnRN(moveAim, start.x + translationX, start.y + translationY);
       }
     },
-    onFinalize: ({ x, y, canceled }) => {
+    onFinalize: ({ canceled }) => {
       "worklet";
       const start = pull.value;
       pull.value = emptyPull;
-      if (start.active) scheduleOnRN(endAim, x, y, canceled || !aiming.value);
+      if (start.active) {
+        // Always release from the exact last tracked drag delta so quick flicks never miss.
+        scheduleOnRN(endAim, start.x + start.rawDx, start.y + start.rawDy, canceled || !aiming.value);
+      }
     },
   });
-  const markLoaded = (bit: number) => dispatchArtwork({type:'loaded',bit});
-  const failAsset = (asset: string) => (message: string) => {
-    if (__DEV__) console.warn(`Battle asset failed (${asset}): ${message}`);
-    dispatchArtwork({type:'failed'});
-  };
 
   useEffect(() => {
     if (!running || !ready) {
-      sling.cancel(); battle.setAimPull(false); guide.set([]); effects.set(emptyEffects); aiming.set(false); pull.set(emptyPull);
+      sling.cancel();
+      battle.setAimPull(false);
+      aiming.set(false);
+      pull.set(emptyPull);
+      scene3DRef.current.guide = [];
+      lastGuideKeyRef.current = "";
       return;
     }
     battle.prepareViewport(aspect);
     let canAim = false;
-    let request = 0, previous = 0, nextFrame = 0, active = true, impactVersion = battle.impactVersion;
-    let semanticKey = "", aimHud = "", lastHud = -Infinity, aimKey = "", lastGuide = -Infinity;
-    let hadEffects = false;
+    let request = 0;
+    let previous = 0;
+    let nextFrame = 0;
+    let active = true;
+    let impactVersion = battle.impactVersion;
+    let semanticKey = "";
+    let aimHud = "";
+    let lastHud = -Infinity;
+
     const tick = (now: number) => {
       if (!active) return;
-      // High refresh Android displays otherwise schedule twice the native work.
-      // Keep a 60 Hz visual budget; physics still advances at its fixed 120 Hz step.
-      if (now + 1 < nextFrame) { request = requestAnimationFrame(tick); return; }
+      if (now + 1 < nextFrame) {
+        request = requestAnimationFrame(tick);
+        return;
+      }
       nextFrame = Math.max(nextFrame + 1000 / 60, now + 1000 / 120);
       const dt = previous ? (now - previous) / 1000 : 0;
       previous = now;
@@ -150,6 +258,8 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
           sling.cancel();
           battle.setAimPull(false);
           pull.set(emptyPull);
+          scene3DRef.current.guide = [];
+          lastGuideKeyRef.current = "";
         }
         canAim = nextCanAim;
       }
@@ -157,146 +267,259 @@ export const BattleStage = memo(function BattleStage({ battle, profile, running,
       const impact = battle.phase === "impact";
       const impactAge = impactFeedbackDuration - battle.feedbackTime;
       const impactShake = profile.shake && impact && impactAge < 0.3 ? Math.sin(now / 22) * 3 : 0;
-      const shake = Math.max(-Math.max(0, 3600 - camera.x - camera.width) * scale, Math.min(camera.x * scale, impactShake));
+      const shake = Math.max(
+        -Math.max(0, 3600 - camera.x - camera.width) * scale,
+        Math.min(camera.x * scale, impactShake),
+      );
       if (impactVersion !== battle.impactVersion) {
         impactVersion = battle.impactVersion;
         if (profile.vibration && battle.feedback.includes("HIT")) Vibration.vibrate(35);
       }
-      const nextAimKey = sling.start && sling.value.valid && battle.canAim() ? `${battle.angle}/${battle.power}/${battle.wind}/${camera.x.toFixed(1)}/${camera.y.toFixed(1)}/${camera.height.toFixed(1)}` : "";
-      if (!nextAimKey && aimKey) { guide.set([]); aimKey = ""; }
-      else if (nextAimKey !== aimKey && now - lastGuide >= 33) {
-        guide.set(screenPoints(battle.guide(), camera, scale)); aimKey = nextAimKey; lastGuide = now;
-      }
       const bodies = bodySnapshots(battle);
-      const shot = { x: battle.shot?.x ?? 0, y: battle.shot?.y ?? 0, rotation: (battle.shot?.age ?? 0) * 400, visible: !!battle.shot };
-      frame.set({ camera, scale, shake, bodies, shot });
-      if (battle.shot || impact) {
-        effects.set({
-          trail: battle.shot ? screenPoints(battle.trail, camera, scale, shake) : [],
-          x: ((battle.impact?.x ?? 0) - camera.x) * scale + shake,
-          y: ((battle.impact?.y ?? 0) - camera.y) * scale,
-          radius: (impactAge + 0.2) * 85 * scale,
-          impact,
-        });
-        hadEffects = true;
-      } else if (hadEffects) {
-        effects.set(emptyEffects);
-        hadEffects = false;
+      const s3d = scene3DRef.current;
+      s3d.camera = camera;
+      s3d.shake = shake;
+      s3d.phase = battle.phase;
+      s3d.turn = battle.turn;
+      s3d.windupProgress = battle.phase === "windup" ? Math.max(0, Math.min(1, 1 - battle.clock / Math.max(0.05, battle.windupDuration))) : 0;
+      s3d.flightAge = battle.flightAge;
+      s3d.winner = battle.winner;
+      s3d.lastHitSide = battle.lastHitSide;
+      s3d.lastHitAge = battle.lastHitAge;
+      s3d.bodies[0] = {
+        x: bodies[0].x,
+        y: bodies[0].y,
+        groundY: battle.terrain.height(bodies[0].x),
+        angle: bodies[0].angle,
+        lift: bodies[0].lift,
+        pullActive: battle.aimPull.active && battle.turn === 0,
+        pullValid: battle.aimPull.valid && battle.turn === 0,
+        pullStrength: battle.turn === 0 ? battle.aimPull.strength : 0,
+        aimAngle: battle.angle,
+        aimPower: battle.power,
+        holdingCup: bodies[0].holdingCup,
+      };
+      s3d.bodies[1] = {
+        x: bodies[1].x,
+        y: bodies[1].y,
+        groundY: battle.terrain.height(bodies[1].x),
+        angle: bodies[1].angle,
+        lift: bodies[1].lift,
+        pullActive: false,
+        pullValid: false,
+        pullStrength: 0,
+        aimAngle: battle.enemyAimAngle,
+        aimPower: battle.enemyAimPower,
+        holdingCup: bodies[1].holdingCup,
+      };
+      s3d.shot = {
+        x: battle.shot?.x ?? 0,
+        y: battle.shot?.y ?? 0,
+        groundY: battle.shot ? battle.terrain.height(battle.shot.x) : 755,
+        age: battle.shot?.age ?? 0,
+        visible: !!battle.shot,
+      };
+
+      const guideActive = !!(sling.start && sling.value.valid && battle.canAim());
+      const guideKey = guideActive ? `${battle.angle}/${battle.power}/${battle.wind}` : "";
+      if (guideKey !== lastGuideKeyRef.current) {
+        s3d.guide = guideActive ? battle.guide() : [];
+        lastGuideKeyRef.current = guideKey;
       }
-      const semantic = [battle.phase, battle.turn, battle.turnNumber, ...battle.hp, battle.wind, battle.feedbackTime > 0 ? battle.feedback : ""].join("|");
+
+      s3d.trail = battle.shot ? battle.trail : [];
+      s3d.impact = {
+        x: battle.impact?.x ?? 0,
+        y: battle.impact?.y ?? 0,
+        groundY: battle.impact ? battle.terrain.height(battle.impact.x) : 755,
+        age: impactAge,
+        active: impact,
+      };
+
+      const semantic = [
+        battle.phase,
+        battle.turn,
+        battle.turnNumber,
+        ...battle.hp,
+        battle.wind,
+        battle.feedbackTime > 0 ? battle.feedback : "",
+      ].join("|");
       const aim = `${battle.angle}/${battle.power}`;
-      if (semantic !== semanticKey || (aim !== aimHud && now - lastHud >= 80)) {
-        semanticKey = semantic; aimHud = aim; lastHud = now; onState();
+      if (semantic !== semanticKey || (aim !== aimHud && now - lastHud >= 60)) {
+        semanticKey = semantic;
+        aimHud = aim;
+        lastHud = now;
+        onState();
       }
       if (battle.phase !== "ended") request = requestAnimationFrame(tick);
     };
     request = requestAnimationFrame(tick);
-    return () => { active = false; cancelAnimationFrame(request); sling.cancel(); battle.setAimPull(false); };
-  }, [battle, running, ready, aspect, size.width, profile.shake, profile.vibration, sling, frame, effects, guide, aiming, pull, onState]);
+    return () => {
+      active = false;
+      cancelAnimationFrame(request);
+      sling.cancel();
+      battle.setAimPull(false);
+    };
+  }, [battle, running, ready, aspect, size.width, profile.shake, profile.vibration, sling, aiming, pull, onState]);
 
-  const worldStyle = useAnimatedStyle(() => ({ transform: [{ translateX: -frame.value.camera.x * frame.value.scale + frame.value.shake }, { translateY: -frame.value.camera.y * frame.value.scale }, { scale: frame.value.scale }] }));
-  const sceneryStyle = useAnimatedStyle(() => {
-    const { camera, shake } = frame.value;
-    const center = (camera.x + camera.width / 2) / 3600 - 0.5;
-    // Overscan keeps the edges off screen while distant scenery drifts with the camera.
-    return { transform: [
-      { translateX: -center * size.width * 0.12 + shake * 0.18 },
-      { translateY: Math.max(-0.06, Math.min(0.06, (80 - camera.y) / 7000)) * size.height },
-    ] };
-  });
-  return <GestureDetector gesture={gesture}><View style={{ flex: 1, overflow: "hidden", backgroundColor: arena.sky }} onLayout={e => {
-    const { width, height } = e.nativeEvent.layout;
-    battle.prepareViewport(width / Math.max(1, height));
-    const camera = battle.camera.snapshot(width / Math.max(1, height));
-    frame.set({ ...initialFrame(battle), camera, scale: width / camera.width });
-    setSize(old => old.width === width && old.height === height ? old : { width, height });
-  }}>
-    <Animated.View pointerEvents="none" style={[s.scenery, sceneryStyle]}>
-      <Image source={battleBackdrops[arena.id]} loading="eager" accessible={false} resizeMode="cover" fadeDuration={0}
-        onLoad={() => markLoaded(1)} onError={failAsset(`backdrop/${arena.id}`)} style={s.sceneryImage} />
-    </Animated.View>
-    <Animated.View pointerEvents="none" collapsable={false} style={[s.world, worldStyle, !ready && { opacity: 0 }]}>
-      <Image source={battleTerrain[profile.arena]} loading="eager" resizeMode="stretch" fadeDuration={0} onLoad={() => markLoaded(2)} onError={failAsset(`terrain/${arena.id}`)} style={s.terrain} />
-      <BattleActor frame={frame} side={0} hero={profile.hero} onLoad={() => markLoaded(4)} onError={failAsset(`fighter/${profile.hero}`)} />
-      <BattleActor frame={frame} side={1} hero={opponent} onLoad={() => markLoaded(8)} onError={failAsset(`fighter/${opponent}`)} />
-      <Cup frame={frame} onLoad={() => markLoaded(16)} onError={failAsset("projectile/cup")} />
-    </Animated.View>
-    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      {trailSegments.map(index => <TrailSegment key={index} effects={effects} index={index} />)}
-      {guideDots.map(index => <GuideDot key={index} points={guide} index={index} />)}
-      <NativeEffects effects={effects} pull={pull} />
-    </View>
-    {!ready ? <View pointerEvents={artwork.issue ? "auto" : "none"} style={s.loading}>
-      {artwork.issue ? (
-        <GamePopup
-          title={artwork.issue === 'failed' ? "Loading failed" : "Slow connection"}
-          maxWidth={400}
-          actions={
-            <PopupActionRow>
-              <PopupAction secondary icon="home" style={popupRowAction} onPress={onLeave}>Home</PopupAction>
-              <PopupAction icon="replay" style={popupRowAction} onPress={onRetry}>Retry</PopupAction>
-            </PopupActionRow>
-          }
-        >
-          <Text accessibilityLiveRegion="polite" style={s.issueMessage}>
-            {artwork.issue === 'failed' ? "Arena artwork could not load." : "Arena artwork is taking longer to load…"}
-          </Text>
-        </GamePopup>
-      ) : (
-        <View style={s.loadingPill}>
-          <SkinSurface kind="panel-purple" corner={12} />
-          <Text accessibilityLiveRegion="polite" style={s.loadingText}>Preparing arena…</Text>
+  const onScene3DLoaded = useCallback(() => {
+    dispatchArtwork({ type: "loaded", bit: allBattleArtwork });
+  }, []);
+  const onScene3DFallbackError = useCallback(
+    (message: string) => {
+      if (__DEV__) console.warn(`3D scene fallback engaged (${arena.id}): ${message}`);
+    },
+    [arena.id],
+  );
+
+  return (
+    <GestureDetector gesture={gesture}>
+      <View
+        style={{ flex: 1, overflow: "hidden", backgroundColor: arena.sky }}
+        onLayout={(e) => {
+          const { width, height } = e.nativeEvent.layout;
+          battle.prepareViewport(width / Math.max(1, height));
+          scene3DRef.current.camera = battle.camera.snapshot(width / Math.max(1, height));
+          setSize((old) => (old.width === width && old.height === height ? old : { width, height }));
+        }}
+      >
+        <BattleScene3D
+          sceneStateRef={scene3DRef}
+          terrainPoints={battle.terrain.points}
+          playerHero={profile.hero}
+          opponentHero={opponent}
+          fallbackSource={battleBackdrops[arena.id]}
+          onLoad={onScene3DLoaded}
+          onError={onScene3DFallbackError}
+        />
+        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+          <NativePullIndicator pull={pull} readout={dragReadout} />
         </View>
-      )}
-    </View> : null}
-  </View></GestureDetector>;
+        {!ready ? (
+          <View pointerEvents={artwork.issue ? "auto" : "none"} style={s.loading}>
+            {artwork.issue ? (
+              <GamePopup
+                title={artwork.issue === "failed" ? "Loading failed" : "Slow connection"}
+                maxWidth={400}
+                actions={
+                  <PopupActionRow>
+                    <PopupAction secondary icon="home" style={popupRowAction} onPress={onLeave}>
+                      Home
+                    </PopupAction>
+                    <PopupAction icon="replay" style={popupRowAction} onPress={onRetry}>
+                      Retry
+                    </PopupAction>
+                  </PopupActionRow>
+                }
+              >
+                <Text accessibilityLiveRegion="polite" style={s.issueMessage}>
+                  {artwork.issue === "failed" ? "Arena artwork could not load." : "Arena artwork is taking longer to load…"}
+                </Text>
+              </GamePopup>
+            ) : (
+              <View style={s.loadingPill}>
+                <SkinSurface kind="panel-purple" corner={12} />
+                <Text accessibilityLiveRegion="polite" style={s.loadingText}>
+                  Preparing 3D arena…
+                </Text>
+              </View>
+            )}
+          </View>
+        ) : null}
+      </View>
+    </GestureDetector>
+  );
 });
-function GuideDot({ points, index }: { points: SharedValue<number[][]>; index: number }) {
-  const style = useAnimatedStyle(() => {
-    const p = points.value[index];
-    return { opacity: p ? 1 : 0, transform: [{ translateX: (p?.[0] ?? 0) - 2 }, { translateY: (p?.[1] ?? 0) - 2 }] };
-  });
-  return <Animated.View style={[s.dot, style]} />;
-}
-function TrailSegment({ effects, index }: { effects: SharedValue<Effects>; index: number }) {
-  const style = useAnimatedStyle(() => {
-    const a = effects.value.trail[index], b = effects.value.trail[index + 1];
-    const dx = (b?.[0] ?? 0) - (a?.[0] ?? 0), dy = (b?.[1] ?? 0) - (a?.[1] ?? 0);
-    return { opacity: a && b ? .7 : 0, transform: [{ translateX: a?.[0] ?? 0 }, { translateY: (a?.[1] ?? 0) - 1.5 }, { rotate: rotationDegrees(Math.atan2(dy, dx) * 180 / Math.PI) }, { scaleX: Math.max(1, Math.hypot(dx, dy)) }] };
-  });
-  return <Animated.View style={[s.trailSegment, style]} />;
-}
-function NativeEffects({ effects, pull }: { effects: SharedValue<Effects>; pull: SharedValue<typeof emptyPull> }) {
-  const impact = useAnimatedStyle(() => ({ opacity: effects.value.impact ? 1 : 0, transform: [{ translateX: effects.value.x - 50 }, { translateY: effects.value.y - 50 }, { scale: effects.value.radius / 50 }] }));
-  const anchor = useAnimatedStyle(() => ({ opacity: pull.value.active ? 1 : 0, transform: [{ translateX: pull.value.x - 12 }, { translateY: pull.value.y - 12 }] }));
-  const tip = useAnimatedStyle(() => ({ opacity: pull.value.active ? 1 : 0, transform: [{ translateX: (pull.value.x + pull.value.dx) - 18 }, { translateY: (pull.value.y + pull.value.dy) - 18 }] }));
+
+function NativePullIndicator({
+  pull,
+  readout,
+}: {
+  pull: SharedValue<PullVisual>;
+  readout: { active: boolean; valid: boolean; angle: number; power: number };
+}) {
+  const isValid = useDerivedValue(() => pull.value.valid);
+  const anchor = useAnimatedStyle(() => ({
+    opacity: pull.value.active ? 1 : 0,
+    borderColor: isValid.value ? "#ffe169" : "#ff8a7a",
+    transform: [{ translateX: pull.value.x - 16 }, { translateY: pull.value.y - 16 }],
+  }));
+  const tip = useAnimatedStyle(() => ({
+    opacity: pull.value.active ? 1 : 0,
+    borderColor: isValid.value ? "#ffd16e" : "#ff6b6b",
+    backgroundColor: isValid.value ? "#ffd16e66" : "#ff6b6b44",
+    transform: [{ translateX: pull.value.x + pull.value.dx - 22 }, { translateY: pull.value.y + pull.value.dy - 22 }],
+  }));
   const line = useAnimatedStyle(() => {
-    const dx = pull.value.dx, dy = pull.value.dy;
-    return { opacity: pull.value.active ? .7 : 0, transform: [{ translateX: pull.value.x }, { translateY: pull.value.y - 1 }, { rotate: rotationDegrees(Math.atan2(dy, dx) * 180 / Math.PI) }, { scaleX: Math.max(1, Math.hypot(dx, dy)) }] };
+    const dx = pull.value.dx;
+    const dy = pull.value.dy;
+    return {
+      opacity: pull.value.active ? 0.92 : 0,
+      backgroundColor: isValid.value ? "#ffe169" : "#ff8a7a",
+      transform: [
+        { translateX: pull.value.x },
+        { translateY: pull.value.y - 2 },
+        { rotate: rotationDegrees((Math.atan2(dy, dx) * 180) / Math.PI) },
+        { scaleX: Math.max(1, Math.hypot(dx, dy)) },
+      ],
+    };
   });
-  return <>
-    <Animated.View style={[s.impact, impact]} />
-    <Animated.View style={[s.pullLine, line]} />
-    <Animated.View style={[s.anchor, anchor]} />
-    <Animated.View style={[s.tip, tip]} />
-  </>;
+  const badge = useAnimatedStyle(() => ({
+    opacity: pull.value.active ? 1 : 0,
+    transform: [{ translateX: pull.value.x - 54 }, { translateY: Math.max(60, pull.value.y - 58) }],
+  }));
+
+  return (
+    <>
+      <Animated.View style={[s.pullLine, line]} />
+      <Animated.View style={[s.anchor, anchor]} />
+      <Animated.View style={[s.tip, tip]} />
+      <Animated.View style={[s.dragBadge, badge]}>
+        <Text style={readout.valid ? s.dragBadgeText : s.dragBadgeHint}>
+          {readout.valid ? `${readout.angle}°  ·  ${readout.power}%` : "← Pull back"}
+        </Text>
+      </Animated.View>
+    </>
+  );
 }
-function Cup({ frame, onLoad, onError }: { frame: SharedValue<BattleFrame>; onLoad: () => void; onError: (message: string) => void }) {
-  const style = useAnimatedStyle(() => ({ opacity: frame.value.shot.visible ? 1 : 0, transform: [{ translateX: frame.value.shot.x - 24 }, { translateY: frame.value.shot.y - 24 }, { rotate: rotationDegrees(frame.value.shot.rotation) }] }));
-  return <Animated.View style={[{ position: "absolute", width: 48, height: 48 }, style]}><Image source={battleCup} loading="eager" resizeMode="contain" fadeDuration={0} onLoad={onLoad} onError={onError} style={{ width: 48, height: 48 }} /></Animated.View>;
-}
+
 const s = StyleSheet.create({
-  dot: { position: "absolute", width: 4, height: 4, borderRadius: 2, backgroundColor: "#fff4d5" },
-  trailSegment: { position: "absolute", width: 1, height: 3, backgroundColor: "#ffe2a4", transformOrigin: "left center" },
-  pullLine: { position: "absolute", width: 1, height: 2, backgroundColor: "#fff0d2", transformOrigin: "left center" },
-  impact: { position: "absolute", width: 100, height: 100, borderRadius: 50, borderWidth: 3, borderColor: "#ffdc8a", backgroundColor: "#ffdc8a33" },
-  anchor: { position: "absolute", width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: "#fff0d2", backgroundColor: "#49304455" },
-  tip: { position: "absolute", width: 36, height: 36, borderRadius: 18, borderWidth: 3, borderColor: "#ffd16e", backgroundColor: "#ffd16e55" },
-  scenery: { position: "absolute", left: "-8%", top: "-8%", width: "116%", height: "116%" },
-  sceneryImage: { width: "100%", height: "100%" },
-  world: { position: "absolute", width: 3600, height: 2400, transformOrigin: "top left" },
-  terrain: { position: "absolute", left: 0, top: 300, width: 3600, height: 1900 },
-  loading: { ...StyleSheet.absoluteFill, alignItems: "center", justifyContent: "center", paddingHorizontal: 16, backgroundColor: "#21132c99" },
+  pullLine: { position: "absolute", width: 1, height: 4, borderRadius: 2, transformOrigin: "left center" },
+  anchor: {
+    position: "absolute",
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    borderWidth: 3,
+    backgroundColor: "#31204077",
+  },
+  tip: {
+    position: "absolute",
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    borderWidth: 3,
+  },
+  dragBadge: {
+    position: "absolute",
+    width: 108,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    borderRadius: 10,
+    backgroundColor: "#2e1c3ee6",
+    borderWidth: 1.5,
+    borderColor: "#ffd16e",
+    alignItems: "center",
+  },
+  dragBadgeText: { color: "#ffe99e", fontSize: 12, fontWeight: "900", fontVariant: ["tabular-nums"] },
+  dragBadgeHint: { color: "#ffb2a8", fontSize: 11, fontWeight: "900" },
+  loading: {
+    ...StyleSheet.absoluteFill,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 16,
+    backgroundColor: "#21132c99",
+  },
   loadingPill: { paddingHorizontal: 22, paddingVertical: 12 },
   loadingText: { color: "#fff0d2", fontSize: 16, fontWeight: "900" },
   issueMessage: { color: "#482b40", fontSize: 14, lineHeight: 20, fontWeight: "800", textAlign: "center" },

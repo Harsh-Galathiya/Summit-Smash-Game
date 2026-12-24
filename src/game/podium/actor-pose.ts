@@ -44,6 +44,42 @@ export type PoseTarget = {
 
 export type PoseBody = { lift: number };
 
+/** Sole corners relative to each hip pivot: [left x, right x, depth below the hip]. */
+export type LegGeometry = { legL: [number, number, number]; legR: [number, number, number] };
+
+type PartBox = { left: number; top: number; width: number; height: number };
+type FighterLayout = {
+  pivots: { legL: number[]; legR: number[] };
+  parts: { legL: PartBox; legR: PartBox };
+};
+
+export function legGeometryFromLayout(layout: FighterLayout, foot: number): LegGeometry {
+  const leg = (key: "legL" | "legR"): [number, number, number] => [
+    layout.parts[key].left - layout.pivots[key][0],
+    layout.parts[key].left + layout.parts[key].width - layout.pivots[key][0],
+    foot - layout.pivots[key][1],
+  ];
+  return { legL: leg("legL"), legR: leg("legR") };
+}
+
+// Depth of a rotated leg's lowest sole corner below its hip (clockwise degrees, y down).
+function soleDepth(angle: number, leg: [number, number, number]): number {
+  "worklet";
+  const r = (angle * Math.PI) / 180;
+  const s = Math.sin(r);
+  const c = Math.cos(r);
+  return Math.max(leg[0] * s + leg[2] * c, leg[1] * s + leg[2] * c);
+}
+
+/**
+ * Rotating a leg about the hip dips one sole corner and lifts the other foot. This is the
+ * vertical shift that puts the lowest sole exactly back on the ground, like shifting weight.
+ */
+export function groundPlant(legL: number, legR: number, legs: LegGeometry): number {
+  "worklet";
+  return legs.legL[2] - Math.max(soleDepth(legL, legs.legL), soleDepth(legR, legs.legR));
+}
+
 const hitRecoil = 0.5;
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
@@ -77,8 +113,8 @@ export function actorPoseTarget(pose: ActorPoseState, body: PoseBody, side: numb
     torso = -(3 + powerNorm * 7 + (angle - 42) * 0.08);
     head = -Math.min(6, angle * 0.075);
     wristL = -45;
-    legL = 4 + powerNorm * 6;
-    legR = -(5 + powerNorm * 7);
+    legL = 2 + powerNorm * 4;
+    legR = -(3 + powerNorm * 4);
     squatY = powerNorm * 4.5;
   } else if (side === 1 && pose.phase === "enemy" && isTurn) {
     const searchProg = clamp(1 - pose.clock / 0.36, 0, 1);
@@ -92,8 +128,8 @@ export function actorPoseTarget(pose: ActorPoseState, body: PoseBody, side: numb
     torso = -(3 + powerNorm * 6 + (angle - 42) * 0.07);
     head = -Math.min(6, angle * 0.075);
     wristL = -45;
-    legL = 4 + powerNorm * 5;
-    legR = -(5 + powerNorm * 6);
+    legL = 2 + powerNorm * 4;
+    legR = -(3 + powerNorm * 4);
     squatY = powerNorm * 4;
   } else if (pose.phase === "windup" && isTurn) {
     const dur = Math.max(0.05, pose.windupDuration);
@@ -147,30 +183,30 @@ export function actorPoseTarget(pose: ActorPoseState, body: PoseBody, side: numb
   } else if ((pose.phase === "flight" || pose.phase === "impact") && !isTurn) {
     // Bracing while the cup is incoming, held through the impact so the recoil starts from it.
     torso = -3;
-    head = -10;
+    head = -6;
     armR = -16;
     armL = 12;
-    legL = 5;
-    legR = -5;
-    squatY = 1;
+    legL = 3;
+    legR = -4;
+    squatY = 1.5;
   }
 
   if (pose.winner !== null && (pose.phase === "impact" || pose.phase === "ended")) {
     if (pose.winner === side) {
       armR = -148 + Math.sin(pose.time * 8.5) * 10;
       armL = 142 - Math.sin(pose.time * 8.5) * 10;
-      head = -9;
+      head = -8;
       torso = Math.sin(pose.time * 4.2) * 3;
-      legL = 6;
-      legR = -6;
+      legL = 4;
+      legR = -4;
       squatY = -Math.abs(Math.sin(pose.time * 5.5)) * 7;
     } else {
-      torso = 12;
-      head = 18;
+      torso = 10;
+      head = 14;
       armR = -12;
       armL = 10;
-      legL = 7;
-      legR = -7;
+      legL = 4;
+      legR = -4;
       squatY = 7;
     }
   }
@@ -180,12 +216,12 @@ export function actorPoseTarget(pose: ActorPoseState, body: PoseBody, side: numb
   if (pose.lastHitSide === side && pose.lastHitAge < hitRecoil) {
     const u = 1 - pose.lastHitAge / hitRecoil;
     const h = u * u;
-    torso -= 11 * h;
-    head -= 17 * h;
+    torso -= 8 * h;
+    head -= 9 * h;
     armL -= 30 * h;
     armR -= 38 * h;
-    legL += 6 * h;
-    legR -= 6 * h;
+    legL += 4 * h;
+    legR -= 4 * h;
     squatY += 6 * h;
   }
 
@@ -195,8 +231,8 @@ export function actorPoseTarget(pose: ActorPoseState, body: PoseBody, side: numb
     const a = air * 0.5;
     armR = lerp(armR, -60, a);
     armL = lerp(armL, 45, a);
-    legL = lerp(legL, 16, a);
-    legR = lerp(legR, -16, a);
+    legL = lerp(legL, 14, a);
+    legR = lerp(legR, -14, a);
   }
 
   return { torso, head, armL, armR, elbowL, elbowR, wristL, legL, legR, squatY };

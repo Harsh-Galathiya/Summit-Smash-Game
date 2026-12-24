@@ -10,7 +10,7 @@ import { BattleStage } from "./battle-stage";
 import { SaveStatus } from "./save-status";
 import { BattleHud } from "./battle-hud";
 import { BattlePlate } from "./battle-plate";
-import { battleCup, battlePauseCrest } from "@/game/podium/battle-art";
+import { battlePauseCrest } from "@/game/podium/battle-art";
 import { cartoonArt } from "@/game/podium/cartoon-art";
 import { SkinSurface } from "./skin-surface";
 import { finalArt } from "@/game/podium/final-art";
@@ -123,7 +123,6 @@ function PlayableBattle() {
             <Pressable accessibilityRole="button" onPress={() => battle.fire()}
               style={({ pressed }) => [s.throwButton, pressed && s.pressed]}>
               <BattlePlate kind="throw" />
-              <Image source={battleCup} accessible={false} resizeMode="contain" style={s.throwIcon} />
               <Text style={s.throwText}>Throw</Text>
             </Pressable>
           </View>
@@ -253,9 +252,8 @@ const s = StyleSheet.create({
   symbol: { color: "#4b2e42", fontSize: 22, fontWeight: "900" },
   adjustLabel: { fontSize: 10, color: "#795442" },
   value: { fontSize: 15, fontWeight: "900", color: "#4b2e42", fontVariant: ["tabular-nums"] },
-  throwButton: { minHeight: 48, paddingHorizontal: 9, paddingBottom: 2, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 4 },
-  throwIcon: { width: 19, height: 19 },
-  throwText: { color: "#382136", fontSize: 14, fontWeight: "900" },
+  throwButton: { minHeight: 48, paddingHorizontal: 18, paddingBottom: 2, flexDirection: "row", alignItems: "center", justifyContent: "center" },
+  throwText: { color: "#382136", fontSize: 15, fontWeight: "900" },
   pressed: { opacity: 0.74 },
   popupCrest: { width: 36, height: 36 },
   rewardCard: { alignItems: "center", paddingVertical: 8, gap: 4 },

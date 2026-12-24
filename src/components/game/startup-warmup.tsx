@@ -6,11 +6,9 @@ import {
   battleAvatars,
   battleBackdrops,
   battleCup,
-  battleFighterParts,
   battleFighters,
   battleHudArt,
   battlePauseCrest,
-  battleTerrain,
 } from "@/game/podium/battle-art";
 import { cartoonArt, cartoonSlices } from "@/game/podium/cartoon-art";
 import { arenas } from "@/game/podium/catalog";
@@ -29,7 +27,6 @@ export function allAppImages(profile?: Profile): ImageRequireSource[] {
         arenas.find((arena) => arena.id === profile.arena)?.image ?? arenas[0].image,
         lobbyFighterArt(profile.hero, profile.outfit),
         battleAvatars[profile.hero],
-        battleTerrain[profile.arena],
       ]
     : [];
 
@@ -40,10 +37,7 @@ export function allAppImages(profile?: Profile): ImageRequireSource[] {
       ...Object.values(mobileIcons),
       ...Object.values(mobileBadges),
       ...Object.values(battleBackdrops),
-      ...Object.values(battleTerrain),
       ...Object.values(battleFighters),
-      ...Object.values(battleFighterParts.chai),
-      ...Object.values(battleFighterParts.rival),
       ...Object.values(battleAvatars),
       ...Object.values(battleHudArt),
       battleCup,

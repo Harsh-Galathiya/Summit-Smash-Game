@@ -41,7 +41,8 @@
           "style": "light"
         }
       ],
-      "./plugins/with-landscape-game.cjs"
+      "./plugins/with-landscape-game.cjs",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,
