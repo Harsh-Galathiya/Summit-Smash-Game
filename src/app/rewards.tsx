@@ -35,7 +35,7 @@ export default function RewardsScreen() {
       : `Claim +${reward.coins} coins${reward.gems ? ` & +${reward.gems} diamonds` : ""}`;
 
   return (
-    <Screen title="Daily Gift" onBack={close} scrimColor="#1e1229d4">
+    <Screen title="Daily Gift" onBack={close} scrimColor="#1e1229a0">
       <View style={[s.page, compact && s.pageCompact]}>
         <View style={s.topRow}>
           <View style={s.noteBanner}>

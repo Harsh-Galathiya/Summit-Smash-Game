@@ -1,15 +1,15 @@
+import { memo } from "react";
 import { Image } from "@/components/game/game-image";
 import { StyleSheet, View, type ViewStyle } from "react-native";
 import { cartoonSlices } from '@/game/podium/cartoon-art';
-const skins = { ...cartoonSlices, 'location-normal':cartoonSlices['frame-card'], 'location-selected':cartoonSlices['frame-selected'] };
 
 // PNG edges stretch only along their straight axis; corners never stretch.
-export function SkinSurface({ kind = "panel-cream", corner = 20 }: {
-  kind?: keyof typeof skins;
+export const SkinSurface = memo(function SkinSurface({ kind = "panel-cream", corner = 20 }: {
+  kind?: keyof typeof cartoonSlices;
   corner?: number;
 }) {
   return <View pointerEvents="none" accessible={false} style={StyleSheet.absoluteFill}>
-    {skins[kind].map((source, index) => {
+    {cartoonSlices[kind].map((source, index) => {
       const row = Math.floor(index / 3), col = index % 3;
       const style: ViewStyle = {
         position: "absolute",
@@ -19,4 +19,4 @@ export function SkinSurface({ kind = "panel-cream", corner = 20 }: {
       return <View key={index} style={style}><Image source={source} loading="eager" resizeMode="stretch" fadeDuration={0} accessible={false} style={{ width: "100%", height: "100%" }} /></View>;
     })}
   </View>;
-}
+});

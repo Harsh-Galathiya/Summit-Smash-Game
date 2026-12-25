@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Summit Smash: Leader Fight",
-    "description": "Aim and toss chai cups in a turn-based physics game with six colourful landmark backgrounds.",
+    "description": "A funny turn-based throwing game with six cartoon fighters and six colourful landmark arenas.",
     "slug": "fighter-game",
     "version": "1.0.0",
     "orientation": "landscape",
@@ -31,7 +31,7 @@
         {
           "backgroundColor": "#302039",
           "image": "./assets/branding/splash-mark.png",
-          "imageWidth": 188
+          "imageWidth": 192
         }
       ],
       [
@@ -42,7 +42,8 @@
         }
       ],
       "./plugins/with-landscape-game.cjs",
-      "expo-asset"
+      "expo-asset",
+      ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false, "enableBackgroundPlayback": false, "enableBackgroundRecording": false }]
     ],
     "experiments": {
       "typedRoutes": true,

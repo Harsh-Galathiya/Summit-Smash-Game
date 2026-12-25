@@ -1,9 +1,9 @@
-export type ArtworkLoadState = {
+type ArtworkLoadState = {
   loaded: number;
   issue: 'slow' | 'failed' | null;
 };
 
-export type ArtworkLoadEvent =
+type ArtworkLoadEvent =
   | { type: 'loaded'; bit: number }
   | { type: 'timeout' }
   | { type: 'failed' };

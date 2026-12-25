@@ -7,25 +7,23 @@ import {
   battleBackdrops,
   battleCup,
   battleFighters,
-  battleHudArt,
   battlePauseCrest,
 } from "@/game/podium/battle-art";
 import { cartoonArt, cartoonSlices } from "@/game/podium/cartoon-art";
 import { arenas } from "@/game/podium/catalog";
 import { allLobbyOutfits, lobbyFighterArt } from "@/game/podium/lobby-outfits";
-import { menuArt } from "@/game/podium/menu-art";
 import { mobileBadges, mobileIcons } from "@/game/podium/mobile-art";
 import { popupUiSlices } from "@/game/podium/popup-ui-art";
-import type { Profile } from "@/game/podium/profile-data";
+import { lookOf, type Profile } from "@/game/podium/profile-data";
 
 const batchSize = 10;
 const batchTimeoutMs = 3000;
 
-export function allAppImages(profile?: Profile): ImageRequireSource[] {
+function allAppImages(profile?: Profile): ImageRequireSource[] {
   const priority = profile
     ? [
         arenas.find((arena) => arena.id === profile.arena)?.image ?? arenas[0].image,
-        lobbyFighterArt(profile.hero, profile.outfit),
+        lobbyFighterArt(profile.hero, lookOf(profile.hero, profile)),
         battleAvatars[profile.hero],
       ]
     : [];
@@ -33,13 +31,11 @@ export function allAppImages(profile?: Profile): ImageRequireSource[] {
   return [
     ...new Set<ImageRequireSource>([
       ...priority,
-      ...Object.values(menuArt),
       ...Object.values(mobileIcons),
       ...Object.values(mobileBadges),
       ...Object.values(battleBackdrops),
       ...Object.values(battleFighters),
       ...Object.values(battleAvatars),
-      ...Object.values(battleHudArt),
       battleCup,
       battlePauseCrest,
       ...allLobbyOutfits,

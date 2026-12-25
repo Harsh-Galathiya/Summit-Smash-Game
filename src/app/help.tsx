@@ -1,42 +1,51 @@
 import { router } from "expo-router";
 import { ScrollView, View } from "react-native";
 import { Image } from "@/components/game/game-image";
+import { PopIn } from "@/components/game/pop-in";
 import { PodiumText as Text } from "@/components/game/podium-text";
 import { Button, Panel, Screen } from "@/components/game/podium-ui";
+import { SkinSurface } from "@/components/game/skin-surface";
+import { SpecialIcon } from "@/components/game/special-picker";
 import { useGameLayout } from "@/components/game/use-game-layout";
 import { mobileIcons } from "@/game/podium/mobile-art";
+import { specials } from "@/game/podium/specials";
 
 const steps = [
-  ["pull", "1. Pull back", "Touch the arena. Pull left and down. Pull farther for power."],
-  ["aim", "2. Aim high", "Adjust your pull to guide the dotted arc over the ridge."],
-  ["release", "3. Release", "Lift to throw your cup. The computer takes the next turn."],
+  ["pull", "Pull back", "Drag left and down. A longer pull means more power."],
+  ["aim", "Aim high", "Guide the dotted arc over the hill. Pull forward to cancel."],
+  ["release", "Let go!", "Heads hurt most. Hit again and again for a combo."],
 ] as const;
 
 export default function HelpScreen() {
   const { tight, height } = useGameLayout();
-  const short = height < 400;
-  const imgH = short ? 44 : tight ? 64 : 84;
+  const short = height < 460;
+  const imgH = short ? Math.max(52, Math.min(96, height - 294)) : tight ? 84 : 110;
   return (
     <Screen title="How to play" onBack={() => router.back()}>
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, flexDirection: "row", gap: short ? 8 : 12 }}>
-        {steps.map(([icon, title, detail]) => (
-          <Panel key={title} style={{ flex: 1 }} contentStyle={{ padding: short ? 12 : 16, gap: 8 }}>
-            <View style={{ flexDirection: short ? "row" : "column", alignItems: short ? "center" : "flex-start", gap: 8 }}>
-              <Image
-                source={mobileIcons[icon]}
-                loading="eager"
-                accessible={false}
-                resizeMode="contain"
-                style={{ width: Math.round(imgH * 1.5), height: imgH }}
-              />
-              <Text style={{ flexShrink: 1, fontSize: short ? 16 : 18, color: "#493044", fontWeight: "900" }}>{title}</Text>
-            </View>
-            <Text style={{ color: "#795442", fontSize: short ? 13 : 16, lineHeight: short ? 18 : 24 }}>{detail}</Text>
-          </Panel>
+        {steps.map(([icon, title, detail], order) => (
+          <PopIn key={title} order={order} style={{ flex: 1 }}>
+            <Panel style={{ flex: 1 }} contentStyle={{ flex: 1, alignItems: "center", justifyContent: "center", padding: short ? 10 : 16, gap: short ? 3 : 8 }}>
+              <Image source={mobileIcons[icon]} loading="eager" accessible={false} resizeMode="contain" style={{ width: Math.round(imgH * 1.6), height: imgH }} />
+              <Text style={{ fontSize: short ? 17 : 21, lineHeight: short ? 21 : 26, color: "#493044", fontWeight: "900" }}>{title}</Text>
+              <Text style={{ color: "#795442", fontSize: short ? 12.5 : 16, lineHeight: short ? 16 : 22, fontWeight: "700", textAlign: "center" }}>{detail}</Text>
+            </Panel>
+          </PopIn>
         ))}
       </ScrollView>
-      <Text style={{ color: "#fff0d2", fontSize: 13 }}>Tap or pull forward to cancel. Angle, Power, and Throw are also available.</Text>
-      <Button compact icon="home" onPress={() => router.back()}>Got it</Button>
+      <View style={{ flexDirection: "row", gap: short ? 8 : 12 }}>
+        {specials.map(({ id, name, detail }, i) => (
+          <PopIn key={id} order={steps.length + i} style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 9, paddingHorizontal: 12, paddingVertical: short ? 6 : 10 }}>
+            <SkinSurface kind="panel-purple" corner={12} />
+            <View><SpecialIcon id={id} size={short ? 28 : 36} /></View>
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: "#ffdb87", fontSize: short ? 13 : 16, lineHeight: short ? 16 : 20, fontWeight: "900" }}>{name}</Text>
+              <Text style={{ color: "#fff0d2", fontSize: short ? 11 : 14, lineHeight: short ? 13.5 : 18, fontWeight: "700" }}>{detail.split(": ")[1].replace(/^./, (letter) => letter.toUpperCase())}</Text>
+            </View>
+          </PopIn>
+        ))}
+      </View>
+      <Button compact icon="home" onPress={() => router.back()} style={{ alignSelf: "center", minWidth: 240 }}>Got it</Button>
     </Screen>
   );
 }

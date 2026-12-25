@@ -1,5 +1,6 @@
-import { type ArenaId, type HeroId, arenas, heroes } from "./catalog";
+import { type ArenaId, type HeroId, type RahulLook, arenas, heroes, rahulLooks, wearsOutfits } from "./catalog";
 import { outfits, type OutfitId } from "./progression";
+import type { Difficulty } from "./battle";
 
 export interface Profile {
   hero: HeroId;
@@ -14,9 +15,17 @@ export interface Profile {
   dailyRewardDay: number;
   shake: boolean;
   vibration: boolean;
+  sound: boolean;
+  music: boolean;
+  difficulty: Difficulty;
   outfit: OutfitId;
   ownedOutfits: OutfitId[];
+  rahulLook: RahulLook;
 }
+/** What a fighter has on: an outfit of the shop, or Rahul's kurta. "classic" is everybody's first look. */
+export type Look = OutfitId | "kurta";
+export const lookOf = (hero: HeroId, { outfit, rahulLook }: Pick<Profile, "outfit" | "rahulLook">): Look =>
+  hero === "rahul" && rahulLook === "kurta" ? "kurta" : wearsOutfits(hero) ? outfit : "classic";
 export const initial: Profile = {
   hero: "chai",
   ownedHeroes: heroes.filter(hero => hero.cost === 0).map(hero => hero.id),
@@ -30,8 +39,12 @@ export const initial: Profile = {
   dailyRewardDay: 0,
   shake: true,
   vibration: true,
+  sound: true,
+  music: true,
+  difficulty: "normal",
   outfit: "classic",
   ownedOutfits: ["classic"],
+  rahulLook: "polo",
 };
 export function localDay(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -72,9 +85,11 @@ export function sanitizeProfile(raw: unknown): Profile {
   if (result.lastClaim && typeof p.dailyRewardDay === "number" && Number.isInteger(p.dailyRewardDay) &&
     p.dailyRewardDay >= 1 && p.dailyRewardDay <= dailyRewards.length) result.dailyRewardDay = p.dailyRewardDay;
   if (typeof p.shake === "boolean") result.shake = p.shake;
-  if (typeof p.vibration === "boolean") result.vibration = p.vibration;
+  for (const field of ["vibration", "sound", "music"] as const) if (typeof p[field] === "boolean") result[field] = p[field];
+  if (p.difficulty === "easy" || p.difficulty === "normal" || p.difficulty === "hard") result.difficulty = p.difficulty;
   result.ownedOutfits = ["classic", ...outfits.filter((o) => o.id !== "classic" && Array.isArray(p.ownedOutfits) && p.ownedOutfits.includes(o.id)).map((o) => o.id)];
   if (p.outfit && result.ownedOutfits.includes(p.outfit)) result.outfit = p.outfit;
+  if (rahulLooks.some(({ id }) => id === p.rahulLook)) result.rahulLook = p.rahulLook!;
   return result;
 }
 

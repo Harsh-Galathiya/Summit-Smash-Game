@@ -1,20 +1,21 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Image } from "@/components/game/game-image";
-import { Modal, Platform, Pressable, StyleSheet, View, type ImageRequireSource } from "react-native";
-import { ComponentSurface } from "@/components/game/component-surface";
+import { Modal, Platform, StyleSheet, View, type ImageRequireSource } from "react-native";
+import { Pressable } from "@/components/game/tap-pressable";
 import { GamePopup, PopupAction, PopupActionRow, PopupFeatureCard, PopupViewport, popupRowAction } from "@/components/game/game-popup";
+import { LobbyHeroStage } from "@/components/game/lobby-hero-stage";
 import { PodiumText as Text } from "@/components/game/podium-text";
 import { Badge, Button, Screen } from "@/components/game/podium-ui";
 import { SaveStatus } from "@/components/game/save-status";
 import { SkinSurface } from "@/components/game/skin-surface";
 import { useGameLayout } from "@/components/game/use-game-layout";
 import { battleAvatars, battleFootAnchors } from "@/game/podium/battle-art";
-import { heroes } from "@/game/podium/catalog";
+import { heroes, rahulLooks, signatureLooks, wearsOutfits } from "@/game/podium/catalog";
 import { cartoonArt } from "@/game/podium/cartoon-art";
 import { lobbyFighterArt } from "@/game/podium/lobby-outfits";
-import { menuArt } from "@/game/podium/menu-art";
 import { useProfile } from "@/game/podium/profile";
+import { lookOf, type Look } from "@/game/podium/profile-data";
 import { outfits, type OutfitId } from "@/game/podium/progression";
 
 type Hero = (typeof heroes)[number];
@@ -35,17 +36,18 @@ const shortOutfitNames: Record<OutfitId, string> = {
 
 export default function FightersScreen() {
   const { collection } = useLocalSearchParams<{ collection?: string }>();
-  const { profile, storageReady, chooseHero, equipOutfit } = useProfile();
+  const { profile, storageReady, chooseHero, equipOutfit, update } = useProfile();
   const { width, height } = useGameLayout();
   const sideBySide = width >= 620 || (width >= 460 && width > height);
   const compact = height < 440;
+  const tiny = sideBySide && (height < 360 || width < 760);
 
   const [previewHeroId, setPreviewHeroId] = useState<Hero["id"]>(profile.hero);
   const [unlockPrompt, setUnlockPrompt] = useState<UnlockPrompt | null>(null);
 
   const previewHero = heroes.find((item) => item.id === previewHeroId) ?? heroes[0];
   const heroOwned = profile.ownedHeroes.includes(previewHero.id);
-  const activeOutfit = previewHero.id === "scout" ? "classic" : profile.outfit;
+  const activeOutfit = lookOf(previewHero.id, profile);
   const equippedOutfitObj = outfits.find((item) => item.id === activeOutfit) ?? outfits[0];
 
   function goBack() {
@@ -74,7 +76,7 @@ export default function FightersScreen() {
   }
 
   function handleOutfitPress(outfit: (typeof outfits)[number]) {
-    if (!storageReady || previewHero.id === "scout") return;
+    if (!storageReady || !wearsOutfits(previewHero.id)) return;
     if (profile.ownedOutfits.includes(outfit.id)) {
       equipOutfit(outfit.id);
       return;
@@ -90,14 +92,13 @@ export default function FightersScreen() {
   }
 
   return (
-    <Screen title={collection ? "Fighter collection" : "Choose your fighter"} onBack={goBack} scrimColor="#1d132bc4">
+    <Screen title={collection ? "Fighter collection" : "Pick a fighter"} onBack={goBack} scrimColor="#1d132b8c">
       <View style={[s.layout, sideBySide && s.split, compact && s.compactGap]}>
         <View style={[sideBySide ? s.showcaseColumn : s.stackedShowcase]}>
           <FighterShowcase
             hero={previewHero}
             outfit={activeOutfit}
-            locked={!heroOwned}
-            height={sideBySide ? undefined : Math.round(height * 0.34)}
+                        height={sideBySide ? undefined : Math.round(height * 0.34)}
           />
           <View style={s.recordPill}>
             <SkinSurface kind="panel-purple" corner={10} />
@@ -109,7 +110,7 @@ export default function FightersScreen() {
           </View>
         </View>
 
-        <View style={[s.console, sideBySide && !compact && s.wideConsole, compact && s.compactConsole]}>
+        <View style={[s.console, sideBySide && !compact && s.wideConsole, compact && s.compactConsole, tiny && s.tinyConsole]}>
           <SkinSurface kind="panel-purple" corner={20} />
 
           <View style={s.headerRow}>
@@ -144,6 +145,7 @@ export default function FightersScreen() {
                     owned={owned}
                     selected={selected}
                     compact={compact}
+                    tiny={tiny}
                     onPress={() => selectHero(item)}
                   />
                 );
@@ -155,13 +157,37 @@ export default function FightersScreen() {
             <View style={s.sectionHead}>
               <Text style={s.sectionTitle}>Outfit</Text>
               <Text style={s.sectionMeta}>
-                {previewHero.id === "scout" ? "Signature look" : equippedOutfitObj.name}
+                {previewHero.id === "rahul" ? "Both free" : !wearsOutfits(previewHero.id) ? "Signature look" : equippedOutfitObj.name}
               </Text>
             </View>
-            {previewHero.id === "scout" ? (
+            {previewHero.id === "rahul" ? (
+              <View style={s.outfitRow}>
+                {rahulLooks.map((look) => {
+                  const worn = profile.rahulLook === look.id;
+                  return (
+                    <Pressable
+                      key={look.id}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${look.name}${worn ? ", equipped" : ", owned"}`}
+                      accessibilityState={{ selected: worn, disabled: !storageReady }}
+                      disabled={!storageReady}
+                      onPress={() => update({ rahulLook: look.id })}
+                      style={({ pressed }) => [s.outfitChip, compact && s.outfitChipCompact, pressed && s.pressedCard]}
+                    >
+                      <SkinSurface kind={worn ? "button-gold" : "panel-cream"} corner={10} />
+                      <View style={[s.swatch, { backgroundColor: look.color }]} />
+                      <View style={s.outfitCopy}>
+                        <Text numberOfLines={1} style={[s.outfitName, worn && s.outfitNameEquipped]}>{look.name}</Text>
+                      </View>
+                      {worn ? <Image source={cartoonArt["icon-check"]} accessible={false} resizeMode="contain" style={s.chipIcon} /> : null}
+                    </Pressable>
+                  );
+                })}
+              </View>
+            ) : !wearsOutfits(previewHero.id) ? (
               <View style={s.scoutNote}>
                 <SkinSurface kind="panel-cream" corner={10} />
-                <Text style={s.scoutNoteText}>Saffron Scout wears signature expedition gear.</Text>
+                <Text style={s.scoutNoteText}>{signatureLooks[previewHero.id]}</Text>
               </View>
             ) : (
               <View style={s.outfitRow}>
@@ -280,10 +306,9 @@ export default function FightersScreen() {
   );
 }
 
-function FighterShowcase({ hero, outfit, locked, height }: { hero: Hero; outfit: OutfitId; locked: boolean; height?: number }) {
-  const [portraitFailed, setPortraitFailed] = useState(false);
+function FighterShowcase({ hero, outfit, height }: { hero: Hero; outfit: Look; height?: number }) {
   const [bounds, setBounds] = useState({ width: 0, height: 0 });
-  const classic = hero.id === "scout" || outfit === "classic";
+  const classic = !wearsOutfits(hero.id) || outfit === "classic";
   const stageWidth = Math.max(80, bounds.width);
   const stageHeight = Math.max(80, bounds.height);
 
@@ -297,7 +322,7 @@ function FighterShowcase({ hero, outfit, locked, height }: { hero: Hero; outfit:
   const spriteWidth = classic ? 260 : 112;
   const spriteHeight = classic ? 370 : 144;
   const spriteScale = Math.min(figureWidth / spriteWidth, figureHeight / spriteHeight);
-  const spriteCenter = hero.id === "scout" ? 130 : hero.id === "chai" ? (classic ? 113 : 49) : (classic ? 115 : 49.5);
+  const spriteCenter = !wearsOutfits(hero.id) ? 130 : hero.id === "chai" ? (classic ? 113 : 49) : (classic ? 115 : 49.5);
   const spriteSole = classic ? battleFootAnchors[hero.id] : hero.id === "chai" ? 137 : 138;
   const spriteX = (spriteWidth / 2 - spriteCenter) * spriteScale;
   const spriteY = (figureHeight - spriteHeight * spriteScale) / 2 + (spriteHeight - spriteSole) * spriteScale;
@@ -307,32 +332,15 @@ function FighterShowcase({ hero, outfit, locked, height }: { hero: Hero; outfit:
       style={[s.showcase, height === undefined ? s.wideShowcase : { height, maxHeight: 320 }]}
       onLayout={({ nativeEvent: { layout } }) => setBounds({ width: layout.width, height: layout.height })}
     >
-      <View style={[s.figureWrap, { height: figureHeight + footLift, paddingBottom: footLift }]}>
-        <View pointerEvents="none" style={[s.platformWrap, { width: platformWidth, height: platformHeight }]}>
-          <Image source={menuArt.fighterShowcase} accessible={false} resizeMode="contain" fadeDuration={0} style={s.fill} />
-        </View>
-        {portraitFailed ? (
-          <Text style={s.portraitFallback}>{hero.name}</Text>
-        ) : (
-          <Image
-            onError={() => setPortraitFailed(true)}
-            source={lobbyFighterArt(hero.id, outfit)}
-            accessible={false}
-            resizeMode="contain"
-            fadeDuration={0}
-            style={[
-              { width: figureWidth, height: figureHeight, transform: [{ translateX: spriteX }, { translateY: spriteY }] },
-              locked && s.lockedSprite,
-            ]}
-          />
-        )}
-      </View>
+      {bounds.width > 0 ? <LobbyHeroStage hero={hero.id} outfit={outfit} name={hero.name} width={stageWidth} fighter={figureHeight}
+        platformArt={cartoonArt.platform} platform={{ width: platformWidth, height: platformHeight, lift: footLift }}
+        picture={{ width: figureWidth, height: figureHeight, transform: [{ translateX: spriteX }, { translateY: spriteY }] }} /> : null}
     </View>
   );
 }
 
-function FighterCard({ hero, owned, selected, compact, onPress }: {
-  hero: Hero; owned: boolean; selected: boolean; compact: boolean; onPress: () => void;
+function FighterCard({ hero, owned, selected, compact, tiny, onPress }: {
+  hero: Hero; owned: boolean; selected: boolean; compact: boolean; tiny: boolean; onPress: () => void;
 }) {
   return (
     <Pressable
@@ -341,14 +349,14 @@ function FighterCard({ hero, owned, selected, compact, onPress }: {
       accessibilityState={{ selected }}
       {...(Platform.OS === "web" ? { "aria-pressed": selected } : {})}
       onPress={onPress}
-      style={({ pressed }) => [s.card, compact && s.compactCard, pressed && s.pressedCard]}
+      style={({ pressed }) => [s.card, compact && s.compactCard, tiny && s.tinyCard, pressed && s.pressedCard]}
     >
       <View pointerEvents="none" style={s.cardInner}>
         <View style={[s.cardStage, selected && s.cardStageSelected]} />
         <View style={[s.cardLabelBand, selected && s.cardLabelBandSelected]} />
       </View>
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, !selected && s.inactiveFrame]}>
-        <ComponentSurface source={cartoonArt[selected ? "frame-selected" : "frame-card"]} corner={14} />
+        <SkinSurface kind={selected ? "frame-selected" : "frame-card"} corner={14} />
       </View>
       <View style={s.cardBody}>
         <Image
@@ -356,22 +364,22 @@ function FighterCard({ hero, owned, selected, compact, onPress }: {
           accessible={false}
           resizeMode="contain"
           fadeDuration={0}
-          style={[s.avatar, compact && s.compactAvatar, !owned && s.lockedAvatar]}
+          style={[s.avatar, compact && s.compactAvatar, tiny && s.tinyAvatar, !owned && s.lockedAvatar]}
         />
       </View>
-      <View style={s.cardNameWrap}>
-        <Text numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.78} style={[s.cardName, selected && s.selectedName]}>
+      <View style={[s.cardNameWrap, tiny && s.tinyNameWrap]}>
+        <Text numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.78} style={[s.cardName, tiny && s.tinyName, selected && s.selectedName]}>
           {hero.name}
         </Text>
       </View>
       {selected && owned ? (
         <View style={s.statusBadge}>
-          <ComponentSurface source={cartoonArt.utility} corner={8} />
+          <SkinSurface kind="utility" corner={8} />
           <Image source={cartoonArt["icon-check"]} accessible={false} resizeMode="contain" style={s.badgeIcon} />
         </View>
       ) : !owned ? (
         <View style={s.statusBadge}>
-          <ComponentSurface source={cartoonArt.utility} corner={8} />
+          <SkinSurface kind="utility" corner={8} />
           <Image source={cartoonArt["icon-lock"]} accessible={false} resizeMode="contain" style={s.badgeIcon} />
         </View>
       ) : null}
@@ -387,16 +395,12 @@ const s = StyleSheet.create({
   stackedShowcase: { alignItems: "center", gap: 4 },
   showcase: { width: "100%", alignItems: "center", justifyContent: "flex-end", minWidth: 0 },
   wideShowcase: { flex: 1, minHeight: 0 },
-  figureWrap: { width: "100%", alignItems: "center", justifyContent: "flex-end" },
-  platformWrap: { position: "absolute", bottom: 0, alignSelf: "center" },
-  fill: { width: "100%", height: "100%" },
-  lockedSprite: { opacity: 0.85 },
-  portraitFallback: { color: "#fff0d2", textAlign: "center", fontWeight: "900" },
   recordPill: { paddingHorizontal: 14, paddingVertical: 6 },
   record: { color: "#fff0d2", fontSize: 12, lineHeight: 15, fontWeight: "900", textAlign: "center" },
   console: { flex: 1.2, minWidth: 0, minHeight: 0, padding: 16, gap: 10 },
   wideConsole: { height: "100%", maxHeight: 410, alignSelf: "center" },
   compactConsole: { padding: 11, gap: 6 },
+  tinyConsole: { padding: 9, gap: 4 },
   headerRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, borderBottomWidth: 1, borderBottomColor: "#9b6e785e", paddingBottom: 6 },
   details: { flex: 1, minWidth: 0 },
   fighterName: { color: "#fff0d2", fontSize: 28, lineHeight: 32, fontWeight: "900" },
@@ -411,6 +415,7 @@ const s = StyleSheet.create({
   rosterRow: { flexDirection: "row", gap: 8 },
   card: { flex: 1, minWidth: 0, minHeight: 108, paddingHorizontal: 8, paddingVertical: 8, alignItems: "center", justifyContent: "space-between", gap: 3 },
   compactCard: { minHeight: 84, paddingVertical: 6, paddingHorizontal: 6 },
+  tinyCard: { minHeight: 68, paddingHorizontal: 4, gap: 0 },
   cardInner: { position: "absolute", top: 6, bottom: 6, left: 6, right: 6, borderRadius: 10, overflow: "hidden" },
   cardStage: { flex: 1, backgroundColor: "#361d4e" },
   cardStageSelected: { backgroundColor: "#4f2a70" },
@@ -418,14 +423,17 @@ const s = StyleSheet.create({
   cardLabelBandSelected: { backgroundColor: "#43245f", borderTopColor: "#ffbe3666" },
   cardBody: { flex: 1, alignItems: "center", justifyContent: "center" },
   cardNameWrap: { minHeight: 26, paddingHorizontal: 4, alignItems: "center", justifyContent: "center" },
+  tinyNameWrap: { paddingHorizontal: 0 },
   pressedCard: { transform: [{ scale: 0.97 }], opacity: 0.86 },
   inactiveFrame: { opacity: 0.86 },
   statusBadge: { position: "absolute", right: 7, top: 7, width: 22, height: 22, alignItems: "center", justifyContent: "center" },
   badgeIcon: { width: 14, height: 14 },
   avatar: { height: 50, width: 50 },
   compactAvatar: { height: 38, width: 38 },
+  tinyAvatar: { height: 30, width: 30 },
   lockedAvatar: { opacity: 0.74 },
   cardName: { color: "#482b40", fontSize: 11, lineHeight: 13, fontWeight: "900", textAlign: "center" },
+  tinyName: { fontSize: 8, lineHeight: 10 },
   selectedName: { color: "#fff0d2" },
   outfitSection: { gap: 4 },
   outfitRow: { flexDirection: "row", gap: 6 },

@@ -8,11 +8,13 @@
   pines:[[0,800],[240,800],[390,770],[740,770],[1000,820],[1240,670],[1480,515],[1720,420],[1930,420],[2180,635],[2440,780],[2680,640],[2890,560],[3300,560],[3600,690]]
  };
  function create(id){const points=profiles[id]||profiles.global;return{points,start:[520,3080],height(x){x=clamp(x,0,3600);for(let i=1;i<points.length;i++){if(x<=points[i][0]){const a=points[i-1],b=points[i],u=(x-a[0])/(b[0]-a[0]),s=u*u*(3-2*u);return a[1]+(b[1]-a[1])*s;}}return points.at(-1)[1];}};}
+ // Finger travel for full power. The aiming ring on screen uses the same length.
+ const pullRadius=height=>clamp(height*.36,95,165);
  class SlingAim{
-  begin(x,y,height){this.start=[x,y];this.tip=[x,y];this.radius=clamp(height*.4,110,180);this.value={valid:false,power:0,angle:44,dx:0,dy:0};return this.value;}
+  begin(x,y,height){this.start=[x,y];this.tip=[x,y];this.radius=pullRadius(height);this.value={valid:false,power:0,angle:44,dx:0,dy:0};return this.value;}
   move(x,y){if(!this.start)return{valid:false};const dx=this.start[0]-x,dy=y-this.start[1],length=Math.hypot(dx,dy),scale=Math.min(1,this.radius/Math.max(1,length));this.tip=[this.start[0]-dx*scale,this.start[1]+dy*scale];return this.value={valid:dx>=8&&length>=18,angle:Math.round(clamp(Math.atan2(dy,dx)*180/Math.PI,18,78)),power:Math.round(clamp(length/this.radius*100,20,100)),dx,dy};}
   release(x,y){const value=this.move(x,y);this.cancel();return value;}
   cancel(){this.start=null;this.tip=null;}
  }
- const api={create,profiles,SlingAim};root.DuelTerrain=api;if(typeof module!=='undefined')module.exports=api;
+ const api={create,profiles,SlingAim,pullRadius};root.DuelTerrain=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

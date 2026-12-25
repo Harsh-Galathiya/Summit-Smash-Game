@@ -27,6 +27,8 @@ export const BattleHud = memo(function BattleHud({
   const compact = width < 720;
   const turnLabel = arenaName ?? (turn === 0 ? "YOUR TURN" : "CPU TURN");
   const windLabel = wind === 0 ? "Wind calm" : `Wind ${Math.abs(wind)} ${wind > 0 ? "right" : "left"}`;
+  // A landed hit is drawn large at the fighter; this copy is then only for screen readers.
+  const landed = /HIT!|HEADSHOT/.test(feedback);
   const status = (
     <View pointerEvents="none" style={[s.status, compact && s.compactStatus, stacked && s.stackedStatus]}>
       <BattlePlate kind="turn" />
@@ -71,7 +73,7 @@ export const BattleHud = memo(function BattleHud({
       </View>
       {stacked ? status : null}
       {feedback ? (
-        <View pointerEvents="none" style={s.feedbackWrap}>
+        <View pointerEvents="none" style={[s.feedbackWrap, landed && s.spokenOnly]}>
           <SkinSurface kind="panel-cream" corner={10} />
           <Text accessibilityLiveRegion="polite" style={s.feedback}>{feedback}</Text>
         </View>
@@ -98,5 +100,6 @@ const s = StyleSheet.create({
   wind: { color: "#e6d4e6", fontSize: 11, lineHeight: 14, fontWeight: "800" },
   compactPause: { width: 48, height: 48 },
   feedbackWrap: { alignSelf: "center", maxWidth: "100%", paddingHorizontal: 14, paddingVertical: 5 },
+  spokenOnly: { opacity: 0 },
   feedback: { color: "#482b40", fontSize: 13, fontWeight: "900", textAlign: "center" },
 });

@@ -27,7 +27,7 @@ const images = fs.readdirSync(assets, { recursive: true }).filter(file => /\.(we
 for (const file of images) {
   const rel = slash(file);
   if (rel.endsWith('.png')) assert.ok(exceptions.has(rel), 'Only platform-required PNGs remain: ' + rel);
-  const buildInput = /\/source\/.*\.webp$/.test(rel) || ['podium/cliff-rock-texture.webp', 'podium/characters/rival-motion.svg'].includes(rel);
+  const buildInput = /\/source\/.*\.webp$/.test(rel);
   assert.ok(buildInput || keep.has(path.join(assets, file)), 'No unreferenced artwork: ' + rel);
 }
-console.log(`PASS ${images.length} artwork files: raster artwork uses WebP, ${exceptions.size} native PNG exceptions, no unreferenced images; original SVG paths retained for articulated fighters.`);
+console.log(`PASS ${images.length} artwork files: raster artwork uses WebP, ${exceptions.size} native PNG exceptions, no unreferenced images.`);

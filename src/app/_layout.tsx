@@ -1,5 +1,5 @@
-import { useCallback, useState } from "react";
-import { Platform, StyleSheet, View } from "react-native";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Platform, StyleSheet, View, type ViewStyle } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { Stack, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -8,13 +8,25 @@ import { ProfileProvider, useProfile } from "@/game/podium/profile";
 import { useFonts } from "expo-font";
 import { SafeAreaProvider, initialWindowMetrics } from "react-native-safe-area-context";
 import { ImmersiveDisplay } from "@/components/game/immersive-display";
+import { prepareFighters } from "@/components/game/fighter-wardrobe";
+import { Launched } from "@/components/game/launched";
 import { LaunchSplash } from "@/components/game/launch-splash";
+import { heroes } from "@/game/podium/catalog";
+import { SoundDirector } from "@/components/game/sound-director";
 import { StartupWarmup, totalAppImageCount } from "@/components/game/startup-warmup";
 
 const font = { Podium: require("../../assets/fonts/Baloo2.ttf") };
 const ink = "#302039";
 
-if (Platform.OS !== "web") void SplashScreen.preventAutoHideAsync().catch(() => {});
+/** Building a 3D fighter takes about as long as this many pictures. */
+const fighterWeight = 25;
+/** The game opens without the remaining 3D fighters if they take longer than this. */
+const fighterTimeoutMs = 9000;
+
+if (Platform.OS !== "web") {
+  void SplashScreen.preventAutoHideAsync().catch(() => {});
+  SplashScreen.setOptions({ duration: 300, fade: true });
+}
 
 export const unstable_settings = { anchor: "index" };
 
@@ -37,6 +49,17 @@ function Startup() {
   const pathname = usePathname();
   const [splashFinished, setSplashFinished] = useState(false);
   const [assetProgress, setAssetProgress] = useState({ loaded: 0, total: totalAppImageCount });
+  const [fightersReady, setFightersReady] = useState(0);
+  const first = useRef(profile.hero);
+  useEffect(() => { first.current = profile.hero; }, [profile.hero]);
+  useEffect(() => {
+    if (!ready) return;
+    const count = (now: number) => setFightersReady((old) => Math.max(old, now));
+    const timeout = setTimeout(() => count(heroes.length), fighterTimeoutMs);
+    void prepareFighters(first.current, count).then(() => clearTimeout(timeout));
+    return () => clearTimeout(timeout);
+  }, [ready]);
+  const progress = (Math.min(assetProgress.loaded, assetProgress.total) + fightersReady * fighterWeight) / (assetProgress.total + heroes.length * fighterWeight);
   const onSplashComplete = useCallback(() => setSplashFinished(true), []);
   const onAssetProgress = useCallback((loaded: number, total: number) => {
     setAssetProgress((current) =>
@@ -55,6 +78,7 @@ function Startup() {
     <View style={styles.root}>
       <ImmersiveDisplay />
       <StatusBar style="light" hidden />
+      {ready ? <SoundDirector active={splashFinished} /> : null}
       {ready ? <StartupWarmup profile={profile} onProgress={onAssetProgress} /> : null}
       {canMountRoutes ? (
         <View
@@ -64,20 +88,21 @@ function Startup() {
           importantForAccessibility={showLaunch ? "no-hide-descendants" : "auto"}
           aria-hidden={showLaunch}
         >
-          <Stack screenOptions={{
-            headerShown: false,
-            statusBarHidden: true,
-            navigationBarHidden: true,
-            contentStyle: { backgroundColor: ink },
-          }} />
+          <Launched value={splashFinished}>
+            <Stack screenOptions={{
+              headerShown: false,
+              statusBarHidden: true,
+              navigationBarHidden: true,
+              animation: "fade",
+              contentStyle: { backgroundColor: ink },
+            }} />
+          </Launched>
         </View>
       ) : null}
       {showLaunch ? (
         <LaunchSplash
-          profileReady={ready}
-          fontReady={fontReady}
-          assetsLoaded={assetProgress.loaded}
-          assetsTotal={assetProgress.total}
+          booted={ready && fontReady}
+          progress={progress}
           onReveal={hideNativeSplash}
           onComplete={onSplashComplete}
         />
@@ -88,5 +113,7 @@ function Startup() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: ink },
-  concealed: Platform.OS === "web" ? { visibility: "hidden" } : { opacity: 0 },
+  // `visibility` is web-only: it keeps the covered lobby out of keyboard focus. On a phone the lobby is
+  // really drawn behind the splash, so its 3D view is warm by the time the splash fades.
+  concealed: (Platform.OS === "web" ? { visibility: "hidden" } : {}) as ViewStyle,
 });

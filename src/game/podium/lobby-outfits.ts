@@ -1,6 +1,6 @@
-import { battleFighters } from "./battle-art";
-import type { HeroId } from "./catalog";
-import type { OutfitId } from "./progression";
+import { battleFighters, rahulKurta } from "./battle-art";
+import { wearsOutfits, type HeroId } from "./catalog";
+import type { Look } from "./profile-data";
 
 const art = {
   chai: {
@@ -15,8 +15,9 @@ const art = {
   },
 };
 
-export const allLobbyOutfits = Object.values(art).flatMap((group) => Object.values(group));
+export const allLobbyOutfits = [...Object.values(art).flatMap((group) => Object.values(group)), rahulKurta];
 
-export function lobbyFighterArt(hero: HeroId, outfit: OutfitId) {
-  return hero === "scout" || outfit === "classic" ? battleFighters[hero] : art[hero][outfit];
+export function lobbyFighterArt(hero: HeroId, outfit: Look) {
+  if (hero === "rahul" && outfit === "kurta") return rahulKurta;
+  return wearsOutfits(hero) && outfit !== "classic" && outfit !== "kurta" ? art[hero][outfit] : battleFighters[hero];
 }

@@ -1,51 +1,48 @@
 /* eslint-disable react/no-unknown-property */
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { Component, memo, useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import * as THREE from "three";
-import { Image } from "@/components/game/game-image";
-import type { HeroId } from "@/game/podium/catalog";
+import { type ArenaId, type HeroId } from "@/game/podium/catalog";
+import { introTime, introTurnaround } from "@/game/podium/battle";
+import { dropTime, followMotion, motionTarget, restMotion, towardCamera, type BattlePhase, type HitZone, type Motion } from "@/game/podium/fighter-motion";
+import type { Look } from "@/game/podium/profile-data";
 import type { Camera } from "@/game/podium/rules";
-import type { BattlePhase } from "@/game/podium/actor-pose";
+import { giantScale, type SpecialId } from "@/game/podium/specials";
+import { spectatorSpots } from "@/game/podium/spectators";
+import { arenaThemes, buildArenaScenery, landmarkDepth, starShape } from "./arena-scenery";
+import { AnimalCrowd, softShadow } from "./animal-crowd";
+import { painted } from "./cartoon-material";
+import { fetchFighter } from "./fighter-wardrobe";
+import { PropMesh, carried } from "./hero-prop";
+import { balloonShape, birdShape, pocketShape } from "./funny-parts";
+import { buildPlayGround } from "./play-ground";
+import { BattleSceneFallback } from "./battle-scene-fallback";
+import { disposeObjectTree, dressFighter, propPlace, propSize, setVisible, type LoadedCharacter } from "./fighter-model";
+import { GameCanvas } from "./game-canvas";
 import { loadGlbFromModule } from "./load-glb";
 
-import arenaBgModel from "../../../assets/models/lowpoly_archery_arena_bg.glb";
-import elderCharModel from "../../../assets/models/elder_character.glb";
-import trumpCharModel from "../../../assets/models/trump_character.glb";
+import palaceModel from "../../../assets/models/arenas/palace.glb";
+import greatWallModel from "../../../assets/models/arenas/great-wall.glb";
+import tajMahalModel from "../../../assets/models/arenas/taj-mahal.glb";
+import libertyHarborModel from "../../../assets/models/arenas/liberty-harbor.glb";
+import colosseumModel from "../../../assets/models/arenas/colosseum.glb";
+import eiffelTowerModel from "../../../assets/models/arenas/eiffel-tower.glb";
 
-// Harmonized sunset-royal palette matching the game's purple/gold HUD and Lobby screens.
-const SKY_ZENITH = "#6952b3";
-const SKY_MID = "#b585dc";
-const SKY_HORIZON = "#f9c69e";
-const FOG_COLOR = "#ddb4d6";
-
-const ARENA_THEME_COLORS: Record<string, string> = {
-  MountainSlate: "#6d5f94",
-  SnowWhite: "#fcecd9",
-  CloudWhite: "#ffe7df",
-  WaterBlue: "#5bb4d6",
-  GrassBright: "#72b44b",
-  GrassMid: "#579741",
-  GrassDeep: "#407938",
-  PineDark: "#24614d",
-  PineMid: "#337d5e",
-  LeafDark: "#4e8d3d",
-  LeafMid: "#6cab44",
-  LeafLight: "#8ac34e",
-  WoodTrunk: "#7d4b31",
-  WoodLight: "#be7e4c",
-  RoofTerracotta: "#d95b45",
-  FlagRed: "#f05044",
-  RockDark: "#5b5169",
-  RockLight: "#8d819c",
-  FlowerPink: "#ff7ba9",
-  FlowerYellow: "#ffd866",
+const landmarkModels: Record<ArenaId, number> = {
+  palace: palaceModel,
+  "great-wall": greatWallModel,
+  "taj-mahal": tajMahalModel,
+  "liberty-harbor": libertyHarborModel,
+  colosseum: colosseumModel,
+  "eiffel-tower": eiffelTowerModel,
 };
 
 const BASE_CAM_X = 0;
 const BASE_CAM_Y = 9.5;
 const BASE_CAM_Z = 28;
-const BASE_LOOK_Y = 6.2;
+// Nearly level, so the horizon sits low and the whole landmark fits under the health bars.
+const BASE_LOOK_Y = 9;
 const BASE_LOOK_Z = -20;
 const CAM_FOV = 46;
 const CAM_FOV_RAD = (CAM_FOV * Math.PI) / 180;
@@ -53,12 +50,31 @@ const GAME_PLANE_DEPTH = 14;
 const CHARACTER_WORLD_HEIGHT = 315;
 
 const GUIDE_DOT_COUNT = 20;
-const TRAIL_DOT_COUNT = 14;
+const TRAIL_DOT_COUNT = 18;
+const GHOST_DOT_COUNT = 30;
+const DRIFT_COUNT = 22;
+const CONFETTI_COUNT = 70;
+const STAR_COUNT = 5;
+const BIRD_COUNT = 3;
+const POCKET_COUNT = 9;
+const PUFFS_EACH = 9;
+const PUFF_COUNT = PUFFS_EACH * 3;
+/** A knocked-out body meets the ground this long after the hit. */
+const THUD_TIME = 0.95;
+/** The winner starts juggling when the camera reaches them. */
+const JUGGLE_TIME = 1.9;
+const SPARK_COUNT = 12;
+/** Two fighters, three animals and the object in the air. */
+const SHADOW_COUNT = 6;
+/** Colours of each fighter's throw: the trail, and what bursts when it lands. */
+const THROW_COLORS: Record<HeroId, [string, string]> = {
+  chai: ["#c8793a", "#fff3dc"], rival: ["#ffd23f", "#5b7be0"], scout: ["#ff6fb0", "#6fca55"], santa: ["#ff5a68", "#62d98a"], rahul: ["#ffe6a8", "#d9a663"], modi: ["#ffe27a", "#6fbf4a"],
+};
+const CONFETTI_COLORS = ["#ffd23f", "#ff5d73", "#4fc3f7", "#8bd450", "#c58bff", "#ffffff"];
 
 export type Character3DSnapshot = {
   x: number;
   y: number;
-  groundY: number;
   angle: number;
   lift: number;
   pullActive: boolean;
@@ -67,6 +83,11 @@ export type Character3DSnapshot = {
   aimAngle: number;
   aimPower: number;
   holdingCup: boolean;
+  vx: number;
+  hp: number;
+  /** Launch point for the current aim, in game pixels. */
+  gripX: number;
+  gripY: number;
 };
 
 export type BattleScene3DState = {
@@ -79,11 +100,28 @@ export type BattleScene3DState = {
   winner: number | null;
   lastHitSide: number | null;
   lastHitAge: number;
+  lastHitZone: HitZone;
+  lastMissSide: number | null;
+  lastMissAge: number;
   bodies: [Character3DSnapshot, Character3DSnapshot];
-  shot: { x: number; y: number; groundY: number; age: number; visible: boolean };
+  shot: { x: number; y: number; vx: number; vy: number; age: number; visible: boolean };
+  lastPath: number[][];
   guide: number[][];
   trail: number[][];
-  impact: { x: number; y: number; groundY: number; age: number; active: boolean };
+  impact: { x: number; y: number; age: number; active: boolean; vx: number; vy: number; type: "fighter" | "ground" | "miss" };
+  /** Who is speaking, how loud right now (0..1), and whether the bubble is still up. */
+  voiceSide: number;
+  voice: number;
+  speaking: boolean;
+  /** Trick used by the throw being aimed or flying. */
+  special: SpecialId | null;
+  bounceAge: number;
+  dizzy: [boolean, boolean];
+  wind: number;
+  /** Animal the current miss landed next to, or -1. */
+  startled: number;
+  /** Seconds left of the opening, or -99 once it is over. */
+  introLeft: number;
   groundHeight: (gameX: number) => number;
 };
 
@@ -100,93 +138,29 @@ export const createInitialBattleScene3DState = (
   winner: null,
   lastHitSide: null,
   lastHitAge: 99,
+  lastHitZone: "body",
+  lastMissSide: null,
+  lastMissAge: 99,
   bodies: [
-    { x: 520, y: groundHeight(520), groundY: groundHeight(520), angle: 0, lift: 0, pullActive: false, pullValid: false, pullStrength: 0, aimAngle: 44, aimPower: 72, holdingCup: true },
-    { x: 3080, y: groundHeight(3080), groundY: groundHeight(3080), angle: 0, lift: 0, pullActive: false, pullValid: false, pullStrength: 0, aimAngle: 42, aimPower: 76, holdingCup: false },
+    { x: 520, y: groundHeight(520), angle: 0, lift: 0, pullActive: false, pullValid: false, pullStrength: 0, aimAngle: 44, aimPower: 72, holdingCup: true, vx: 0, hp: 100, gripX: 560, gripY: groundHeight(520) - 300 },
+    { x: 3080, y: groundHeight(3080), angle: 0, lift: 0, pullActive: false, pullValid: false, pullStrength: 0, aimAngle: 42, aimPower: 76, holdingCup: false, vx: 0, hp: 100, gripX: 3040, gripY: groundHeight(3080) - 300 },
   ],
-  shot: { x: 0, y: 0, groundY: 755, age: 0, visible: false },
+  shot: { x: 0, y: 0, vx: 0, vy: 0, age: 0, visible: false },
+  lastPath: [],
   guide: [],
   trail: [],
-  impact: { x: 0, y: 0, groundY: 755, age: 0, active: false },
+  impact: { x: 0, y: 0, age: 0, active: false, vx: 0, vy: 0, type: "miss" },
+  voiceSide: 0,
+  voice: 0,
+  speaking: false,
+  special: null,
+  bounceAge: 99,
+  dizzy: [false, false],
+  wind: 0,
+  startled: -1,
+  introLeft: introTime,
   groundHeight,
 });
-
-type ThrowBones = {
-  chest: THREE.Object3D | null;
-  head: THREE.Object3D | null;
-  upperArmR: THREE.Object3D | null;
-  forearmR: THREE.Object3D | null;
-  handR: THREE.Object3D | null;
-  staticStick: THREE.Object3D | null;
-};
-
-type LoadedCharacter = {
-  root: THREE.Object3D;
-  mixer: THREE.AnimationMixer;
-  actions: Record<string, THREE.AnimationAction>;
-  bones: ThrowBones;
-  height: number;
-  minY: number;
-  activeClip: string;
-};
-
-function heroModelModule(hero: HeroId): number {
-  return hero === "rival" ? trumpCharModel : elderCharModel;
-}
-
-function isStickHero(hero: HeroId): boolean {
-  return hero !== "rival";
-}
-
-// Convert heavy PBR MeshStandardMaterial to lightweight MeshLambertMaterial for smooth mobile FPS.
-function toFastLambert(mat: THREE.Material, flatShading: boolean, tintHex?: string): THREE.Material {
-  if (!(mat instanceof THREE.MeshStandardMaterial)) return mat;
-  const map = mat.map;
-  if (map) {
-    map.colorSpace = THREE.SRGBColorSpace;
-    map.generateMipmaps = false;
-    map.minFilter = THREE.LinearFilter;
-    map.magFilter = THREE.LinearFilter;
-    map.needsUpdate = true;
-  }
-  const color = tintHex ? new THREE.Color(tintHex) : mat.color.clone();
-  const lambert = new THREE.MeshLambertMaterial({
-    color,
-    map: map ?? null,
-    transparent: mat.transparent,
-    opacity: mat.opacity,
-    side: mat.side,
-    flatShading,
-  });
-  mat.dispose();
-  return lambert;
-}
-
-function disposeObjectTree(root: THREE.Object3D) {
-  const geometries = new Set<THREE.BufferGeometry>();
-  const materials = new Set<THREE.Material>();
-  const textures = new Set<THREE.Texture>();
-
-  root.traverse((obj) => {
-    if (obj instanceof THREE.Mesh) {
-      if (obj.geometry && !geometries.has(obj.geometry)) {
-        geometries.add(obj.geometry);
-        obj.geometry.dispose();
-      }
-      const list = Array.isArray(obj.material) ? obj.material : [obj.material];
-      for (const mat of list) {
-        if (mat && !materials.has(mat)) {
-          materials.add(mat);
-          if ("map" in mat && mat.map instanceof THREE.Texture && !textures.has(mat.map)) {
-            textures.add(mat.map);
-            mat.map.dispose();
-          }
-          mat.dispose();
-        }
-      }
-    }
-  });
-}
 
 function pickActionName(
   actions: Record<string, THREE.AnimationAction>,
@@ -194,247 +168,53 @@ function pickActionName(
   state: BattleScene3DState,
 ): string {
   const has = (name: string) => Boolean(actions[name]);
-  if (state.winner === side && (state.phase === "impact" || state.phase === "ended")) {
-    if (has("Gesture_Wave")) return "Gesture_Wave";
-  }
+  if (state.speaking && state.voiceSide === side && state.winner === null && (state.phase === "aim" || state.phase === "enemy") && has("Talk")) return "Talk";
   return has("Idle") ? "Idle" : Object.keys(actions)[0] ?? "";
 }
 
-function buildCharacter(gltf: { scene: THREE.Object3D; animations: THREE.AnimationClip[] }): LoadedCharacter {
-  const root = gltf.scene;
-  const converted = new Map<THREE.Material, THREE.Material>();
-
-  const bones: ThrowBones = {
-    chest: null,
-    head: null,
-    upperArmR: null,
-    forearmR: null,
-    handR: null,
-    staticStick: null,
-  };
-
-  root.traverse((child) => {
-    const clean = child.name.replaceAll(".", "");
-    if (clean === "chest") bones.chest = child;
-    else if (clean === "head") bones.head = child;
-    else if (clean === "upper_armR") bones.upperArmR = child;
-    else if (clean === "forearmR") bones.forearmR = child;
-    else if (clean === "handR") bones.handR = child;
-    else if (clean === "Walking_Stick") bones.staticStick = child;
-
-    if (child instanceof THREE.Mesh) {
-      child.castShadow = false;
-      child.receiveShadow = false;
-      child.frustumCulled = false;
-      const remap = (mat: THREE.Material) => {
-        const existing = converted.get(mat);
-        if (existing) return existing;
-        const fast = toFastLambert(mat, false);
-        converted.set(mat, fast);
-        return fast;
-      };
-      child.material = Array.isArray(child.material) ? child.material.map(remap) : remap(child.material);
-    }
-  });
-
-  const box = new THREE.Box3().setFromObject(root);
-  const height = Math.max(0.5, box.max.y - box.min.y);
-  const minY = Number.isFinite(box.min.y) ? box.min.y : 0;
-
-  const mixer = new THREE.AnimationMixer(root);
-  const actions: Record<string, THREE.AnimationAction> = {};
-  for (const clip of gltf.animations) {
-    actions[clip.name] = mixer.clipAction(clip);
-  }
-
-  let activeClip = "";
-  if (actions.Idle) {
-    actions.Idle.play();
-    activeClip = "Idle";
-  } else {
-    const first = gltf.animations[0]?.name;
-    if (first && actions[first]) {
-      actions[first].play();
-      activeClip = first;
-    }
-  }
-
-  return { root, mixer, actions, bones, height, minY, activeClip };
+/** Back to the plain standing clip, whatever the last match ended with. */
+function rest({ actions, mixer, activeClip, staticStick }: LoadedCharacter) {
+  mixer.stopAllAction();
+  actions[activeClip]?.reset().play();
+  setVisible(staticStick, true);
 }
 
-// 3D Wooden Walking Stick (Lathi) for Gandhiji — curved handle + brass tip.
-function StickMesh() {
-  return (
-    <group rotation={[0, 0, Math.PI / 2]}>
-      {/* Main wooden shaft */}
-      <mesh>
-        <cylinderGeometry args={[0.048, 0.036, 1.55, 7]} />
-        <meshLambertMaterial color="#8b522a" />
-      </mesh>
-      {/* Gleaming brass ferrule tip */}
-      <mesh position={[0, -0.78, 0]}>
-        <cylinderGeometry args={[0.04, 0.034, 0.14, 7]} />
-        <meshLambertMaterial color="#f2c459" />
-      </mesh>
-      {/* Curved walking-stick hook handle */}
-      <mesh position={[-0.14, 0.77, 0]} rotation={[0, 0, 0]}>
-        <torusGeometry args={[0.14, 0.044, 6, 10, Math.PI]} />
-        <meshLambertMaterial color="#73411e" />
-      </mesh>
-      {/* Subtle dark grip wrap */}
-      <mesh position={[0, 0.35, 0]}>
-        <cylinderGeometry args={[0.052, 0.05, 0.2, 7]} />
-        <meshLambertMaterial color="#593017" />
-      </mesh>
-    </group>
-  );
+/** Backward steps under a knockback slide. */
+function stumble(walk: THREE.AnimationAction | undefined, amount: number) {
+  if (!walk) return;
+  if (amount > 0.02) {
+    if (!walk.isRunning()) walk.reset().play();
+    walk.timeScale = -1.9;
+    walk.setEffectiveWeight(amount * 3);
+  } else if (walk.isRunning()) walk.stop();
 }
 
-// 3D Executive Gold-Trimmed Pen for Donald Trump — navy barrel, gold clip & band, chrome nib.
-function PenMesh() {
-  return (
-    <group rotation={[0, 0, -Math.PI / 2]}>
-      {/* Glossy royal navy pen barrel */}
-      <mesh position={[0, 0.05, 0]}>
-        <cylinderGeometry args={[0.055, 0.052, 1.15, 8]} />
-        <meshLambertMaterial color="#1f2f5c" />
-      </mesh>
-      {/* Gold center ring */}
-      <mesh position={[0, -0.08, 0]}>
-        <cylinderGeometry args={[0.064, 0.064, 0.09, 8]} />
-        <meshLambertMaterial color="#f4c553" />
-      </mesh>
-      {/* Gold top finial cap */}
-      <mesh position={[0, 0.65, 0]}>
-        <cylinderGeometry args={[0.048, 0.058, 0.1, 8]} />
-        <meshLambertMaterial color="#f4c553" />
-      </mesh>
-      {/* Gold pocket clip along the cap */}
-      <mesh position={[0.072, 0.36, 0]}>
-        <boxGeometry args={[0.025, 0.42, 0.032]} />
-        <meshLambertMaterial color="#f4c553" />
-      </mesh>
-      {/* Polished silver grip section */}
-      <mesh position={[0, -0.58, 0]}>
-        <cylinderGeometry args={[0.048, 0.028, 0.18, 8]} />
-        <meshLambertMaterial color="#dde5f2" />
-      </mesh>
-      {/* Writing tip cone */}
-      <mesh position={[0, -0.74, 0]} rotation={[Math.PI, 0, 0]}>
-        <coneGeometry args={[0.028, 0.16, 8]} />
-        <meshLambertMaterial color="#1c212b" />
-      </mesh>
-    </group>
-  );
+const spot = new THREE.Object3D();
+/** Position one copy inside a batch that draws in a single call. */
+function placeInstance(mesh: THREE.InstancedMesh, i: number, x: number, y: number, z: number, scale: number, turn = 0, tilt = 0) {
+  spot.position.set(x, y, z);
+  spot.rotation.set(tilt, tilt * 0.7, turn);
+  spot.scale.setScalar(scale);
+  spot.updateMatrix();
+  mesh.setMatrixAt(i, spot.matrix);
 }
-
-// Single-draw-call vertex-colored sunset sky dome matching the game's royal lavender UI.
-function buildSkyDomeGeometry(): THREE.BufferGeometry {
-  const geo = new THREE.SphereGeometry(150, 16, 12);
-  const pos = geo.attributes.position;
-  const colors = new Float32Array(pos.count * 3);
-  const cZenith = new THREE.Color(SKY_ZENITH);
-  const cMid = new THREE.Color(SKY_MID);
-  const cHorizon = new THREE.Color(SKY_HORIZON);
-  const tmp = new THREE.Color();
-
-  for (let i = 0; i < pos.count; i++) {
-    const ny = Math.max(0, Math.min(1, (pos.getY(i) + 12) / 110));
-    if (ny < 0.38) {
-      tmp.lerpColors(cHorizon, cMid, ny / 0.38);
-    } else {
-      tmp.lerpColors(cMid, cZenith, (ny - 0.38) / 0.62);
-    }
-    colors[i * 3] = tmp.r;
-    colors[i * 3 + 1] = tmp.g;
-    colors[i * 3 + 2] = tmp.b;
-  }
-  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  return geo;
+function showInstances(mesh: THREE.InstancedMesh | null, count: number) {
+  if (!mesh) return;
+  mesh.count = count;
+  mesh.visible = count > 0;
+  if (count) mesh.instanceMatrix.needsUpdate = true;
 }
-
-function buildTerrainGeometries(points: number[][]): {
-  earthGeo: THREE.BufferGeometry;
-  grassGeo: THREE.BufferGeometry;
-  trimGeo: THREE.BufferGeometry;
-} {
-  const sampled: [number, number][] = [];
-  for (let i = 1; i < points.length; i++) {
-    const a = points[i - 1];
-    const b = points[i];
-    const steps = 6;
-    for (let s = i === 1 ? 0 : 1; s <= steps; s++) {
-      const u = s / steps;
-      const e = u * u * (3 - 2 * u);
-      sampled.push([a[0] + (b[0] - a[0]) * u, -(a[1] + (b[1] - a[1]) * e)]);
-    }
-  }
-
-  const earthShape = new THREE.Shape();
-  earthShape.moveTo(sampled[0][0], -2600);
-  for (const [x, y] of sampled) earthShape.lineTo(x, y - 4);
-  earthShape.lineTo(sampled[sampled.length - 1][0], -2600);
-  earthShape.closePath();
-
-  const earthGeo = new THREE.ExtrudeGeometry(earthShape, {
-    depth: 92,
-    bevelEnabled: false,
-    curveSegments: 1,
-  });
-  earthGeo.translate(0, 0, -92);
-
-  const ePos = earthGeo.attributes.position;
-  const eColors = new Float32Array(ePos.count * 3);
-  const cTop = new THREE.Color("#b86b54");
-  const cBot = new THREE.Color("#48283c");
-  const tmp = new THREE.Color();
-  for (let i = 0; i < ePos.count; i++) {
-    const t = Math.max(0, Math.min(1, (-450 - ePos.getY(i)) / 780));
-    tmp.lerpColors(cTop, cBot, t);
-    eColors[i * 3] = tmp.r;
-    eColors[i * 3 + 1] = tmp.g;
-    eColors[i * 3 + 2] = tmp.b;
-  }
-  earthGeo.setAttribute("color", new THREE.BufferAttribute(eColors, 3));
-
-  const grassShape = new THREE.Shape();
-  grassShape.moveTo(sampled[0][0], sampled[0][1] - 42);
-  for (const [x, y] of sampled) grassShape.lineTo(x, y + 6);
-  for (let i = sampled.length - 1; i >= 0; i--) {
-    grassShape.lineTo(sampled[i][0], sampled[i][1] - 42);
-  }
-  grassShape.closePath();
-
-  const grassGeo = new THREE.ExtrudeGeometry(grassShape, {
-    depth: 100,
-    bevelEnabled: false,
-    curveSegments: 1,
-  });
-  grassGeo.translate(0, 0, -94);
-
-  const trimShape = new THREE.Shape();
-  trimShape.moveTo(sampled[0][0], sampled[0][1] - 48);
-  for (const [x, y] of sampled) trimShape.lineTo(x, y - 38);
-  for (let i = sampled.length - 1; i >= 0; i--) {
-    trimShape.lineTo(sampled[i][0], sampled[i][1] - 48);
-  }
-  trimShape.closePath();
-
-  const trimGeo = new THREE.ExtrudeGeometry(trimShape, {
-    depth: 102,
-    bevelEnabled: false,
-    curveSegments: 1,
-  });
-  trimGeo.translate(0, 0, -95);
-
-  return { earthGeo, grassGeo, trimGeo };
-}
+/** Evenly spread but irregular fraction for particle i. */
+const scatter = (i: number, step: number) => (i * step) % 1;
+const wrap = (v: number, size: number) => ((v % size) + size) % size;
 
 function BattleSceneContent({
   sceneStateRef,
   terrainPoints,
   playerHero,
   opponentHero,
+  arena,
+  outfit,
   onReady,
   onFail,
 }: {
@@ -442,38 +222,47 @@ function BattleSceneContent({
   terrainPoints: number[][];
   playerHero: HeroId;
   opponentHero: HeroId;
+  arena: ArenaId;
+  outfit: Look;
   onReady: () => void;
   onFail: (message: string) => void;
 }) {
   "use no memo";
   const { camera } = useThree();
-  const [arenaRoot, setArenaRoot] = useState<THREE.Object3D | null>(null);
   const [chars, setChars] = useState<[LoadedCharacter | null, LoadedCharacter | null]>([null, null]);
 
   const activeClipsRef = useRef<[string, string]>(["", ""]);
-  const staticStickRefs = useRef<[THREE.Object3D | null, THREE.Object3D | null]>([null, null]);
-  const armPoseRef = useRef<[number, number]>([0, 0]);
-  const elbowPoseRef = useRef<[number, number]>([0, 0]);
-  const chestPoseRef = useRef<[number, number]>([0, 0]);
-  const cloudNodesRef = useRef<{ obj: THREE.Object3D; baseX: number }[]>([]);
+  const motionRefs = useRef<[Motion, Motion]>([{ ...restMotion }, { ...restMotion }]);
   const planeRef = useRef<THREE.Group | null>(null);
   const gameLayerRef = useRef<THREE.Group | null>(null);
   const fighterRefs = useRef<[THREE.Group | null, THREE.Group | null]>([null, null]);
   const modelOffsetsRef = useRef<[THREE.Group | null, THREE.Group | null]>([null, null]);
-  const shadowRefs = useRef<[THREE.Mesh | null, THREE.Mesh | null]>([null, null]);
-  const heldStickRef = useRef<THREE.Group | null>(null);
-  const heldPenRef = useRef<THREE.Group | null>(null);
-  const flyingStickRef = useRef<THREE.Group | null>(null);
-  const flyingPenRef = useRef<THREE.Group | null>(null);
+  const shadowRef = useRef<THREE.InstancedMesh | null>(null);
+  const propRefs = useRef<[THREE.Group | null, THREE.Group | null]>([null, null]);
+  /** Where each hand last held its object, so the throw leaves the hand without a jump. */
+  const heldPos = useRef<[THREE.Vector3, THREE.Vector3]>([new THREE.Vector3(), new THREE.Vector3()]);
+  const releaseOffset = useRef(new THREE.Vector3());
+  const wasFlying = useRef(false);
   const impactRef = useRef<THREE.Mesh | null>(null);
-  const sparkRefs = useRef<(THREE.Mesh | null)[]>([]);
-  const guideRefs = useRef<(THREE.Mesh | null)[]>([]);
-  const trailRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const sparkRef = useRef<THREE.InstancedMesh | null>(null);
+  const throwColors = useRef(-1);
+  const guideRef = useRef<THREE.InstancedMesh | null>(null);
+  const trailRef = useRef<THREE.InstancedMesh | null>(null);
+  const ghostRef = useRef<THREE.InstancedMesh | null>(null);
+  const driftRef = useRef<THREE.InstancedMesh | null>(null);
+  const confettiRef = useRef<THREE.InstancedMesh | null>(null);
+  const starRefs = useRef<[THREE.InstancedMesh | null, THREE.InstancedMesh | null]>([null, null]);
+  const birdRef = useRef<THREE.InstancedMesh | null>(null);
+  const puffRef = useRef<THREE.InstancedMesh | null>(null);
+  const pocketRefs = useRef<[THREE.InstancedMesh | null, THREE.InstancedMesh | null]>([null, null]);
+  const flyerRef = useRef<THREE.Group | null>(null);
+  const [landmark, setLandmark] = useState<THREE.Object3D | null>(null);
 
   const forwardVec = useMemo(() => new THREE.Vector3(), []);
-  const tmpQuat = useMemo(() => new THREE.Quaternion(), []);
-  const tmpEuler = useMemo(() => new THREE.Euler(), []);
-  const handLocalPos = useMemo(() => new THREE.Vector3(), []);
+  const gripPoint = useMemo(() => new THREE.Vector3(), []);
+  const palm = useMemo(() => new THREE.Vector3(), []);
+  const throwColor = useMemo(() => new THREE.Color(), []);
+  const animalSpot = useMemo(() => new THREE.Vector3(), []), flyerScale = useMemo(() => new THREE.Vector3(), []);
 
   const smoothX = useRef(0);
   const smoothY = useRef(0);
@@ -484,68 +273,66 @@ function BattleSceneContent({
     callbacksRef.current = { onReady, onFail };
   }, [onReady, onFail]);
 
-  const skyGeo = useMemo(() => buildSkyDomeGeometry(), []);
-  const terrainGeos = useMemo(() => buildTerrainGeometries(terrainPoints), [terrainPoints]);
+  const theme = arenaThemes[arena];
+  const geos = useMemo(() => ({
+    playGeo: buildPlayGround(arena, terrainPoints),
+    sceneryGeo: buildArenaScenery(arena),
+    shadowGeo: softShadow(),
+    starGeo: starShape(),
+    birdGeo: birdShape(),
+    balloonGeo: balloonShape(),
+    pocketGeoA: pocketShape(playerHero),
+    pocketGeoB: pocketShape(opponentHero),
+  }), [terrainPoints, arena, playerHero, opponentHero]);
 
+  useEffect(() => () => {
+    for (const geometry of Object.values(geos)) geometry.dispose();
+  }, [geos]);
+  // Three on the hill and one on balloons.
+  const crowd = useMemo(() => new AnimalCrowd(arena, spectatorSpots.length + 1), [arena]);
+  useEffect(() => () => crowd.dispose(), [crowd]);
+  const animalScales = useRef(spectatorSpots.map(([, size]) => new THREE.Vector3(size, size, size)));
+  const animalTurns = useRef(spectatorSpots.map(() => new THREE.Euler()));
+
+  // Mixed colours inside one batch are set once.
   useEffect(() => {
-    return () => {
-      skyGeo.dispose();
-      terrainGeos.earthGeo.dispose();
-      terrainGeos.grassGeo.dispose();
-      terrainGeos.trimGeo.dispose();
-    };
-  }, [skyGeo, terrainGeos]);
+    const color = new THREE.Color();
+    for (const [mesh, list] of [[confettiRef.current, CONFETTI_COLORS], [driftRef.current, theme.drift], [guideRef.current, ["#ffe169", "#fff7dc"]]] as const) {
+      if (!mesh) continue;
+      for (let i = 0; i < mesh.instanceMatrix.count; i++) mesh.setColorAt(i, color.set(list[i % list.length]));
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    }
+  }, [theme]);
 
   useEffect(() => {
     let active = true;
-    let loadedArena: THREE.Object3D | null = null;
-    let loadedPlayer: LoadedCharacter | null = null;
-    let loadedCpu: LoadedCharacter | null = null;
+    let fighters: [LoadedCharacter, LoadedCharacter] | null = null;
+    let loadedLandmark: THREE.Object3D | null = null;
+    const holders = modelOffsetsRef.current;
 
-    Promise.all([
-      loadGlbFromModule(arenaBgModel),
-      loadGlbFromModule(heroModelModule(playerHero)),
-      loadGlbFromModule(heroModelModule(opponentHero)),
-    ])
-      .then(([bgGltf, pGltf, cGltf]) => {
+    // The same fighters as in the menus, already built, so a match does not read and build them again.
+    Promise.all([fetchFighter(playerHero), fetchFighter(opponentHero), loadGlbFromModule(landmarkModels[arena])])
+      .then(([player, opponent, landmarkGltf]) => {
         if (!active) {
-          disposeObjectTree(bgGltf.scene);
-          disposeObjectTree(pGltf.scene);
-          disposeObjectTree(cGltf.scene);
+          disposeObjectTree(landmarkGltf.scene);
           return;
         }
-
-        const clouds: { obj: THREE.Object3D; baseX: number }[] = [];
-        const converted = new Map<THREE.Material, THREE.Material>();
-
-        bgGltf.scene.traverse((child) => {
-          if (child instanceof THREE.Mesh) {
-            child.castShadow = false;
-            child.receiveShadow = false;
-            const remap = (mat: THREE.Material) => {
-              const existing = converted.get(mat);
-              if (existing) return existing;
-              const tintHex = ARENA_THEME_COLORS[mat.name];
-              const fast = toFastLambert(mat, true, tintHex);
-              converted.set(mat, fast);
-              return fast;
-            };
-            child.material = Array.isArray(child.material) ? child.material.map(remap) : remap(child.material);
-            if (child.name.startsWith("Cloud_")) {
-              clouds.push({ obj: child, baseX: child.position.x });
-            }
-          }
+        landmarkGltf.scene.traverse((child) => {
+          if (!(child instanceof THREE.Mesh)) return;
+          const source = child.material as THREE.MeshStandardMaterial;
+          if (source.map) source.map.colorSpace = THREE.SRGBColorSpace;
+          child.material = new THREE.MeshBasicMaterial({ map: source.map, fog: false });
+          source.dispose();
         });
+        loadedLandmark = landmarkGltf.scene;
+        fighters = [player, opponent];
+        dressFighter(player.root, outfit);
+        dressFighter(opponent.root, "classic");
+        fighters.forEach((fighter, side) => { rest(fighter); holders[side]?.add(fighter.root); });
+        activeClipsRef.current = [player.activeClip, opponent.activeClip];
 
-        cloudNodesRef.current = clouds;
-        loadedArena = bgGltf.scene;
-        loadedPlayer = buildCharacter(pGltf);
-        loadedCpu = buildCharacter(cGltf);
-        activeClipsRef.current = [loadedPlayer.activeClip, loadedCpu.activeClip];
-        staticStickRefs.current = [loadedPlayer.bones.staticStick, loadedCpu.bones.staticStick];
-
-        setArenaRoot(loadedArena);
-        setChars([loadedPlayer, loadedCpu]);
+        setLandmark(loadedLandmark);
+        setChars(fighters);
         callbacksRef.current.onReady();
       })
       .catch((error: unknown) => {
@@ -556,18 +343,15 @@ function BattleSceneContent({
 
     return () => {
       active = false;
-      cloudNodesRef.current = [];
-      if (loadedArena) disposeObjectTree(loadedArena);
-      if (loadedPlayer) {
-        loadedPlayer.mixer.stopAllAction();
-        disposeObjectTree(loadedPlayer.root);
-      }
-      if (loadedCpu) {
-        loadedCpu.mixer.stopAllAction();
-        disposeObjectTree(loadedCpu.root);
-      }
+      if (loadedLandmark) disposeObjectTree(loadedLandmark);
+      fighters?.forEach((fighter, side) => {
+        // Leave them standing for the menus; their graphics memory is freed until they are drawn again.
+        rest(fighter);
+        if (fighter.root.parent === holders[side]) holders[side]?.remove(fighter.root);
+        disposeObjectTree(fighter.root);
+      });
     };
-  }, [playerHero, opponentHero]);
+  }, [playerHero, opponentHero, arena, outfit]);
 
   useFrame((_, delta) => {
     const dt = Math.min(0.05, delta);
@@ -610,329 +394,444 @@ function BattleSceneContent({
       );
     }
 
-    const clouds = cloudNodesRef.current;
-    for (let i = 0; i < clouds.length; i++) {
-      clouds[i].obj.position.x = clouds[i].baseX + Math.sin(t * 0.14 + i) * 1.5;
+    // The animals follow the action, duck under low throws and jump when somebody is hit.
+    const cheering = live.winner !== null || (live.impact.active && live.impact.type === "fighter");
+    const shadows = shadowRef.current;
+    let shadowCount = 0;
+    /** A soft shadow on the slope at x; it shrinks as its owner rises. */
+    const shade = (x: number, size: number, height: number, depth: number) => {
+      const fade = 1 - Math.min(0.72, Math.max(0, height) / 620);
+      if (!shadows || shadowCount >= SHADOW_COUNT || x < cam.x - 300 || x > cam.x + cam.width + 300) return;
+      spot.position.set(x, -live.groundHeight(x) + 4, depth);
+      spot.rotation.set(0, 0, Math.atan2(live.groundHeight(x - 30) - live.groundHeight(x + 30), 60));
+      spot.scale.set(size * fade, size * 0.17 * fade, 1);
+      spot.updateMatrix();
+      shadows.setMatrixAt(shadowCount++, spot.matrix);
+    };
+    crowd.begin();
+    for (let i = 0; i < spectatorSpots.length; i++) {
+      const [x, size] = spectatorSpots[i];
+      const groundY = -live.groundHeight(x), scale = animalScales.current[i], turn = animalTurns.current[i];
+      const watch = live.shot.visible ? live.shot.x : live.impact.active ? live.impact.x : live.bodies[live.turn].x;
+      const near = live.shot.visible ? Math.max(0, 1 - Math.hypot(live.shot.x - x, live.shot.y + groundY + 90) / 420) : 0;
+      const hop = cheering ? Math.abs(Math.sin(t * 8 + i * 1.3)) : 0;
+      const scared = live.impact.active && live.impact.type === "ground" && live.impact.age < 0.5 && Math.abs(live.impact.x - x) < 420 ? Math.sin((live.impact.age / 0.5) * Math.PI) : 0;
+      // A throw that lands beside an animal sends it somersaulting.
+      const flip = live.impact.active && live.startled === i ? Math.min(1, live.impact.age / 0.75) : 0;
+      const leap = flip * (1 - flip) * 4;
+      const ease = 1 - Math.exp(-12 * dt);
+      const squash = 1 - near * 0.5 + (cheering ? hop * 0.12 : Math.sin(t * 2.6 + i) * 0.02);
+      scale.y += (size * squash - scale.y) * ease;
+      scale.x = scale.z = size * (1 + (1 - scale.y / size) * 0.45);
+      turn.y += (Math.max(-0.6, Math.min(0.6, (watch - x) / 1200)) - turn.y) * ease * 0.6;
+      turn.z = flip > 0 && flip < 1 ? flip * Math.PI * 2 : cheering ? Math.sin(t * 8 + i) * 0.14 : Math.sin(t * 1.7 + i * 2) * 0.02;
+      // Only animals in the picture are drawn.
+      if (x < cam.x - 220 || x > cam.x + cam.width + 220) continue;
+      const height = hop * 46 + (flip ? leap * 230 : scared * 60);
+      crowd.add(animalSpot.set(x, groundY + 4 + height, -42), turn, scale, t + i * 3.7, Math.max(cheering ? 0.8 : 0, near, scared, flip > 0 && flip < 1 ? 1 : 0));
+      shade(x, size * 0.95, height, 13);
     }
 
-    const activeHero: HeroId = live.turn === 0 ? playerHero : opponentHero;
-    const activeUsesStick = isStickHero(activeHero);
-    let showHeldStick = false;
-    let showHeldPen = false;
+    // Petals, leaves and paper drift with the real wind, so its strength can be seen.
+    const drift = driftRef.current;
+    if (drift) {
+      for (let i = 0; i < DRIFT_COUNT; i++) {
+        const speed = 0.7 + scatter(i, 0.43) * 0.6;
+        const px = wrap(scatter(i, 0.618) * cam.width + t * (18 + live.wind * 70) * speed - cam.x * 0.8, cam.width) + cam.x;
+        const py = wrap(scatter(i, 0.77) * cam.height + t * 46 * speed - cam.y * 0.8, cam.height) + cam.y;
+        placeInstance(drift, i, px + Math.sin(t * 1.4 + i) * 18, -py, -120, 0.7 + scatter(i, 0.29) * 0.6, t * speed + i, t * 1.6 * speed + i);
+      }
+      showInstances(drift, DRIFT_COUNT);
+    }
+
+    // Now and then one of the animals floats past on balloons.
+    const flyer = flyerRef.current;
+    if (flyer) {
+      const trip = ((t + 14) % 26) / 17;
+      flyer.visible = trip < 1;
+      const unit = cam.height / 900;
+      flyer.scale.setScalar(unit);
+      flyer.position.set(cam.x + cam.width * (1.12 - trip * 1.24), -(cam.y + cam.height * 0.4) + Math.sin(t * 1.5) * 16 * unit, -150);
+      // Kicks happily, and spins when somebody is hit.
+      flyer.rotation.set(0, cheering ? t * 9 : Math.sin(t * 0.9) * 0.5, Math.sin(t * 2.1) * 0.13);
+      if (flyer.visible) crowd.add(flyer.position, flyer.rotation, flyerScale.setScalar(52 * unit), t + 20, cheering ? 1 : 0.35);
+    }
+    crowd.end();
+
+    // Dust from a landing, a knocked-out body and a throw that hits the ground.
+    const puffs = puffRef.current;
+    let puffCount = 0;
+    const dust = (age: number, x: number, size: number, depth = 44) => {
+      if (!puffs || age < 0 || age > 0.75) return;
+      const ground = -live.groundHeight(x), u = age / 0.75, out = 1 - (1 - u) ** 2;
+      for (let i = 0; i < PUFFS_EACH; i++) {
+        const way = (i / (PUFFS_EACH - 1)) * 2 - 1;
+        placeInstance(puffs, puffCount++, x + way * 150 * size * out, ground + 10 + (1 - way * way) * 46 * size * out, depth, size * (0.5 + scatter(i, 0.37) * 0.6) * Math.sin(Math.PI * Math.min(1, 0.25 + u * 0.75)));
+      }
+    };
+    const enterAges = live.phase === "intro" ? [introTurnaround - live.introLeft, introTime - live.introLeft] : [99, 99];
+    for (const side of [0, 1]) dust(enterAges[side] - dropTime, live.bodies[side].x, 1);
+    if (live.winner !== null) {
+      const loser = 1 - live.winner;
+      dust(live.lastHitAge - THUD_TIME, live.bodies[loser].x - (loser ? -1 : 1) * 130, 1.4, -40);
+    } else if (live.impact.active && live.impact.type === "ground") dust(live.impact.age, live.impact.x, 0.7);
+    showInstances(puffs, puffCount);
+
+    // Little birds circle a bonked head, and the knocked-out loser.
+    const birds = birdRef.current;
+    const bonked = live.lastHitSide;
+    const knockedOut = live.winner !== null && live.lastHitAge > THUD_TIME + 0.15;
+    if (birds && bonked !== null && (knockedOut || (live.winner === null && live.lastHitZone === "head" && !live.dizzy[bonked] && live.lastHitAge < 2.2))) {
+      const { x, y } = live.bodies[bonked];
+      const cx = knockedOut ? x + (bonked ? 1 : -1) * 215 : x;
+      const cy = knockedOut ? -live.groundHeight(cx) + 135 : -y + 372;
+      const grow = Math.min(1, (live.lastHitAge - (knockedOut ? THUD_TIME + 0.15 : 0)) * 5);
+      for (let i = 0; i < BIRD_COUNT; i++) {
+        const a = t * 3.6 + (i / BIRD_COUNT) * Math.PI * 2;
+        spot.position.set(cx + Math.cos(a) * 98, cy + Math.sin(a) * 18 + Math.sin(t * 11 + i * 2) * 7, 34 - Math.sin(a) * 70);
+        spot.rotation.set(Math.sin(t * 22 + i) * 0.35, a + Math.PI / 2, 0);
+        spot.scale.setScalar(1.15 * grow);
+        spot.updateMatrix();
+        birds.setMatrixAt(i, spot.matrix);
+      }
+      showInstances(birds, BIRD_COUNT);
+    } else showInstances(birds, 0);
+
+    // Confetti rains on the winner once the loser is down.
+    const confetti = confettiRef.current;
+    const party = live.winner !== null ? live.lastHitAge - 1.3 : 0;
+    if (confetti && party > 0 && live.winner !== null) {
+      const { x, y } = live.bodies[live.winner];
+      for (let i = 0; i < CONFETTI_COUNT; i++) {
+        const fall = party * (240 + scatter(i, 0.47) * 200) - scatter(i, 0.83) * 500;
+        const px = x + (scatter(i, 0.618) - 0.5) * 1100 + Math.sin(t * 3 + i) * 30;
+        placeInstance(confetti, i, px, -y + 760 - (fall > 0 ? wrap(fall, 780) : -400), 60, fall > 0 ? 1 : 0, t * 4 + i, t * 5 + i);
+      }
+      showInstances(confetti, CONFETTI_COUNT);
+    } else showInstances(confetti, 0);
 
     for (const side of [0, 1] as const) {
       const char = chars[side];
       const group = fighterRefs.current[side];
       const inner = modelOffsetsRef.current[side];
-      const shadow = shadowRefs.current[side];
+      const prop = propRefs.current[side];
       const body = live.bodies[side];
-      const hero = side === 0 ? playerHero : opponentHero;
-      const usesStick = isStickHero(hero);
-      if (!char || !group || !inner) continue;
+      const hero = side === 0 ? playerHero : opponentHero, { hold, rest: lie } = propPlace[hero];
+      if (!char || !group || !inner || !gameLayer) continue;
 
-      group.position.set(body.x, -body.y + 6, 12);
-      const s = CHARACTER_WORLD_HEIGHT / char.height;
-      group.scale.setScalar(s);
-
-      const baseYaw = side === 0 ? Math.PI / 2 - 0.36 : -Math.PI / 2 + 0.36;
+      const facing = side === 0 ? 1 : -1;
       const isTurn = live.turn === side;
-      let hitSnap = 0;
-      if (live.lastHitSide === side && live.lastHitAge < 0.55) {
-        // Fast snap back then damped spring recovery for juicy hit feel.
-        const u = live.lastHitAge / 0.55;
-        hitSnap = Math.exp(-u * 4.2) * Math.cos(u * Math.PI * 2.2);
-      }
-      const hitLean = (side === 0 ? 1 : -1) * hitSnap * 0.38;
+      const flying = isTurn && live.shot.visible;
+      const away = Math.hypot(live.shot.x - body.x, live.shot.y - (body.y - 170));
+      const lost = live.winner !== null && live.winner !== side;
+      const { motion: target, rate } = motionTarget({
+        phase: live.phase,
+        isTurn,
+        won: live.winner === side,
+        lost,
+        pull: side === 0 ? (body.pullActive && body.pullValid ? body.pullStrength : 0) : live.phase === "enemy" ? 0.75 : 0,
+        aimAngle: body.aimAngle,
+        windup: live.windupProgress,
+        flightAge: live.flightAge,
+        hitAge: live.lastHitSide === side ? live.lastHitAge : 99,
+        hitZone: live.lastHitZone,
+        missAge: live.lastMissSide === side ? live.lastMissAge : 99,
+        dodgedAge: live.lastMissSide === 1 - side ? live.lastMissAge : 99,
+        incoming: !isTurn && live.shot.visible ? 1 - Math.min(1, Math.max(0, away - 250) / 700) : 0,
+        hp: body.hp,
+        speed: Math.abs(body.vx),
+        lift: body.lift,
+        time: t + side * 1.7,
+        hero: side === 0 ? playerHero : opponentHero,
+        enterAge: enterAges[side],
+        voice: live.voiceSide === side ? live.voice : 0,
+      });
+      const motion = motionRefs.current[side];
+      followMotion(motion, target, rate, dt);
 
-      // Javelin-style ("ભાલો") throw pose on BOTH sides!
-      // Positive pitch raises & draws the arm cleanly BACK behind the shoulder (never across the face).
-      const angleNorm = Math.max(0, Math.min(1, (body.aimAngle - 18) / 60));
-      const powerNorm = Math.max(0, Math.min(1, (body.aimPower - 20) / 80));
-      const liveStrength = body.pullActive && body.pullValid ? Math.max(0.25, body.pullStrength) : 0.4 + powerNorm * 0.6;
-
-      let targetArmPitch = 0;
-      let targetElbowBend = 0;
-      let targetChestTwist = 0;
-      let targetHeadTilt = 0;
-      let blendSpeed = 10;
-
-      if (isTurn && (live.phase === "aim" || live.phase === "enemy")) {
-        // Cocked back behind the shoulder, angled cleanly with the exact launch angle (18°..78°).
-        targetArmPitch = 0.85 + angleNorm * 0.95 + liveStrength * 0.35;
-        targetElbowBend = 0.25 + liveStrength * 0.25;
-        targetChestTwist = 0.16 + liveStrength * 0.2;
-        targetHeadTilt = -0.1 - angleNorm * 0.18;
-        blendSpeed = body.pullActive ? 14 : 10;
-      } else if (isTurn && live.phase === "windup") {
-        const u = live.windupProgress;
-        if (u < 0.4) {
-          const e = u / 0.4;
-          targetArmPitch = 1.6 + angleNorm * 0.5 + 0.35 * e;
-          targetElbowBend = 0.5;
-          targetChestTwist = 0.38;
-          targetHeadTilt = -0.15;
-        } else {
-          // Explosive forward javelin release whip over the shoulder!
-          const r = (u - 0.4) / 0.6;
-          const ease = r * r * (3 - 2 * r);
-          targetArmPitch = 2.05 - ease * 3.15;
-          targetElbowBend = 0.5 * (1 - ease);
-          targetChestTwist = 0.38 - ease * 0.82;
-          targetHeadTilt = -0.12 + ease * 0.14;
-        }
-        blendSpeed = 24;
-      } else if (isTurn && live.phase === "flight" && live.flightAge < 0.55) {
-        const settle = live.flightAge / 0.55;
-        targetArmPitch = -0.95 * (1 - settle);
-        targetChestTwist = -0.32 * (1 - settle);
-        blendSpeed = 9;
-      }
-
-      const smooth = 1 - Math.exp(-blendSpeed * dt);
-      const nextArm = armPoseRef.current[side] + (targetArmPitch - armPoseRef.current[side]) * smooth;
-      const nextElbow = elbowPoseRef.current[side] + (targetElbowBend - elbowPoseRef.current[side]) * smooth;
-      const nextChest = chestPoseRef.current[side] + (targetChestTwist - chestPoseRef.current[side]) * smooth;
-      armPoseRef.current[side] = nextArm;
-      elbowPoseRef.current[side] = nextElbow;
-      chestPoseRef.current[side] = nextChest;
-
-      group.rotation.set(0, 0, -((body.angle * Math.PI) / 180) + hitLean);
+      const s = CHARACTER_WORLD_HEIGHT / char.height;
+      const tall = 1 + motion.squash, wide = 1 - motion.squash * 0.7;
+      group.scale.set(s * wide, s * tall, s * wide);
+      // A fallen body rests on its back, so lift its axis by half the body's depth.
+      const slope = motion.fall > 0 ? Math.atan2(live.groundHeight(body.x) - live.groundHeight(body.x - facing * 260), 260) : 0;
+      group.position.set(body.x, -body.y + 6 + motion.hop + motion.fall * 40, 12 + motion.fall * 26);
+      // The camera often shows only one fighter; the other one need not be drawn.
+      group.visible = body.x > cam.x - 480 && body.x < cam.x + cam.width + 480;
+      group.rotation.set(0, 0, -((body.angle * Math.PI) / 180) + facing * motion.fall * (1.54 - slope));
       inner.position.y = -char.minY;
-      inner.rotation.set(0, baseYaw, 0);
+      inner.rotation.set(0, facing * (Math.PI / 2 - towardCamera + (motion.spin * Math.PI) / 180), 0);
 
-      if (shadow) {
-        shadow.position.set(0, 0.02, 0);
-        const fade = Math.max(0.25, 1 - body.lift * 0.008);
-        shadow.scale.set(1.2 * fade, 0.36 * fade, 1);
-      }
-
-      // Hide Gandhiji's static left-hand walking stick while he is holding/throwing it!
-      const staticStick = staticStickRefs.current[side];
-      if (staticStick) {
-        const stickThrown = isTurn && usesStick && (body.holdingCup || live.phase === "flight");
-        staticStick.visible = !stickThrown;
-      }
+      // The shadow stays on the ground while the body is in the air, and stretches under a fallen one.
+      const lying = Math.min(1, Math.max(0, motion.fall));
+      shade(body.x - facing * lying * 150, 88 + lying * 95, body.lift + motion.hop, 13);
 
       const nextClip = pickActionName(char.actions, side, live);
       const currentClip = activeClipsRef.current[side];
       if (nextClip && nextClip !== currentClip) {
-        const prev = char.actions[currentClip];
         const next = char.actions[nextClip];
         if (next) {
           next.reset().fadeIn(0.22).play();
-          prev?.fadeOut(0.22);
+          char.actions[currentClip]?.fadeOut(0.22);
           activeClipsRef.current[side] = nextClip;
         }
       }
-      char.mixer.update(dt);
+      // Stumble backward on the feet while the knockback slides the body.
+      stumble(char.actions.Walk, motion.walk);
 
-      const { upperArmR, forearmR, chest, head, handR } = char.bones;
-      if (upperArmR && Math.abs(nextArm) > 0.01) {
-        // Keep arm raised cleanly out to the side/back so it never clips through face or torso.
-        tmpEuler.set(nextArm, 0, 0.28 * Math.min(1, Math.abs(nextArm)));
-        tmpQuat.setFromEuler(tmpEuler);
-        upperArmR.quaternion.multiply(tmpQuat);
-      }
-      if (forearmR && Math.abs(nextElbow) > 0.01) {
-        tmpEuler.set(nextElbow, 0, 0);
-        tmpQuat.setFromEuler(tmpEuler);
-        forearmR.quaternion.multiply(tmpQuat);
-      }
-      if (chest && Math.abs(nextChest) > 0.01) {
-        tmpEuler.set(0, nextChest, 0);
-        tmpQuat.setFromEuler(tmpEuler);
-        chest.quaternion.multiply(tmpQuat);
-      }
-      if (head) {
-        const hitTilt = live.lastHitSide === side && live.lastHitAge < 0.55 ? -0.42 * hitSnap : 0;
-        const totalHeadTilt = targetHeadTilt + hitTilt;
-        if (Math.abs(totalHeadTilt) > 0.01) {
-          tmpEuler.set(totalHeadTilt, 0, 0);
-          tmpQuat.setFromEuler(tmpEuler);
-          head.quaternion.multiply(tmpQuat);
+      char.rig.animate(dt);
+      char.face.show(motion);
+      group.updateWorldMatrix(true, false);
+      gripPoint.set(body.gripX, -body.gripY, 12);
+      gameLayer.localToWorld(gripPoint);
+      // The arm nearest the camera throws, so the action is never hidden behind the body.
+      const throwSide = side === 0 ? "R" : "L";
+      const showsImpact = isTurn && live.phase === "impact" && live.impact.type !== "miss";
+      // The elder keeps the walking stick in his left hand, unless that is the hand he throws with.
+      setVisible(char.staticStick, throwSide === "R" && motion.fall < 0.05);
+      const leftArm = throwSide === "L" ? motion.throwWeight : motion.offWeight;
+      const inView = carried(motion.carry), carrying = inView > 0 && !body.holdingCup && !flying && !showsImpact && live.winner === null;
+      const leaning = throwSide === "R" && leftArm < 0.3 && motion.fall < 0.05;
+      char.rig.pose(motion, {
+        space: gameLayer,
+        body: group,
+        px: gameLayer.getWorldScale(palm).x,
+        facing,
+        throwSide,
+        grip: gripPoint,
+        holding: hero === "rival" && (body.holdingCup || carrying),
+        leaning: leaning && !!char.staticStick,
+      });
+
+      // Seeing stars while dizzy. A bonked head gets birds instead.
+      const stars = starRefs.current[side];
+      const seeing = live.dizzy[side];
+      if (stars && seeing && motion.fall < 0.4) {
+        for (let i = 0; i < STAR_COUNT; i++) {
+          const a = t * 4.5 + (i / STAR_COUNT) * Math.PI * 2;
+          placeInstance(stars, i, body.x + Math.cos(a) * 74 + facing * motion.lean * 3, -body.y + 338 - motion.crouch + Math.sin(a) * 20, 30 + Math.sin(a) * -34, 1, Math.sin(t * 6 + i) * 0.5);
         }
-      }
+        showInstances(stars, STAR_COUNT);
+      } else showInstances(stars, 0);
 
-      // Hold the character's Stick / Pen completely STILL (zero spinning or wobble).
-      if (isTurn && body.holdingCup && handR && gameLayer) {
-        const heldObj = usesStick ? heldStickRef.current : heldPenRef.current;
-        if (heldObj) {
-          group.updateWorldMatrix(true, true);
-          handR.getWorldPosition(handLocalPos);
-          gameLayer.worldToLocal(handLocalPos);
-          heldObj.position.copy(handLocalPos);
-          heldObj.position.y += 6;
-          // Fixed locked angle facing the opponent — never rotates wildly or spins!
-          heldObj.rotation.set(0, 0, side === 0 ? 0.35 : Math.PI - 0.35);
-          if (usesStick) showHeldStick = true;
-          else showHeldPen = true;
+      // Whatever was in the pockets flies out, bounces once and shrinks away.
+      const pockets = pocketRefs.current[side];
+      const spill = live.lastHitSide === side ? live.lastHitAge : 99;
+      if (pockets && spill < 1.7) {
+        const direction = -facing;
+        for (let i = 0; i < POCKET_COUNT; i++) {
+          const px = body.x + direction * (scatter(i, 0.618) * 460 - 170) * spill;
+          const floor = -live.groundHeight(px) + 14, up = 430 + scatter(i, 0.83) * 380;
+          const start = -body.y + 170 - floor;
+          const land = (up + Math.sqrt(up * up + 2 * 1500 * start)) / 1500;
+          const after = spill - land;
+          const py = after < 0 ? start + up * spill - 750 * spill * spill : Math.max(0, 260 * after - 750 * after * after);
+          placeInstance(pockets, i, px, floor + py, 40 + scatter(i, 0.41) * 30, Math.min(1, (1.7 - spill) * 4) * 1.15, spill * (4 + scatter(i, 0.7) * 7) * (i % 2 ? 1 : -1), spill * 3);
+        }
+        showInstances(pockets, POCKET_COUNT);
+      } else showInstances(pockets, 0);
+
+      if (prop) {
+        const juggling = live.winner === side && live.lastHitAge > JUGGLE_TIME && motion.carry > 0.3;
+        const giant = isTurn && live.special === "giant" ? giantScale : 1;
+        const boing = isTurn && live.special === "bouncy" ? 1 + 0.45 * Math.exp(-live.bounceAge * 9) : 1;
+        prop.scale.setScalar(propSize * giant * boing * (carrying ? inView : 1));
+        prop.visible = body.holdingCup || flying || showsImpact || juggling || carrying;
+        const held = heldPos.current[side];
+        const twirl = (motion.propSpin * Math.PI) / 180;
+        if (juggling) {
+          char.rig.palmPosition(throwSide, palm);
+          prop.position.copy(gameLayer.worldToLocal(palm));
+          prop.position.y += hold + motion.propToss;
+          prop.rotation.set(0, 0, twirl);
+        } else if (carrying) {
+          char.rig.palmPosition(throwSide, palm);
+          prop.position.copy(gameLayer.worldToLocal(palm));
+          prop.position.y += hold + motion.propToss;
+          prop.rotation.set(0, 0, facing * twirl);
+        } else if (body.holdingCup) {
+          char.rig.palmPosition(throwSide, palm);
+          held.copy(gameLayer.worldToLocal(palm));
+          prop.position.copy(held);
+          prop.position.y += hold * giant + motion.propToss;
+          prop.rotation.set(0, 0, twirl);
+          wasFlying.current = false;
+        } else if (flying) {
+          if (!wasFlying.current) {
+            wasFlying.current = true;
+            releaseOffset.current.set(held.x - body.gripX, held.y + body.gripY, held.z - 18);
+          }
+          const settle = Math.exp(-live.shot.age * 12);
+          prop.position.set(live.shot.x, -live.shot.y, 18).addScaledVector(releaseOffset.current, settle);
+          shade(live.shot.x, 46 * giant, -live.groundHeight(live.shot.x) + live.shot.y < 0 ? live.groundHeight(live.shot.x) - live.shot.y : 0, 14);
+          prop.rotation.set(0, 0, -facing * live.shot.age * 8);
+        } else if (showsImpact) {
+          const { x, y, vx, age, type } = live.impact;
+          if (type === "ground") {
+            // Hops along the ground and comes to rest on its side.
+            const bx = x + Math.sign(vx) * 70 * Math.min(age, 1);
+            const hop = Math.abs(Math.sin(age * 7.5)) * 95 * Math.exp(-age * 2.8);
+            prop.position.set(bx, -live.groundHeight(bx) + 30 * giant + hop, 18);
+            prop.rotation.set(0, 0, -facing * Math.PI * 1.5 * Math.min(age, 1));
+          } else {
+            // Bounce off the body and drop to the grass.
+            const px = x - Math.sign(vx) * 150 * Math.min(age, 0.9);
+            const floor = -live.groundHeight(px) + lie * giant;
+            const py = -y + 260 * age - 760 * age * age;
+            prop.position.set(px, Math.max(floor, py), 26);
+            const spin = facing * 9 * Math.min(age, 0.75);
+            prop.rotation.set(0, 0, py > floor ? spin : Math.round(spin / Math.PI) * Math.PI);
+          }
         }
       }
     }
 
-    if (heldStickRef.current) heldStickRef.current.visible = showHeldStick;
-    if (heldPenRef.current) heldPenRef.current.visible = showHeldPen;
+    showInstances(shadows, shadowCount);
 
-    // Show the active character's unique flying 3D projectile (Stick for Gandhiji, Pen for Trump).
-    const flyStick = flyingStickRef.current;
-    const flyPen = flyingPenRef.current;
-    const activeFly = activeUsesStick ? flyStick : flyPen;
-    const inactiveFly = activeUsesStick ? flyPen : flyStick;
-    if (inactiveFly) inactiveFly.visible = false;
-    if (activeFly) {
-      activeFly.visible = live.shot.visible;
-      if (live.shot.visible) {
-        activeFly.position.set(live.shot.x, -live.shot.y, 18);
-        // Locked straight flight orientation — zero spinning or wobbling in mid-air.
-        activeFly.rotation.set(0, 0, live.turn === 0 ? 0.2 : Math.PI - 0.2);
-      }
+    // The previous throw stays as a faint path while the player lines up the next one.
+    const ghost = live.phase === "aim" && live.lastPath.length > 1 ? live.lastPath : null;
+    if (ghostRef.current && ghost) for (let i = 0; i < GHOST_DOT_COUNT; i++) {
+      const pt = ghost[Math.round((i / (GHOST_DOT_COUNT - 1)) * (ghost.length - 1))];
+      placeInstance(ghostRef.current, i, pt[0], -pt[1], 13, 1);
     }
+    showInstances(ghostRef.current, ghost ? GHOST_DOT_COUNT : 0);
 
-    // Bright golden 3D aim guide dots.
+    // Bright golden aim guide; the dots run along the arc so its direction is clear.
     const guide = live.guide;
-    const guideLen = guide.length;
-    for (let i = 0; i < GUIDE_DOT_COUNT; i++) {
-      const dot = guideRefs.current[i];
-      if (!dot) continue;
-      if (guideLen > 0) {
-        const pt = guide[Math.floor((i / GUIDE_DOT_COUNT) * guideLen)];
-        dot.visible = true;
-        dot.position.set(pt[0], -pt[1], 16);
-        dot.scale.setScalar(1.05 - (i / GUIDE_DOT_COUNT) * 0.45);
-      } else if (dot.visible) {
-        dot.visible = false;
+    if (guideRef.current && guide.length > 1) for (let i = 0; i < GUIDE_DOT_COUNT; i++) {
+      const at = ((i + (t * 2.4) % 1) / GUIDE_DOT_COUNT) * (guide.length - 1);
+      const from = guide[Math.floor(at)], to = guide[Math.min(guide.length - 1, Math.floor(at) + 1)], u = at % 1;
+      placeInstance(guideRef.current, i, from[0] + (to[0] - from[0]) * u, -(from[1] + (to[1] - from[1]) * u), 16, 1.05 - (i / GUIDE_DOT_COUNT) * 0.45);
+    }
+    showInstances(guideRef.current, guide.length > 1 ? GUIDE_DOT_COUNT : 0);
+
+    // Trail, ring and sparks wear the colours of whoever threw.
+    const thrower = live.turn === 0 ? playerHero : opponentHero;
+    if (throwColors.current !== live.turn && trailRef.current && sparkRef.current) {
+      throwColors.current = live.turn;
+      for (const mesh of [trailRef.current, sparkRef.current]) {
+        for (let i = 0; i < mesh.instanceMatrix.count; i++) mesh.setColorAt(i, throwColor.set(THROW_COLORS[thrower][i % 2]));
+        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
       }
     }
-
-    // 3D projectile trail.
-    const trail = live.trail;
-    const trailLen = live.shot.visible ? trail.length : 0;
-    for (let i = 0; i < TRAIL_DOT_COUNT; i++) {
-      const dot = trailRefs.current[i];
-      if (!dot) continue;
-      if (trailLen > 0) {
-        const pt = trail[Math.floor((i / TRAIL_DOT_COUNT) * trailLen)];
-        dot.visible = true;
-        dot.position.set(pt[0], -pt[1], 15);
-      } else if (dot.visible) {
-        dot.visible = false;
-      }
+    const trail = live.shot.visible ? live.trail : [];
+    if (trailRef.current) for (let i = 0; i < TRAIL_DOT_COUNT && trail.length; i++) {
+      const pt = trail[Math.floor((i / TRAIL_DOT_COUNT) * trail.length)], u = i / TRAIL_DOT_COUNT;
+      // The chai swirls and the present glitters.
+      const curl = thrower === "chai" ? Math.sin(i * 1.1 - t * 22) * 15 : thrower === "santa" ? (scatter(i + Math.floor(t * 12), 0.618) - 0.5) * 48 : 0;
+      placeInstance(trailRef.current, i, pt[0], -pt[1] + curl, 15, (thrower === "rival" ? 0.95 : 1.15) * (0.35 + u * 0.95) * (live.special === "giant" ? 1.5 : 1));
     }
+    showInstances(trailRef.current, trail.length ? TRAIL_DOT_COUNT : 0);
 
-    // 3D impact burst ring + crisp flying sparks on hit.
-    const impact = impactRef.current;
+    // A ring that opens quickly and stars that fly off and fall.
+    const impact = impactRef.current, sparks = sparkRef.current, age = live.impact.age;
+    const landed = live.impact.active && live.impact.type === "fighter";
     if (impact) {
-      impact.visible = live.impact.active;
-      if (live.impact.active) {
-        const age = live.impact.age;
+      impact.visible = live.impact.active && age < 0.45;
+      if (impact.visible) {
+        const out = 1 - (1 - age / 0.45) ** 3;
         impact.position.set(live.impact.x, -live.impact.y, 22);
-        impact.scale.setScalar(0.55 + age * 4.2);
+        impact.scale.setScalar((landed ? 0.5 : 0.3) + out * (landed ? 2.3 : 1.1));
         const mat = impact.material as THREE.MeshBasicMaterial;
-        mat.opacity = Math.max(0, 0.92 - age * 2.1);
+        mat.color.set(THROW_COLORS[thrower][0]);
+        mat.opacity = 0.95 * (1 - age / 0.45);
       }
     }
-    for (let i = 0; i < 6; i++) {
-      const spark = sparkRefs.current[i];
-      if (!spark) continue;
-      spark.visible = live.impact.active && live.impact.age < 0.5;
-      if (spark.visible) {
-        const age = live.impact.age;
-        const a = (i / 6) * Math.PI * 2 + 0.3;
-        const dist = age * 360;
-        spark.position.set(live.impact.x + Math.cos(a) * dist, -live.impact.y + Math.sin(a) * dist - age * age * 260, 23);
-        const sc = Math.max(0.1, 1.2 - age * 2.2);
-        spark.scale.setScalar(sc);
+    if (sparks && live.impact.active && age < 0.6) {
+      const count = landed ? SPARK_COUNT : SPARK_COUNT / 2;
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * Math.PI * 2 + 0.3, reach = (landed ? 470 : 260) * (0.7 + scatter(i, 0.618) * 0.6) * (1 - Math.exp(-age * 4.5)) * 0.6;
+        placeInstance(sparks, i, live.impact.x + Math.cos(a) * reach, -live.impact.y + Math.sin(a) * reach - age * age * 420, 23, 1.25 * (1 - age / 0.6), a + age * 9);
       }
-    }
+      showInstances(sparks, count);
+    } else showInstances(sparks, 0);
   });
 
   return (
     <>
-      <color attach="background" args={[SKY_MID]} />
-      <fog attach="fog" args={[FOG_COLOR, 54, 130]} />
-      <mesh geometry={skyGeo}>
-        <meshBasicMaterial vertexColors side={THREE.BackSide} depthWrite={false} fog={false} />
-      </mesh>
-      <hemisphereLight args={["#ffdfcf", "#5a3d6b", 1.35]} />
-      <directionalLight position={[26, 34, 28]} intensity={1.35} color="#ffe7ba" />
+      <color attach="background" args={[theme.sky]} />
+      <hemisphereLight args={["#ffffff", theme.shade, 1.9]} />
+      <directionalLight position={[26, 34, 28]} intensity={1.5} color={theme.sun} />
 
-      {arenaRoot ? <primitive object={arenaRoot} /> : null}
+      {landmark ? (
+        <group position={[0, 0, landmarkDepth]}>
+          <primitive object={landmark} />
+        </group>
+      ) : null}
+      <mesh geometry={geos.sceneryGeo}>
+        <meshLambertMaterial vertexColors flatShading />
+      </mesh>
 
       <group ref={planeRef}>
         <group ref={gameLayerRef}>
-          <mesh geometry={terrainGeos.earthGeo}>
-            <meshLambertMaterial vertexColors flatShading />
+          <mesh geometry={geos.playGeo}>
+            {/* Unlit: the colours are already shaded to match the painting. */}
+            <meshBasicMaterial vertexColors side={THREE.DoubleSide} />
           </mesh>
-          <mesh geometry={terrainGeos.trimGeo}>
-            <meshBasicMaterial color="#e8b85a" />
-          </mesh>
-          <mesh geometry={terrainGeos.grassGeo}>
-            <meshLambertMaterial color="#67ad42" flatShading />
-          </mesh>
+          <primitive object={crowd.group} dispose={null} />
+          <instancedMesh ref={shadowRef} args={[geos.shadowGeo, undefined, SHADOW_COUNT]} frustumCulled={false}>
+            <meshBasicMaterial vertexColors transparent depthWrite={false} />
+          </instancedMesh>
 
-          {([0, 1] as const).map((side) => {
-            const char = chars[side];
-            return (
-              <group key={side} ref={(node) => { fighterRefs.current[side] = node; }}>
-                <mesh
-                  ref={(node) => { shadowRefs.current[side] = node; }}
-                  position={[0, 0.02, 0]}
-                  rotation={[-Math.PI / 2, 0, 0]}
-                  scale={[1.2, 0.36, 1]}
-                >
-                  <circleGeometry args={[0.42, 10]} />
-                  <meshBasicMaterial color="#2b1a2e" transparent opacity={0.38} depthWrite={false} />
-                </mesh>
-                <group ref={(node) => { modelOffsetsRef.current[side] = node; }}>
-                  {char ? <primitive object={char.root} /> : null}
-                </group>
-              </group>
-            );
-          })}
-
-          {/* Gandhiji's 3D Wooden Walking Stick (held & flying) */}
-          <group ref={heldStickRef} visible={false} scale={98}>
-            <StickMesh />
-          </group>
-          <group ref={flyingStickRef} visible={false} scale={112}>
-            <StickMesh />
-          </group>
-
-          {/* Donald Trump's 3D Gold-Clipped Executive Pen (held & flying) */}
-          <group ref={heldPenRef} visible={false} scale={92}>
-            <PenMesh />
-          </group>
-          <group ref={flyingPenRef} visible={false} scale={108}>
-            <PenMesh />
-          </group>
-
-          {/* Bright golden 3D Aim guide dots */}
-          {Array.from({ length: GUIDE_DOT_COUNT }, (_, i) => (
-            <mesh key={`g-${i}`} ref={(node) => { guideRefs.current[i] = node; }} visible={false}>
-              <sphereGeometry args={[12, 6, 6]} />
-              <meshBasicMaterial color={i % 2 === 0 ? "#ffe169" : "#fff7dc"} />
-            </mesh>
+          {/* The fighters themselves are placed here when they are ready. */}
+          {([0, 1] as const).map((side) => (
+            <group key={side} ref={(node) => { fighterRefs.current[side] = node; }}>
+              <group ref={(node) => { modelOffsetsRef.current[side] = node; }} />
+            </group>
           ))}
 
-          {/* 3D Trail dots */}
-          {Array.from({ length: TRAIL_DOT_COUNT }, (_, i) => (
-            <mesh key={`t-${i}`} ref={(node) => { trailRefs.current[i] = node; }} visible={false}>
-              <sphereGeometry args={[7, 5, 5]} />
-              <meshBasicMaterial color="#ffe2a4" transparent opacity={0.85} />
-            </mesh>
+          <group ref={flyerRef} visible={false}>
+            <mesh geometry={geos.balloonGeo} material={painted} position={[0, 52, 0]} />
+          </group>
+          <instancedMesh ref={birdRef} args={[geos.birdGeo, painted, BIRD_COUNT]} frustumCulled={false} />
+          <instancedMesh ref={puffRef} args={[undefined, undefined, PUFF_COUNT]} frustumCulled={false}>
+            <sphereGeometry args={[30, 9, 7]} />
+            <meshBasicMaterial color="#fff1d6" transparent opacity={0.72} depthWrite={false} />
+          </instancedMesh>
+          {([0, 1] as const).map((side) => (
+            <instancedMesh key={`pocket-${side}`} ref={(node) => { pocketRefs.current[side] = node; }} args={[side ? geos.pocketGeoB : geos.pocketGeoA, painted, POCKET_COUNT]} frustumCulled={false} />
+          ))}
+
+          {/* One object per fighter: in the hand, in flight, then resting where it landed. */}
+          {([0, 1] as const).map((side) => (
+            <group key={`prop-${side}`} ref={(node) => { propRefs.current[side] = node; }} visible={false}>
+              {chars[side] ? <PropMesh prop={chars[side].prop} /> : null}
+            </group>
+          ))}
+
+          <instancedMesh ref={ghostRef} args={[undefined, undefined, GHOST_DOT_COUNT]} frustumCulled={false}>
+            <sphereGeometry args={[6, 6, 5]} />
+            <meshBasicMaterial color="#ffffff" transparent opacity={0.4} depthWrite={false} />
+          </instancedMesh>
+          <instancedMesh ref={guideRef} args={[undefined, undefined, GUIDE_DOT_COUNT]} frustumCulled={false}>
+            <sphereGeometry args={[12, 8, 6]} />
+            <meshBasicMaterial />
+          </instancedMesh>
+          <instancedMesh ref={trailRef} args={[undefined, undefined, TRAIL_DOT_COUNT]} frustumCulled={false}>
+            <sphereGeometry args={[9, 6, 5]} />
+            <meshBasicMaterial transparent opacity={0.85} depthWrite={false} />
+          </instancedMesh>
+          <instancedMesh ref={driftRef} args={[undefined, undefined, DRIFT_COUNT]} frustumCulled={false}>
+            <circleGeometry args={[9, 5]} />
+            <meshBasicMaterial side={THREE.DoubleSide} />
+          </instancedMesh>
+          <instancedMesh ref={confettiRef} args={[undefined, undefined, CONFETTI_COUNT]} frustumCulled={false}>
+            <planeGeometry args={[18, 11]} />
+            <meshBasicMaterial side={THREE.DoubleSide} />
+          </instancedMesh>
+          {([0, 1] as const).map((side) => (
+            <instancedMesh key={`stars-${side}`} ref={(node) => { starRefs.current[side] = node; }} args={[geos.starGeo, undefined, STAR_COUNT]} frustumCulled={false}>
+              <meshBasicMaterial color="#ffe14d" side={THREE.DoubleSide} />
+            </instancedMesh>
           ))}
 
           {/* 3D Impact ring + hit sparks */}
           <mesh ref={impactRef} visible={false}>
-            <ringGeometry args={[36, 56, 14]} />
+            <ringGeometry args={[40, 56, 28]} />
             <meshBasicMaterial color="#ffdc8a" transparent opacity={0.9} side={THREE.DoubleSide} />
           </mesh>
-          {Array.from({ length: 6 }, (_, i) => (
-            <mesh key={`sp-${i}`} ref={(node) => { sparkRefs.current[i] = node; }} visible={false}>
-              <sphereGeometry args={[10, 5, 5]} />
-              <meshBasicMaterial color={i % 2 === 0 ? "#ffe169" : "#ff8c66"} />
-            </mesh>
-          ))}
+          <instancedMesh ref={sparkRef} args={[geos.starGeo, undefined, SPARK_COUNT]} frustumCulled={false}>
+            <meshBasicMaterial side={THREE.DoubleSide} />
+          </instancedMesh>
         </group>
       </group>
     </>
@@ -964,7 +863,10 @@ export const BattleScene3D = memo(function BattleScene3D({
   terrainPoints,
   playerHero,
   opponentHero,
+  arena,
+  outfit,
   fallbackSource,
+  still,
   onLoad,
   onError,
 }: {
@@ -972,7 +874,11 @@ export const BattleScene3D = memo(function BattleScene3D({
   terrainPoints: number[][];
   playerHero: HeroId;
   opponentHero: HeroId;
+  arena: ArenaId;
+  outfit: Look;
   fallbackSource: number;
+  /** Paused: the last picture stays and nothing is drawn. */
+  still: boolean;
   onLoad: () => void;
   onError: (message: string) => void;
 }) {
@@ -987,65 +893,35 @@ export const BattleScene3D = memo(function BattleScene3D({
     onError(message);
   };
 
-  if (fallback) {
-    return (
-      <View pointerEvents="none" style={styles.root}>
-        <Image
-          source={fallbackSource}
-          loading="eager"
-          accessible={false}
-          resizeMode="cover"
-          fadeDuration={0}
-          onLoad={onLoad}
-          onError={() => onLoad()}
-          style={styles.fill}
-        />
-      </View>
-    );
-  }
+  if (fallback) return <BattleSceneFallback sceneStateRef={sceneStateRef} terrainPoints={terrainPoints} playerHero={playerHero} opponentHero={opponentHero} source={fallbackSource} onLoad={onLoad} />;
 
   return (
     <View pointerEvents="none" style={styles.root}>
       <CanvasErrorBoundary
         onError={handleFail}
-        fallback={
-          <Image
-            source={fallbackSource}
-            loading="eager"
-            accessible={false}
-            resizeMode="cover"
-            fadeDuration={0}
-            onLoad={onLoad}
-            onError={() => onLoad()}
-            style={styles.fill}
-          />
-        }
+        fallback={null}
       >
-        <Canvas
-          style={styles.fill}
-          dpr={1}
-          shadows={false}
+        <GameCanvas
+          still={still}
           camera={{ position: [BASE_CAM_X, BASE_CAM_Y, BASE_CAM_Z], fov: CAM_FOV, near: 0.5, far: 180 }}
-          gl={{ antialias: false, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: false }}
-          onCreated={({ gl }) => {
-            gl.toneMapping = THREE.NoToneMapping;
-          }}
+          gl={{ antialias: true, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: false }}
         >
           <BattleSceneContent
             sceneStateRef={sceneStateRef}
             terrainPoints={terrainPoints}
             playerHero={playerHero}
             opponentHero={opponentHero}
+            arena={arena}
+            outfit={outfit}
             onReady={onLoad}
             onFail={handleFail}
           />
-        </Canvas>
+        </GameCanvas>
       </CanvasErrorBoundary>
     </View>
   );
 });
 
 const styles = StyleSheet.create({
-  root: { ...StyleSheet.absoluteFill, backgroundColor: SKY_MID },
-  fill: { width: "100%", height: "100%" },
+  root: { ...StyleSheet.absoluteFill, backgroundColor: "#8d74f5" },
 });

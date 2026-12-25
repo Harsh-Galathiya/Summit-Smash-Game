@@ -129,7 +129,7 @@ export function PopupViewport({ children, dimmed = false }: { children: ReactNod
 
 const s = StyleSheet.create({
   viewport: { flex: 1 },
-  dimmed: { backgroundColor: "#1d0f28bf" },
+  dimmed: { backgroundColor: "#1d0f28a0" },
   center: { flexGrow: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 14, paddingVertical: 6 },
   shell: { width: "100%", alignItems: "center" },
   illustratedFrame: { width: "100%", paddingTop: 38, paddingBottom: 20, gap: 9 },

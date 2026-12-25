@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { router, useFocusEffect } from "expo-router";
 import { Image } from "@/components/game/game-image";
-import { AppState, BackHandler, Modal, Pressable, StyleSheet, View } from "react-native";
+import { AppState, BackHandler, Modal, StyleSheet, View } from "react-native";
+import { Pressable } from "@/components/game/tap-pressable";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { PodiumText as Text } from "./podium-text";
 import { Badge, Screen } from "./podium-ui";
@@ -9,16 +10,21 @@ import { GamePopup, PopupAction, PopupActionRow, PopupFeatureCard, PopupStats, P
 import { BattleStage } from "./battle-stage";
 import { SaveStatus } from "./save-status";
 import { BattleHud } from "./battle-hud";
+import { SpecialPicker } from "./special-picker";
+import { specials, type SpecialId } from "@/game/podium/specials";
 import { BattlePlate } from "./battle-plate";
-import { battlePauseCrest } from "@/game/podium/battle-art";
+import { battleAvatars, battlePauseCrest } from "@/game/podium/battle-art";
 import { cartoonArt } from "@/game/podium/cartoon-art";
 import { SkinSurface } from "./skin-surface";
-import { finalArt } from "@/game/podium/final-art";
 import { useGameLayout } from "./use-game-layout";
 import { Battle } from "@/game/podium/battle";
 import { useProfile } from "@/game/podium/profile";
 import { battleReward } from "@/game/podium/progression";
-import { arenas, type HeroId } from "@/game/podium/catalog";
+import { arenas, heroName, rivalFor } from "@/game/podium/catalog";
+import { speak } from "@/game/podium/sound";
+import { matchAwards } from "@/game/podium/match-awards";
+import { AimCoach } from "./aim-coach";
+import { StarRow } from "./star-row";
 
 export default function BattleScreen() {
   const { storageReady } = useProfile();
@@ -31,8 +37,8 @@ export default function BattleScreen() {
 function PlayableBattle() {
   "use no memo";
   const { profile, finish, update } = useProfile();
-  const { width } = useGameLayout();
-  const [battle, setBattle] = useState(() => new Battle(profile.arena, profile.hero));
+  const { width, height } = useGameLayout();
+  const [battle, setBattle] = useState(() => new Battle(profile.arena, profile.hero, profile.difficulty, rivalFor(profile.hero, profile.wins)));
   const [stageVersion, setStageVersion] = useState(0);
   const [paused, setPaused] = useState(false);
   const result = battle.phase === 'ended';
@@ -74,34 +80,41 @@ function PlayableBattle() {
       flags.current.result = true;
       const won = battle.winner === 0;
       setReward(battleReward(won, latest.current.profile.streak));
-      latest.current.finish(won);
+      latest.current.finish(won, matchAwards(battle).coins);
     }
   }, [battle]);
   const restart = () => {
     flags.current = { paused: false, result: false };
     setPaused(false); setReward({ coins: 0, gems: 0 });
     setStageVersion(version => version + 1);
-    setBattle(new Battle(profile.arena, profile.hero));
+    setBattle(new Battle(profile.arena, profile.hero, profile.difficulty, rivalFor(profile.hero, profile.wins)));
   };
+  // Kept between draws, so the buttons are left alone while a pull changes the numbers.
+  const pickSpecial = useCallback((id: SpecialId) => { battle.pickSpecial(id); refresh(n => n + 1); }, [battle]);
+  const stepAngle = useCallback((way: number) => { battle.aim(battle.angle + way * 2, battle.power); }, [battle]);
+  const stepPower = useCallback((way: number) => { battle.aim(battle.angle, battle.power + way * 3); }, [battle]);
   const leave = () => { battle.setPaused(true); router.dismissTo("/"); };
-  const opponent: HeroId = profile.hero === "chai" ? "rival" : "chai";
+  const [player, opponent] = battle.heroes;
+  const awards = matchAwards(battle);
+  // The next rival is already known, because finishing the match has updated the win count.
+  const next = heroName(rivalFor(player, profile.wins));
+  // Three buttons in one row keep the whole result visible on short phones.
+  const short = height < 440;
+  // The announcer has the last word when the result opens.
+  useEffect(() => { if (result) speak(battle.winner === 0 ? "announcer-win" : "announcer-lose"); }, [result, battle]);
   const arena = arenas.find(a => a.id === profile.arena)!;
   const won = battle.winner === 0;
   const accuracy = battle.shots > 0 ? Math.round((battle.hits / battle.shots) * 100) : 0;
   const resultSubtitle = won
-    ? profile.streak >= 3
-      ? `Unstoppable · ${profile.streak} win streak!`
-      : profile.streak === 2
-        ? "2 wins in a row · 1 more for bonus diamonds!"
-        : `Victory in ${arena.name}!`
-    : "Good effort! Try aiming a little higher next round.";
+    ? `${awards.title}  Next rival: ${next}`
+    : `${awards.title}  ${awards.tip}`;
   return <View style={s.root}>
-    <BattleStage key={stageVersion} battle={battle} profile={profile} running={!paused && !result} onState={onState}
+    <BattleStage key={stageVersion} battle={battle} profile={profile} running={!paused && !result} paused={paused} onState={onState}
       onRetry={() => setStageVersion(version => version + 1)} onLeave={leave} />
     <SafeAreaView style={s.overlay} pointerEvents="box-none">
-      <BattleHud
+      {battle.started ? <BattleHud
         width={width}
-        player={profile.hero}
+        player={player}
         opponent={opponent}
         playerHp={battle.hp[0]}
         cpuHp={battle.hp[1]}
@@ -110,17 +123,39 @@ function PlayableBattle() {
         wind={battle.wind}
         feedback={battle.feedbackTime > 0 ? battle.feedback : ""}
         onPause={pause}
-      />
+      /> : null}
+      {battle.canAim() && battle.opponentOffscreen() ? (
+        <View pointerEvents="none" accessible accessibilityLabel={`Opponent is ${battle.opponentDistance()} metres to the right`} style={s.opponentMarker}>
+          <SkinSurface kind="panel-purple" corner={10} />
+          <Image source={battleAvatars[opponent]} accessible={false} resizeMode="contain" fadeDuration={0} style={s.opponentAvatar} />
+          <Text style={s.opponentDistance}>{battle.opponentDistance()} m ▶</Text>
+        </View>
+      ) : null}
+      {battle.started && battle.phase === "intro" ? (
+        <View pointerEvents="none" style={s.intro}>
+          <View style={s.versus}>
+            <SkinSurface kind="panel-purple" corner={14} />
+            <Text numberOfLines={1} style={s.versusName}>{heroName(player)}</Text>
+            <Text style={s.versusMark}>VS</Text>
+            <Text numberOfLines={1} style={s.versusName}>{heroName(opponent)}</Text>
+          </View>
+          <Text style={s.introHint}>Tap to skip</Text>
+        </View>
+      ) : null}
+      {battle.canAim() ? (
+        <SpecialPicker giant={battle.specials.giant} bouncy={battle.specials.bouncy} dizzy={battle.specials.dizzy} selected={battle.special} onPick={pickSpecial} />
+      ) : null}
+      {battle.canAim() && battle.shots === 0 && profile.battles === 0 && !battle.aimPull.active ? <AimCoach /> : null}
       <View pointerEvents="box-none" style={s.bottom}>
         {battle.canAim() ? <>
-          {battle.shots === 0 ? <View pointerEvents="none" style={s.hint}>
+          {battle.shots === 0 || battle.special ? <View pointerEvents="none" style={s.hint}>
             <BattlePlate kind="turn" />
-            <Text style={s.hintText}>Pull back to aim. Release to throw.</Text>
+            <Text style={s.hintText}>{battle.special ? specials.find(({ id }) => id === battle.special)!.detail : "Pull back to aim. Release to throw."}</Text>
           </View> : null}
           <View pointerEvents="box-none" style={s.controls}>
-            <Adjust label="Angle" value={`${battle.angle}°`} onLess={() => battle.aim(battle.angle - 2, battle.power)} onMore={() => battle.aim(battle.angle + 2, battle.power)} />
-            <Adjust label="Power" value={`${battle.power}%`} onLess={() => battle.aim(battle.angle, battle.power - 3)} onMore={() => battle.aim(battle.angle, battle.power + 3)} />
-            <Pressable accessibilityRole="button" onPress={() => battle.fire()}
+            <Adjust label="Angle" value={`${battle.angle}°`} onStep={stepAngle} />
+            <Adjust label="Power" value={`${battle.power}%`} onStep={stepPower} />
+            <Pressable sound={null} accessibilityRole="button" onPress={() => battle.fire()}
               style={({ pressed }) => [s.throwButton, pressed && s.pressed]}>
               <BattlePlate kind="throw" />
               <Text style={s.throwText}>Throw</Text>
@@ -136,25 +171,31 @@ function PlayableBattle() {
             title={result ? won ? "Victory!" : "Match lost" : "Paused"}
             subtitle={result ? resultSubtitle : undefined}
             maxWidth={result ? 540 : 480}
-            crest={<Image source={result ? finalArt[won ? "result-victory" : "result-good-game"] : battlePauseCrest} accessible={false} resizeMode="contain" style={s.popupCrest} />}
-            actions={
+            crest={<Image source={result ? cartoonArt[won ? "trophy" : "icon-battle"] : battlePauseCrest} accessible={false} resizeMode="contain" style={s.popupCrest} />}
+            actions={result && short ? (
+              <PopupActionRow>
+                <PopupAction style={popupRowAction} icon="replay" onPress={restart}>{won ? "Next rival" : "Rematch"}</PopupAction>
+                <PopupAction secondary style={popupRowAction} icon="arenas" onPress={() => router.replace("/arenas")}>Arena</PopupAction>
+                <PopupAction secondary style={popupRowAction} icon="home" onPress={leave}>Home</PopupAction>
+              </PopupActionRow>
+            ) : (
               <>
-                <PopupAction icon={result ? "replay" : undefined} onPress={result ? restart : resume}>{result ? "Play again" : "Resume"}</PopupAction>
+                <PopupAction icon={result ? "replay" : undefined} onPress={result ? restart : resume}>{result ? won ? "Next rival" : "Rematch" : "Resume"}</PopupAction>
                 <PopupActionRow>
                   <PopupAction secondary style={popupRowAction} icon={result ? "arenas" : "replay"} onPress={result ? () => router.replace("/arenas") : restart}>{result ? "Change arena" : "Restart"}</PopupAction>
                   <PopupAction secondary style={popupRowAction} icon="home" onPress={leave}>Home</PopupAction>
                 </PopupActionRow>
               </>
-            }
+            )}
           >
             {result ? (
               <>
                 <PopupFeatureCard style={s.rewardCard}>
-                  <Text style={s.rewardHeading}>{won ? "Loot earned" : "Consolation bonus"}</Text>
+                  {won ? <StarRow stars={awards.stars} /> : <Text style={s.rewardHeading}>Consolation bonus</Text>}
                   <View style={s.rewardLine}>
                     <View style={s.rewardPill}>
                       <Badge kind="coin" size={24} />
-                      <Text style={s.reward}>+{reward.coins} coins</Text>
+                      <Text style={s.reward}>+{reward.coins + awards.coins} coins</Text>
                     </View>
                     {reward.gems > 0 ? (
                       <View style={s.rewardPill}>
@@ -163,8 +204,11 @@ function PlayableBattle() {
                       </View>
                     ) : null}
                   </View>
-                  {won && reward.gems === 0 ? (
-                    <Text style={s.streakHint}>Reach a 3-win streak to earn bonus diamonds!</Text>
+                  {awards.bonuses.length ? (
+                    <Text style={s.bonusLine}>{awards.bonuses.map(({ label, coins }) => `${label} +${coins}`).join("  ·  ")}</Text>
+                  ) : null}
+                  {won && reward.gems === 0 && (height >= 380 || !awards.bonuses.length || profile.streak === 2) ? (
+                    <Text style={s.streakHint}>{profile.streak === 2 ? "2 wins in a row · 1 more for bonus diamonds!" : "Reach a 3-win streak to earn bonus diamonds!"}</Text>
                   ) : null}
                 </PopupFeatureCard>
                 <SaveStatus />
@@ -178,7 +222,7 @@ function PlayableBattle() {
                       <Image source={cartoonArt["icon-arenas"]} accessible={false} resizeMode="contain" style={s.pauseArenaIcon} />
                       <Text numberOfLines={1} style={s.pauseArenaName}>{arena.name}</Text>
                     </View>
-                    <Text style={s.pauseTurn}>Turn {battle.turnNumber + 1}</Text>
+                    <Text style={s.pauseTurn}>Turn {battle.turnNumber}</Text>
                   </View>
                   <View style={s.pauseBars}>
                     <View style={s.pauseBarCol}>
@@ -208,15 +252,15 @@ function PlayableBattle() {
                   </View>
                 </PopupFeatureCard>
                 <View style={s.pauseToggles}>
-                  <Pressable accessibilityRole="switch" accessibilityState={{ checked: profile.shake }} onPress={() => update({ shake: !profile.shake })} style={s.pauseToggle}>
+                  <Pressable accessibilityRole="switch" accessibilityState={{ checked: profile.sound }} onPress={() => update({ sound: !profile.sound })} style={s.pauseToggle}>
                     <SkinSurface kind="panel-cream" corner={10} />
-                    <Text style={s.pauseToggleLabel}>Shake</Text>
-                    <Image source={cartoonArt[profile.shake ? "toggle-on" : "toggle-off"]} accessible={false} resizeMode="contain" style={s.pauseToggleImg} />
+                    <Text style={s.pauseToggleLabel}>Sounds</Text>
+                    <Image source={cartoonArt[profile.sound ? "toggle-on" : "toggle-off"]} accessible={false} resizeMode="contain" style={s.pauseToggleImg} />
                   </Pressable>
-                  <Pressable accessibilityRole="switch" accessibilityState={{ checked: profile.vibration }} onPress={() => update({ vibration: !profile.vibration })} style={s.pauseToggle}>
+                  <Pressable accessibilityRole="switch" accessibilityState={{ checked: profile.music }} onPress={() => update({ music: !profile.music })} style={s.pauseToggle}>
                     <SkinSurface kind="panel-cream" corner={10} />
-                    <Text style={s.pauseToggleLabel}>Vibrate</Text>
-                    <Image source={cartoonArt[profile.vibration ? "toggle-on" : "toggle-off"]} accessible={false} resizeMode="contain" style={s.pauseToggleImg} />
+                    <Text style={s.pauseToggleLabel}>Music</Text>
+                    <Image source={cartoonArt[profile.music ? "toggle-on" : "toggle-off"]} accessible={false} resizeMode="contain" style={s.pauseToggleImg} />
                   </Pressable>
                 </View>
               </>
@@ -227,21 +271,29 @@ function PlayableBattle() {
     ) : null}
   </View>;
 }
-function Adjust({ label, value, onLess, onMore }: { label: string; value: string; onLess: () => void; onMore: () => void }) {
+const Adjust = memo(function Adjust({ label, value, onStep }: { label: string; value: string; onStep: (way: number) => void }) {
   return <View style={s.adjust}>
     <BattlePlate kind="adjust" />
-    <Pressable accessibilityRole="button" accessibilityLabel={`Decrease ${label}`} onPress={onLess}
+    <Pressable accessibilityRole="button" accessibilityLabel={`Decrease ${label}`} onPress={() => onStep(-1)}
       style={({ pressed }) => [s.adjustButton, pressed && s.pressed]}><Text style={s.symbol}>−</Text></Pressable>
     <View style={s.readout}>
       <Text style={s.adjustLabel}>{label}</Text>
       <Text style={s.value}>{value}</Text>
     </View>
-    <Pressable accessibilityRole="button" accessibilityLabel={`Increase ${label}`} onPress={onMore}
+    <Pressable accessibilityRole="button" accessibilityLabel={`Increase ${label}`} onPress={() => onStep(1)}
       style={({ pressed }) => [s.adjustButton, pressed && s.pressed]}><Text style={s.symbol}>+</Text></Pressable>
   </View>;
-}
+});
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: "#302039" }, overlay: { ...StyleSheet.absoluteFill, justifyContent: "space-between" },
+  opponentMarker: { position: "absolute", right: 12, top: "42%", flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 10, paddingVertical: 6 },
+  opponentAvatar: { width: 26, height: 26 },
+  opponentDistance: { color: "#ffdb87", fontSize: 13, fontWeight: "900", fontVariant: ["tabular-nums"] },
+  intro: { position: "absolute", bottom: 12, left: 0, right: 0, alignItems: "center", gap: 7 },
+  versus: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 20, paddingVertical: 8, maxWidth: "94%" },
+  versusName: { flexShrink: 1, color: "#fff0d2", fontSize: 18, fontWeight: "900" },
+  versusMark: { color: "#ffd23f", fontSize: 24, lineHeight: 28, fontWeight: "900" },
+  introHint: { overflow: "hidden", paddingHorizontal: 14, paddingVertical: 5, borderRadius: 12, backgroundColor: "#2e1c3ecc", color: "#fff0d2", fontSize: 13, fontWeight: "800" },
   bottom: { paddingHorizontal: 6, paddingBottom: 8, alignItems: "center", gap: 5 },
   hint: { paddingHorizontal: 20, paddingTop: 5, paddingBottom: 7, maxWidth: "100%" },
   hintText: { color: "#fff0d2", fontSize: 12, fontWeight: "800", textAlign: "center" },
@@ -261,6 +313,7 @@ const s = StyleSheet.create({
   rewardLine: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: 14 },
   rewardPill: { flexDirection: "row", alignItems: "center", gap: 5 },
   reward: { fontSize: 19, fontWeight: "900", color: "#ffdb87", fontVariant: ["tabular-nums"] },
+  bonusLine: { color: "#b7efb2", fontSize: 12, fontWeight: "900", textAlign: "center" },
   streakHint: { color: "#dfc8dc", fontSize: 11, fontWeight: "700", textAlign: "center" },
   pauseStatus: { gap: 8, paddingVertical: 10 },
   pauseTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },

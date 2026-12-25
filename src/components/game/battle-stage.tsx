@@ -1,39 +1,25 @@
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
+import { lookOf } from "@/game/podium/profile-data";
 import { scheduleOnRN } from "react-native-worklets";
 import { memo, useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { StyleSheet, Vibration, View } from "react-native";
 import Animated, { useAnimatedStyle, useDerivedValue, useSharedValue, type SharedValue } from "react-native-reanimated";
 import { type Battle, impactFeedbackDuration } from "@/game/podium/battle";
-import { arenas, type HeroId } from "@/game/podium/catalog";
+import { arenas } from "@/game/podium/catalog";
 import { battleBackdrops } from "@/game/podium/battle-art";
-import { terrainRules, type Camera, type RigPose } from "@/game/podium/rules";
+import { playSound, prepareBattleSounds, setMusic, speak } from "@/game/podium/sound";
+import { watchSounds } from "@/game/podium/sound-cues";
+import { mouthAt } from "@/game/podium/voice-mouths";
+import type { VoiceName } from "@/game/podium/voice-files";
+import { terrainRules } from "@/game/podium/rules";
 import { rotationDegrees } from "@/game/podium/rotation";
 import type { Profile } from "@/game/podium/profile";
-import { BattleScene3D, createInitialBattleScene3DState } from "./battle-scene-3d";
+import { BattleScene3D, createInitialBattleScene3DState, type Character3DSnapshot } from "./battle-scene-3d";
 import { PodiumText as Text } from "./podium-text";
 import { GamePopup, PopupAction, PopupActionRow, popupRowAction } from "./game-popup";
-import { SkinSurface } from "./skin-surface";
+import { MatchLoading } from "./match-loading";
+import { BattleComics, type BattleComicsHandle } from "./battle-comics";
 import { allBattleArtwork, artworkLoadReducer, initialArtworkLoad } from "@/game/podium/artwork-loading";
-
-export type BodyFrame = {
-  x: number;
-  y: number;
-  angle: number;
-  vx: number;
-  vy: number;
-  lift: number;
-  spin: number;
-  pose: RigPose;
-  holdingCup: boolean;
-};
-
-export type BattleFrame = {
-  camera: Camera;
-  scale: number;
-  shake: number;
-  bodies: BodyFrame[];
-  shot: { x: number; y: number; rotation: number; visible: boolean };
-};
 
 type PullVisual = {
   x: number;
@@ -50,23 +36,31 @@ type PullVisual = {
 
 const emptyPull: PullVisual = { x: 0, y: 0, dx: 0, dy: 0, rawDx: 0, rawDy: 0, valid: false, angle: 44, power: 20, active: false };
 
-const bodySnapshots = (battle: Battle) =>
-  battle.bodies.map((b, i) => ({
-    x: b.x,
-    y: battle.feet(i),
-    angle: b.angle,
-    vx: b.vx,
-    vy: b.vy,
-    lift: b.lift,
-    spin: b.spin,
-    pose: battle.pose(i),
-    holdingCup: battle.holdingCup(i),
-  }));
+/** Copies one fighter into the drawn scene. The same objects are reused, so a match makes no garbage to clean up. */
+function showBody(out: Character3DSnapshot, battle: Battle, side: 0 | 1) {
+  const body = battle.bodies[side], mine = side === 0, pulling = mine && battle.turn === 0;
+  const grip = battle.origin(side);
+  out.x = body.x;
+  out.y = battle.feet(side);
+  out.angle = body.angle;
+  out.lift = body.lift;
+  out.pullActive = pulling && battle.aimPull.active;
+  out.pullValid = pulling && battle.aimPull.valid;
+  out.pullStrength = pulling ? battle.aimPull.strength : 0;
+  out.aimAngle = mine ? battle.angle : battle.enemyAimAngle;
+  out.aimPower = mine ? battle.power : battle.enemyAimPower;
+  out.holdingCup = battle.holdingCup(side);
+  out.vx = body.vx;
+  out.hp = battle.hp[side];
+  out.gripX = grip[0];
+  out.gripY = grip[1];
+}
 
 export const BattleStage = memo(function BattleStage({
   battle,
   profile,
   running,
+  paused,
   onState,
   onRetry,
   onLeave,
@@ -74,6 +68,7 @@ export const BattleStage = memo(function BattleStage({
   battle: Battle;
   profile: Profile;
   running: boolean;
+  paused: boolean;
   onState: () => void;
   onRetry: () => void;
   onLeave: () => void;
@@ -87,29 +82,41 @@ export const BattleStage = memo(function BattleStage({
     angle: 44,
     power: 20,
   });
-  const ready = artwork.loaded === allBattleArtwork && size.width > 0 && size.height > 0;
+  const [introduced, setIntroduced] = useState(false);
+  const loaded = artwork.loaded === allBattleArtwork && size.width > 0 && size.height > 0;
+  // Fast phones still see who is fighting whom.
+  const ready = loaded && introduced;
+  useEffect(() => {
+    const timer = setTimeout(() => setIntroduced(true), 1300);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
-    if (ready || artwork.issue) return;
+    if (loaded || artwork.issue) return;
     const timeout = setTimeout(() => dispatchArtwork({ type: "timeout" }), 25_000);
     return () => clearTimeout(timeout);
-  }, [ready, artwork.issue]);
+  }, [loaded, artwork.issue]);
 
   const aspect = size.width / Math.max(1, size.height);
   const sling = useMemo(() => new terrainRules.SlingAim(), []);
   const arena = arenas.find((a) => a.id === profile.arena)!;
-  const opponent: HeroId = profile.hero === "chai" ? "rival" : "chai";
+  const [player, opponent] = battle.heroes;
   const pull = useSharedValue<PullVisual>(emptyPull);
   const aiming = useSharedValue(false);
   const lastAimUpdate = useSharedValue(0);
   const lastGuideKeyRef = useRef("");
+  const comic = useRef<BattleComicsHandle>(null);
+  /** Survives a pause, so nothing is heard twice on resume. */
+  const soundsRef = useRef<{ battle: Battle; hear: ReturnType<typeof watchSounds> } | null>(null);
+  const voiceRef = useRef<{ side: number; line: VoiceName | null; age: number }>({ side: 0, line: null, age: 0 });
+  useEffect(prepareBattleSounds, []);
   const lastReadoutKeyRef = useRef("");
   const scene3DRef = useRef(
     createInitialBattleScene3DState(battle.camera.snapshot(16 / 9), (x) => battle.terrain.height(x)),
   );
-  // Slightly shorter, more ergonomic pull radius so a natural thumb drag reaches full power smoothly.
-  const radius = Math.min(165, Math.max(95, size.height * 0.36));
+  const radius = terrainRules.pullRadius(size.height);
 
+  const skipIntro = useCallback(() => battle.skipIntro(), [battle]);
   const beginAim = useCallback(
     (x: number, y: number) => {
       if (!battle.canAim()) return;
@@ -177,7 +184,10 @@ export const BattleStage = memo(function BattleStage({
     maxPointers: 1,
     onBegin: ({ x, y }) => {
       "worklet";
-      if (!aiming.value) return;
+      if (!aiming.value) {
+        scheduleOnRN(skipIntro);
+        return;
+      }
       pull.value = { x, y, dx: 0, dy: 0, rawDx: 0, rawDy: 0, valid: false, angle: 44, power: 20, active: true };
       lastAimUpdate.value = 0;
       scheduleOnRN(beginAim, x, y);
@@ -232,6 +242,9 @@ export const BattleStage = memo(function BattleStage({
     }
     battle.prepareViewport(aspect);
     let canAim = false;
+    const listen = soundsRef.current?.battle === battle ? soundsRef.current : { battle, hear: watchSounds(battle) };
+    soundsRef.current = listen;
+    if (battle.winner === null) setMusic("battle");
     let request = 0;
     let previous = 0;
     let nextFrame = 0;
@@ -248,9 +261,11 @@ export const BattleStage = memo(function BattleStage({
         return;
       }
       nextFrame = Math.max(nextFrame + 1000 / 60, now + 1000 / 120);
-      const dt = previous ? (now - previous) / 1000 : 0;
+      const elapsed = previous ? (now - previous) / 1000 : 0;
       previous = now;
-      const camera = battle.step(dt, aspect, !!sling.start);
+      // The match-winning hit plays in slow motion.
+      const dt = battle.winner !== null && battle.phase === "impact" && battle.lastHitAge < 0.35 ? elapsed * 0.35 : elapsed;
+      const camera = battle.step(dt, aspect);
       const nextCanAim = battle.canAim();
       if (nextCanAim !== canAim) {
         aiming.set(nextCanAim);
@@ -273,10 +288,22 @@ export const BattleStage = memo(function BattleStage({
       );
       if (impactVersion !== battle.impactVersion) {
         impactVersion = battle.impactVersion;
-        if (profile.vibration && battle.feedback.includes("HIT")) Vibration.vibrate(35);
+        if (profile.vibration && /HIT|HEADSHOT/.test(battle.feedback)) Vibration.vibrate(35);
       }
-      const bodies = bodySnapshots(battle);
-      const s3d = scene3DRef.current;
+      const { cues, line } = listen.hear();
+      for (const { sound, ...options } of cues) playSound(sound, options);
+      if (line) {
+        speak(line);
+        // The panda speaks too, but only fighters have a mouth that moves.
+        if (line === battle.speech?.voice) voiceRef.current = { side: battle.speech.side, line, age: 0 };
+      }
+      // The band stops for the result jingle.
+      if (battle.winner !== null) setMusic(null);
+      const s3d = scene3DRef.current, voice = voiceRef.current;
+      voice.age += Math.min(0.1, elapsed);
+      s3d.voiceSide = voice.side;
+      s3d.voice = mouthAt(voice.line, voice.age);
+      s3d.speaking = battle.speechTime > 0;
       s3d.camera = camera;
       s3d.shake = shake;
       s3d.phase = battle.phase;
@@ -286,55 +313,47 @@ export const BattleStage = memo(function BattleStage({
       s3d.winner = battle.winner;
       s3d.lastHitSide = battle.lastHitSide;
       s3d.lastHitAge = battle.lastHitAge;
-      s3d.bodies[0] = {
-        x: bodies[0].x,
-        y: bodies[0].y,
-        groundY: battle.terrain.height(bodies[0].x),
-        angle: bodies[0].angle,
-        lift: bodies[0].lift,
-        pullActive: battle.aimPull.active && battle.turn === 0,
-        pullValid: battle.aimPull.valid && battle.turn === 0,
-        pullStrength: battle.turn === 0 ? battle.aimPull.strength : 0,
-        aimAngle: battle.angle,
-        aimPower: battle.power,
-        holdingCup: bodies[0].holdingCup,
-      };
-      s3d.bodies[1] = {
-        x: bodies[1].x,
-        y: bodies[1].y,
-        groundY: battle.terrain.height(bodies[1].x),
-        angle: bodies[1].angle,
-        lift: bodies[1].lift,
-        pullActive: false,
-        pullValid: false,
-        pullStrength: 0,
-        aimAngle: battle.enemyAimAngle,
-        aimPower: battle.enemyAimPower,
-        holdingCup: bodies[1].holdingCup,
-      };
-      s3d.shot = {
-        x: battle.shot?.x ?? 0,
-        y: battle.shot?.y ?? 0,
-        groundY: battle.shot ? battle.terrain.height(battle.shot.x) : 755,
-        age: battle.shot?.age ?? 0,
-        visible: !!battle.shot,
-      };
+      s3d.lastHitZone = battle.lastHitZone;
+      s3d.lastMissSide = battle.lastMissSide;
+      s3d.lastMissAge = battle.lastMissAge;
+      s3d.lastPath = battle.lastPath;
+      s3d.special = battle.activeSpecial();
+      s3d.bounceAge = battle.bounceAge;
+      s3d.dizzy[0] = battle.dizzy[0];
+      s3d.dizzy[1] = battle.dizzy[1];
+      s3d.wind = battle.wind;
+      s3d.startled = battle.startled;
+      s3d.introLeft = battle.phase === "intro" ? battle.clock : -99;
+      showBody(s3d.bodies[0], battle, 0);
+      showBody(s3d.bodies[1], battle, 1);
+      const { shot } = battle;
+      s3d.shot.visible = !!shot;
+      if (shot) {
+        s3d.shot.x = shot.x;
+        s3d.shot.y = shot.y;
+        s3d.shot.vx = shot.vx;
+        s3d.shot.vy = shot.vy;
+        s3d.shot.age = shot.age;
+      }
 
-      const guideActive = !!(sling.start && sling.value.valid && battle.canAim());
-      const guideKey = guideActive ? `${battle.angle}/${battle.power}/${battle.wind}` : "";
+      // Also shown for the Angle and Power buttons; hidden only while a pull is being cancelled.
+      const guideActive = battle.canAim() && (!sling.start || sling.value.valid);
+      const guideKey = guideActive ? `${battle.angle}/${battle.power}/${battle.wind}/${battle.special}` : "";
       if (guideKey !== lastGuideKeyRef.current) {
         s3d.guide = guideActive ? battle.guide() : [];
         lastGuideKeyRef.current = guideKey;
       }
 
       s3d.trail = battle.shot ? battle.trail : [];
-      s3d.impact = {
-        x: battle.impact?.x ?? 0,
-        y: battle.impact?.y ?? 0,
-        groundY: battle.impact ? battle.terrain.height(battle.impact.x) : 755,
-        age: impactAge,
-        active: impact,
-      };
+      s3d.impact.active = impact;
+      s3d.impact.age = impactAge;
+      if (battle.impact) {
+        s3d.impact.x = battle.impact.x;
+        s3d.impact.y = battle.impact.y;
+        s3d.impact.type = battle.impact.type;
+      } else s3d.impact.type = "miss";
+      s3d.impact.vx = battle.impactVelocity[0];
+      s3d.impact.vy = battle.impactVelocity[1];
 
       const semantic = [
         battle.phase,
@@ -343,8 +362,11 @@ export const BattleStage = memo(function BattleStage({
         ...battle.hp,
         battle.wind,
         battle.feedbackTime > 0 ? battle.feedback : "",
+        battle.opponentOffscreen(),
+        battle.special,
       ].join("|");
       const aim = `${battle.angle}/${battle.power}`;
+      comic.current?.follow(battle, camera, scale);
       if (semantic !== semanticKey || (aim !== aimHud && now - lastHud >= 60)) {
         semanticKey = semantic;
         aimHud = aim;
@@ -386,18 +408,21 @@ export const BattleStage = memo(function BattleStage({
         <BattleScene3D
           sceneStateRef={scene3DRef}
           terrainPoints={battle.terrain.points}
-          playerHero={profile.hero}
+          playerHero={player}
           opponentHero={opponent}
+          arena={arena.id}
+          outfit={lookOf(profile.hero, profile)}
           fallbackSource={battleBackdrops[arena.id]}
+          still={ready && (paused || !running)}
           onLoad={onScene3DLoaded}
           onError={onScene3DFallbackError}
         />
         <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+          <BattleComics ref={comic} width={size.width} height={size.height} />
           <NativePullIndicator pull={pull} readout={dragReadout} />
         </View>
-        {!ready ? (
-          <View pointerEvents={artwork.issue ? "auto" : "none"} style={s.loading}>
-            {artwork.issue ? (
+        {ready ? null : artwork.issue ? (
+          <View style={s.loading}>
               <GamePopup
                 title={artwork.issue === "failed" ? "Loading failed" : "Slow connection"}
                 maxWidth={400}
@@ -416,16 +441,8 @@ export const BattleStage = memo(function BattleStage({
                   {artwork.issue === "failed" ? "Arena artwork could not load." : "Arena artwork is taking longer to load…"}
                 </Text>
               </GamePopup>
-            ) : (
-              <View style={s.loadingPill}>
-                <SkinSurface kind="panel-purple" corner={12} />
-                <Text accessibilityLiveRegion="polite" style={s.loadingText}>
-                  Preparing 3D arena…
-                </Text>
-              </View>
-            )}
           </View>
-        ) : null}
+        ) : <MatchLoading arena={arena.id} player={player} opponent={opponent} />}
       </View>
     </GestureDetector>
   );
@@ -520,7 +537,5 @@ const s = StyleSheet.create({
     paddingHorizontal: 16,
     backgroundColor: "#21132c99",
   },
-  loadingPill: { paddingHorizontal: 22, paddingVertical: 12 },
-  loadingText: { color: "#fff0d2", fontSize: 16, fontWeight: "900" },
   issueMessage: { color: "#482b40", fontSize: 14, lineHeight: 20, fontWeight: "800", textAlign: "center" },
 });

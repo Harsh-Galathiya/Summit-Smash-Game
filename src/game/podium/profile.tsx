@@ -22,7 +22,7 @@ type Store = {
   retryStorage(): void;
   update(patch: Partial<Profile>): void;
   claim(): void;
-  finish(won: boolean): void;
+  finish(won: boolean, bonusCoins?: number): void;
   equipOutfit(id: OutfitId): void;
   chooseHero(id: Profile["hero"]): void;
   buyCoins(id: (typeof coinPacks)[number]["id"]): void;
@@ -109,7 +109,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     setRewardDate(now);
     setProfile(current => claimDailyBonus(current, day));
   };
-  const finish = (won: boolean) => {
+  const finish = (won: boolean, bonusCoins = 0) => {
     if (!storageReady) return;
     setProfile((p) => {
       const reward = battleReward(won, p.streak);
@@ -118,7 +118,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
         battles: p.battles + 1,
         wins: p.wins + Number(won),
         streak: reward.streak,
-        coins: p.coins + reward.coins,
+        coins: p.coins + reward.coins + bonusCoins,
         gems: p.gems + reward.gems,
       };
     });

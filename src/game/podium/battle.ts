@@ -1,9 +1,31 @@
 import type { ArenaId, HeroId } from "./catalog";
-import { cupPosition } from "./fighter-rig";
-import { actorPoseTarget, type ActorPoseState, type PoseTarget } from "./actor-pose";
-import { model, physics, terrainRules, type AimSearch, type Hit, type RigPose, type Shot } from "./rules";
+import { throwOrigin } from "./throw-grip";
+import type { HitZone } from "./fighter-motion";
+import { banter, impactWord, type BanterEvent } from "./banter";
+import { bounceDamage, dizzyAim, dizzyDamage, giantDamage, maxBounces, type SpecialId } from "./specials";
+import type { VoiceName } from "./voice-files";
+import { spectatorCry, startledBy } from "./spectators";
+import { model, physics, terrainRules, type AimSearch, type Hit, type Shot } from "./rules";
 
 const impactHold = 0.8;
+/** A landed hit holds longer so the whole stagger is visible before the turn changes. */
+const hitHold = 1.25;
+const victoryHold = 4.4;
+export const introTime = 2.3;
+export const introTurnaround = 1.2;
+const headHeight = 262;
+const legHeight = 95;
+const headDamage = 34;
+const bodyDamage = 26;
+const comboDamage = 4;
+const comboLimit = 3;
+export type Difficulty = "easy" | "normal" | "hard";
+/** Computer aim error: full spread of angle (degrees) and power (%), and how fast it learns. */
+const aimError: Record<Difficulty, { angle: number; power: number; learn: number }> = {
+  easy: { angle: 24, power: 46, learn: 0.97 },
+  normal: { angle: 18, power: 34, learn: 0.93 },
+  hard: { angle: 10, power: 18, learn: 0.88 },
+};
 const computerAimHold = 0.36;
 const computerSearchGrace = 0.52;
 const computerWindup = 0.24;
@@ -12,12 +34,7 @@ export const impactFeedbackDuration = 2;
 export class Battle {
   terrain;
   bodies = [new model.ImpactBody(520), new model.ImpactBody(3080)];
-  /** Joint spring rigs: limbs follow the animated pose with momentum and react to knockback. */
-  rigs = [new model.JointRig(), new model.JointRig()];
-  /** Animation clock for breathing, waving and other looping pose targets. */
-  animTime = 0;
   aimPull = { active: false, valid: false, strength: 0 };
-  windupStart: PoseTarget | null = null;
   camera = new model.FollowCamera(3600, 1000);
   hp = [100, 100];
   turn = 0;
@@ -27,7 +44,7 @@ export class Battle {
   angle = 44;
   power = 72;
   wind = 0;
-  clock = 0.65;
+  clock = introTime;
   paused = false;
   shot: Shot | null = null;
   trail: number[][] = [];
@@ -48,14 +65,62 @@ export class Battle {
   flightAge = 0;
   lastHitSide: number | null = null;
   lastHitAge = 99;
+  lastHitZone: HitZone = "body";
+  lastMissSide: number | null = null;
+  lastMissAge = 99;
+  impactVelocity = [0, 0];
+  /** The player's previous throw, drawn faintly so the next one can be corrected. */
+  lastPath: number[][] = [];
+  /** Trick throws the player still has, and the one chosen for the next throw. */
+  specials: Record<SpecialId, boolean> = { giant: true, bouncy: true, dizzy: true };
+  special: SpecialId | null = null;
+  /** The trick used by the throw now in the air (either side). */
+  shotSpecial: SpecialId | null = null;
+  bounces = 0;
+  bounceAge = 99;
+  /** Fighters who will aim badly on their next turn. */
+  dizzy = [false, false];
+  speech: { side: number; text: string; voice: VoiceName; version: number } | null = null;
+  speechTime = 0;
+  /** Comic word for the last landed hit. */
+  comic: { text: string; damage: number; combo: number; x: number; y: number; version: number } | null = null;
+  /** The player's hits in a row. Each one after the first hits a little harder. */
+  combo = 0;
+  bestCombo = 0;
+  headshots = 0;
+  trickHits = 0;
+  startles = 0;
+  misses = { ridge: 0, short: 0, far: 0 };
+  /** Animal that the last throw landed next to, or -1. */
+  startled = -1;
+  private cpuGiant = true;
+  private path: number[][] = [];
+  /** False until the artwork has loaded and the first frame has run. */
+  started = false;
+  private enemyShots = 0;
+  private zoom = 0;
+  private viewAspect = 16 / 9;
   private accumulator = 0;
   private bodyAccumulator = 0;
   private aimSearch: AimSearch | null = null;
   readonly heroes: [HeroId, HeroId];
-  constructor(_arena: ArenaId, hero: HeroId = "chai") {
-    this.heroes = [hero, hero === "chai" ? "rival" : "chai"];
+  constructor(readonly arena: ArenaId, hero: HeroId = "chai", readonly difficulty: Difficulty = "normal", opponent: HeroId = hero === "chai" ? "rival" : "chai") {
+    this.heroes = [hero, opponent];
     // Elevated terrain profile matches the 3D terrain ridge between both fighters.
     this.terrain = terrainRules.create("global");
+  }
+  private say(side: number, event: BanterEvent) {
+    this.speech = { side, ...banter(this.heroes[side], event, this.turnNumber + side), version: (this.speech?.version ?? 0) + 1 };
+    this.speechTime = event === "win" || event === "lose" ? 3 : 1.7;
+  }
+  /** Choose a trick for the next throw, or put it back by choosing it again. */
+  pickSpecial(id: SpecialId) {
+    if (!this.canAim() || !this.specials[id]) return;
+    this.special = this.special === id ? null : id;
+  }
+  /** The trick that applies to the throw being aimed or flying. */
+  activeSpecial() {
+    return this.phase === "aim" ? this.special : this.phase === "enemy" ? null : this.shotSpecial;
   }
   setPaused(value: boolean) {
     this.paused = value;
@@ -65,6 +130,17 @@ export class Battle {
     this.camera.height = 900;
     this.camera.x = Math.max(0, this.bodies[0].x - aspect * 900 * .28);
     this.camera.y = this.feet(0) - 900 * .8;
+  }
+  /** Skip the opening look at the opponent. */
+  skipIntro() {
+    if (this.phase === "intro" && !this.paused) this.clock = Math.min(this.clock, 0.3);
+  }
+  opponentOffscreen() {
+    const view = this.camera.snapshot(this.viewAspect);
+    return this.bodies[1].x - 40 > view.x + view.width;
+  }
+  opponentDistance() {
+    return Math.round(Math.abs(this.bodies[1].x - this.bodies[0].x) / 40);
   }
   guide() {
     return physics.guide(this.origin(0), 1, this.angle, this.power, this.wind, this.terrain.height, this.target(1));
@@ -76,23 +152,20 @@ export class Battle {
     return this.terrain.height(this.bodies[side].x) - this.bodies[side].lift;
   }
   origin(side: number) {
-    const hero = this.heroes[side];
-    if (hero === "scout") return [this.bodies[side].x + (side ? -85 : 85), this.feet(side) - 220];
-    return cupPosition(hero, this.releasePose(side), side, this.bodies[side].x, this.feet(side), this.bodies[side].angle);
-  }
-  private releasePose(side: number) {
     const angle = this.phase === "windup" && this.turn === side ? this.shotAngle : side ? this.enemyAimAngle : this.angle;
-    return actorPoseTarget({ ...this.poseState(), phase: "flight", turn: side, flightAge: 0, shotAngle: angle, winner: null, lastHitSide: null }, { lift: 0 }, side);
+    return throwOrigin(angle, side, this.bodies[side].x, this.feet(side), this.bodies[side].angle);
   }
   holdingCup(side: number) {
     return this.turn === side && this.winner === null && (this.phase === "aim" || this.phase === "enemy" || this.phase === "windup");
   }
   target(side: number) {
+    // A giant object touches the body earlier, on every side.
+    const extra = side !== this.turn && this.activeSpecial() === "giant" ? 34 : 0;
     return {
       x: this.bodies[side].x,
       y: this.feet(side) - 168,
-      rx: 72,
-      ry: 163,
+      rx: 72 + extra,
+      ry: 163 + extra,
     };
   }
   /** The live slingshot drag, so the thrower's pose follows the finger before release. */
@@ -102,33 +175,6 @@ export class Battle {
       valid: active && valid,
       strength: active && Number.isFinite(strength) ? Math.max(0, Math.min(1, strength)) : 0,
     };
-  }
-  poseState(): ActorPoseState {
-    return {
-      phase: this.phase,
-      turn: this.turn,
-      clock: this.clock,
-      windupDuration: this.windupDuration,
-      flightAge: this.flightAge,
-      aimAngle: this.angle,
-      aimPower: this.power,
-      shotAngle: this.shotAngle,
-      shotPower: this.shotPower,
-      enemyAimAngle: this.enemyAimAngle,
-      enemyAimPower: this.enemyAimPower,
-      winner: this.winner,
-      lastHitSide: this.lastHitSide,
-      lastHitAge: this.lastHitAge,
-      time: this.animTime,
-      pullActive: this.aimPull.active,
-      pullValid: this.aimPull.valid,
-      pullStrength: this.aimPull.strength,
-      windupStart: this.windupStart,
-    };
-  }
-  /** Current spring-driven joint angles for one fighter. */
-  pose(side: number): RigPose {
-    return this.rigs[side].pose();
   }
   canAim() {
     return !this.paused && this.phase === "aim" && this.turn === 0;
@@ -164,7 +210,17 @@ export class Battle {
       this.shotAngle = Math.max(18, Math.min(78, angle));
       this.shotPower = Math.max(20, Math.min(100, power));
     }
-    this.windupStart = this.pose(this.turn);
+    if (this.turn === 0) {
+      this.shotSpecial = this.special;
+      if (this.special) this.specials[this.special] = false;
+      this.special = null;
+    } else {
+      // The computer saves one giant throw for when it is losing.
+      const comeback = this.cpuGiant && this.difficulty !== "easy" && this.hp[1] <= 48;
+      if (comeback) this.cpuGiant = false;
+      this.shotSpecial = comeback ? "giant" : null;
+    }
+    this.bounces = 0;
     this.setAimPull(false);
     this.phase = "windup";
     this.windupDuration = this.turn === 0 ? 0.38 : computerWindup;
@@ -178,7 +234,9 @@ export class Battle {
   }
   private collide(hit: Hit, shot: Shot) {
     const side = 1 - this.turn;
-    let damage = hit.type === "fighter" ? 26 : 0;
+    const height = this.feet(side) - hit.y;
+    const zone: HitZone = hit.type === "ground" ? "legs" : height > headHeight ? "head" : height < legHeight ? "legs" : "body";
+    let damage = hit.type === "fighter" ? (zone === "head" ? headDamage : bodyDamage) : 0;
     if (hit.type === "ground") {
       const distance = Math.hypot(
         hit.x - this.bodies[side].x,
@@ -186,30 +244,64 @@ export class Battle {
       );
       if (distance < 155) damage = Math.round(20 * (1 - distance / 200));
     }
+    if (damage && this.shotSpecial === "giant") damage += giantDamage;
+    if (damage && this.shotSpecial === "dizzy") damage = Math.min(damage, dizzyDamage);
+    if (damage) damage += this.bounces * bounceDamage;
+    if (this.turn === 0) {
+      this.combo = damage ? this.combo + 1 : 0;
+      this.bestCombo = Math.max(this.bestCombo, this.combo);
+      if (damage) {
+        damage += Math.min(comboLimit, this.combo - 1) * comboDamage;
+        this.headshots += Number(zone === "head");
+        this.trickHits += Number(this.shotSpecial !== null);
+      }
+    }
+    this.startled = damage || hit.type !== "ground" ? -1 : startledBy(hit.x);
     damage = Math.min(damage, this.hp[side]);
     this.hp[side] -= damage;
     this.impact = hit;
+    this.impactVelocity = [shot.vx, shot.vy];
     this.impactVersion++;
+    if (this.turn === 0) this.lastPath = [...this.path, [hit.x, hit.y]];
     this.shot = null;
     this.phase = "impact";
     this.clock = impactHold;
     this.feedbackTime = impactFeedbackDuration;
     if (damage) {
       this.bodies[side].impulse(shot.vx, damage);
-      this.rigs[side].hit(damage);
       this.lastHitSide = side;
       this.lastHitAge = 0;
-      this.feedback = `${hit.type === "fighter" ? "DIRECT HIT!" : "SPLASH HIT!"}  −${damage}`;
+      this.lastHitZone = zone;
+      this.clock = hitHold;
+      const word = impactWord(this.heroes[this.turn], zone, this.turnNumber);
+      this.comic = { text: word, damage, combo: this.turn === 0 ? this.combo : 0, x: hit.x, y: hit.y, version: (this.comic?.version ?? 0) + 1 };
+      this.dizzy[side] = this.shotSpecial === "dizzy";
+      this.feedback = `${this.bounces ? "TRICK " : ""}${hit.type !== "fighter" ? "SPLASH HIT!" : zone === "head" ? "HEADSHOT!" : "DIRECT HIT!"}  −${damage}`;
       if (this.turn === 0) {
         this.hits++;
         this.damage += damage;
       }
       if (this.hp[side] <= 0) {
         this.winner = this.turn;
-        this.clock = 2.3;
+        this.clock = victoryHold;
       }
-    } else
-      this.feedback =
+      if (this.winner !== null) this.say(side, "lose");
+      else if (this.dizzy[side]) this.say(side, "dizzy");
+      else if (zone === "head") this.say(side, "head");
+      // Now and then the thrower celebrates instead.
+      else if (this.turnNumber % 4 === 3) this.say(this.turn, "hit");
+      else this.say(side, "ouch");
+    } else {
+      this.lastMissSide = this.turn;
+      if (this.startled >= 0) {
+        this.comic = { text: spectatorCry[this.arena], damage: 0, combo: 0, x: hit.x, y: hit.y - 120, version: (this.comic?.version ?? 0) + 1 };
+        if (this.turn === 0) this.startles++;
+      }
+      this.lastMissAge = 0;
+      // Take turns: the thrower makes an excuse, or the target gloats.
+      if (this.turnNumber % 3 === 0) this.say(side, "phew");
+      else this.say(this.turn, "oops");
+      this.feedback = this.turn === 1 ? "CPU missed!" :
         hit.type === "ground" && hit.x > 1100 && hit.x < 2400
           ? "Ridge hit · aim higher"
           : hit.type === "miss" ||
@@ -218,22 +310,33 @@ export class Battle {
                 : hit.x < this.bodies[side].x)
             ? "Too far · pull less"
             : "Short · pull further";
+      if (this.turn === 0) this.misses[this.feedback.startsWith("Ridge") ? "ridge" : this.feedback.startsWith("Too") ? "far" : "short"]++;
+    }
   }
-  // Bodies and joint springs share the projectile's fixed 120 Hz step, so knockback and
-  // limb motion look the same on 60 Hz and 120 Hz displays.
+  /** A bouncy throw springs off the ground, unless it has already reached the opponent. */
+  private bounce(hit: Hit, shot: Shot) {
+    const side = 1 - this.turn;
+    if (hit.type !== "ground" || this.shotSpecial !== "bouncy" || this.bounces >= maxBounces) return false;
+    if (Math.hypot(hit.x - this.bodies[side].x, hit.y - (this.feet(side) - 60)) < 155) return false;
+    const slope = (this.terrain.height(hit.x + 6) - this.terrain.height(hit.x - 6)) / 12;
+    const length = Math.hypot(slope, 1), nx = slope / length, ny = -1 / length;
+    const into = shot.vx * nx + shot.vy * ny;
+    if (into >= 0) return false;
+    // Lively along the normal, and never so flat that it only slides.
+    const push = Math.max(420, -into * 0.78);
+    shot.vx += nx * (push - into);
+    shot.vy += ny * (push - into);
+    shot.y = this.terrain.height(shot.x) - 3;
+    this.bounces++;
+    this.bounceAge = 0;
+    return true;
+  }
+  // Bodies share the projectile's fixed 120 Hz step, so knockback looks the same on 60 Hz and 120 Hz displays.
   private stepBodies(dt: number) {
-    const state = this.poseState();
-    const targets = this.bodies.map((b, side) => actorPoseTarget(state, b, side));
-    this.rigs.forEach((rig, side) => {
-      if (!rig.primed) rig.snap(targets[side], this.bodies[side]);
-    });
     this.bodyAccumulator += dt;
     while (this.bodyAccumulator >= physics.step - 1e-9) {
       this.bodyAccumulator -= physics.step;
-      this.bodies.forEach((b, side) => {
-        b.step(physics.step, 3600, this.terrain.height);
-        this.rigs[side].step(physics.step, targets[side], b, side ? -1 : 1);
-      });
+      for (const b of this.bodies) b.step(physics.step, 3600, this.terrain.height);
     }
   }
   step(dt: number, aspect: number, freezeCamera = false) {
@@ -242,7 +345,11 @@ export class Battle {
     dt = Number.isFinite(dt) ? Math.max(0, Math.min(dt, 0.05)) : 0;
     this.feedbackTime = Math.max(0, this.feedbackTime - dt);
     this.lastHitAge += dt;
-    this.animTime += dt;
+    this.lastMissAge += dt;
+    this.bounceAge += dt;
+    this.speechTime = Math.max(0, this.speechTime - dt);
+    this.viewAspect = aspect;
+    this.started = true;
     this.stepBodies(dt);
     this.clock -= dt;
     if (this.phase === "intro" && this.clock <= 1e-9) this.phase = "aim";
@@ -263,12 +370,15 @@ export class Battle {
       if (this.clock <= 1e-9 && (this.aimSearch.done || this.clock <= -computerSearchGrace)) {
         const solution = this.aimSearch.result || { angle: 42, power: 86 };
         this.aimSearch = null;
-        this.fire(solution.angle + (Math.random() - 0.5) * 4, solution.power + (Math.random() - 0.5) * 7);
+        const error = aimError[this.difficulty];
+        const spread = Math.pow(error.learn, this.enemyShots++) * (this.dizzy[1] ? dizzyAim : 1);
+        this.dizzy[1] = false;
+        this.fire(
+          solution.angle + (Math.random() - 0.5) * error.angle * spread,
+          solution.power + (Math.random() - 0.5) * error.power * spread,
+        );
       }
     } else if (this.phase === "windup" && this.clock <= 1e-9) {
-      // Commit the release pose before handing the cup to ballistic physics.
-      // Forecast, visible grip and projectile now share the exact same origin.
-      this.rigs[this.turn].snap(this.releasePose(this.turn), this.bodies[this.turn]);
       this.shot = physics.launch(
         this.origin(this.turn),
         this.turn ? -1 : 1,
@@ -277,6 +387,7 @@ export class Battle {
       );
       this.phase = "flight";
       this.accumulator = 0;
+      this.path = [];
     } else if (this.phase === "flight" && this.shot) {
       this.accumulator += dt;
       while (this.accumulator >= physics.step - 1e-9 && this.shot) {
@@ -288,12 +399,13 @@ export class Battle {
           this.terrain.height,
           this.target(1 - this.turn),
         );
-        if (hit) this.collide(hit, this.shot);
+        if (hit && !this.bounce(hit, this.shot)) this.collide(hit, this.shot);
       }
       if (this.shot) {
         this.flightAge = this.shot.age;
         this.trail.push([this.shot.x, this.shot.y]);
-        if (this.trail.length > 18) this.trail.shift();
+        if (this.turn === 0) this.path.push([this.shot.x, this.shot.y]);
+        if (this.trail.length > 30) this.trail.shift();
       }
     } else if (this.phase === "impact") {
       this.flightAge += dt;
@@ -314,25 +426,39 @@ export class Battle {
         }
       }
     }
+    // Open on the opponent, then return to the player. After the last hit, cut from the fall to the winner.
+    // Each fighter speaks after landing.
+    if (this.phase === "intro" && !this.speech && this.clock < introTime - 0.5) this.say(1, "hello");
+    if (this.phase === "intro" && this.speech?.side === 1 && this.clock < introTurnaround - 0.5) this.say(0, "hello");
+    if (this.winner !== null && this.speech?.side !== this.winner && this.clock < victoryHold - 1.7) this.say(this.winner, "win");
+    const lookingAtOpponent = this.phase === "intro" && this.clock > introTurnaround;
+    const celebrating = this.phase === "impact" && this.winner !== null && this.clock < victoryHold - 1.7;
+    const subject = celebrating ? this.winner! : lookingAtOpponent ? 1 : this.turn;
     const focus =
       this.shot?.x ??
-      (this.phase === "impact" ? this.impact?.x : undefined) ??
-      this.bodies[this.turn].x;
+      (this.phase === "impact" && !celebrating ? this.impact?.x : undefined) ??
+      this.bodies[subject].x;
+    // Pulling harder zooms out, so a strong throw shows its arc and the opponent.
+    if (this.phase === "aim") this.zoom = this.aimPull.active && this.aimPull.valid ? this.aimPull.strength : 0;
+    else if (this.phase !== "windup") this.zoom = 0;
     return freezeCamera
       ? this.camera.snapshot(aspect)
       : this.camera.step(dt, {
           aspect,
           focus,
-          direction: this.turn ? -1 : 1,
+          direction: subject ? -1 : 1,
           shotY: this.shot?.y ?? 500,
           shotVY: this.shot?.vy ?? 0,
           groundY: this.terrain.height(focus),
           phase: this.shot
             ? "flight"
-            : this.phase === "impact"
+            : this.phase === "impact" && !celebrating
               ? "impact"
               : "aim",
           intro: false,
+          zoom: this.turn === 0 ? this.zoom : 0,
+          // Move in on a landed hit and on the winner's dance.
+          close: celebrating ? 1 : this.phase === "impact" && this.impact?.type === "fighter" ? 0.6 : 0,
         });
   }
 }

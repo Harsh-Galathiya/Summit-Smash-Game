@@ -1,5 +1,7 @@
 # Android drag and throw verification
 
+> This report describes the earlier 2D version. Its vector body parts, joint springs and `build:battle-vectors` have since been removed; battles are now drawn in 3D.
+
 Verified on 16 December 2026 with the installed debug app loading the current JavaScript from Metro.
 
 ## SVG grip and gaze revision

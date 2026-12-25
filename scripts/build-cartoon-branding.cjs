@@ -1,6 +1,12 @@
 // Compose generated UI framing with the unchanged original fighter export.
 const fs=require('node:fs');
 const sharp=require('sharp');
+// The game's logo, sized so that Android's round splash window does not cut it.
+async function splashMark(){
+ const logo=await sharp('assets/ui/source/wordmark.webp').trim().resize(820,820,{fit:'inside'}).png().toBuffer();
+ await sharp({create:{width:1024,height:1024,channels:4,background:'#00000000'}})
+   .composite([{input:logo,gravity:'centre'}]).png({palette:true,quality:92}).toFile('assets/branding/splash-mark.png');
+}
 async function run(){
  fs.mkdirSync('assets/branding',{recursive:true});
  const fighter=await sharp('assets/podium/battle/fighter-chai@3x.webp').trim().resize(560,680,{fit:'inside'}).png().toBuffer();
@@ -20,9 +26,6 @@ async function run(){
  const fm=await sharp(fighter).metadata();
  await sharp({create:{width:1024,height:1024,channels:4,background:'#00000000'}}).composite([{input:fighter,left:Math.round((1024-fm.width)/2),top:Math.round((1024-fm.height)/2)}]).png().toFile('assets/branding/adaptive-foreground.png');
  await sharp('assets/branding/icon.png').resize(64,64).png().toFile('assets/branding/favicon.png');
- const splashIcon=await sharp(badge).resize(368,368,{fit:'inside'}).png().toBuffer();
- await sharp({create:{width:512,height:512,channels:4,background:'#00000000'}})
-   .composite([{input:splashIcon,left:72,top:72}])
-   .png().toFile('assets/branding/splash-mark.png');
+ await splashMark();
  console.log('Built launcher icon, adaptive foreground, favicon and splash; original fighters preserved.');
-}run().catch(e=>{console.error(e);process.exitCode=1;});
+}(process.argv.includes('--splash')?splashMark():run()).catch(e=>{console.error(e);process.exitCode=1;});

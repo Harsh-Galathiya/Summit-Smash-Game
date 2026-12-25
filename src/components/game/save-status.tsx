@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Pressable } from "@/components/game/tap-pressable";
 import { useProfile } from "@/game/podium/profile";
 import { PodiumText as Text } from "./podium-text";
 

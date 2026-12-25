@@ -26,7 +26,7 @@ console.log("PASS battle rewards, streak bonuses, affordable purchases, repeat e
 require.extensions[".png"] = (module, filename) => { module.exports = filename; };
 require.extensions[".webp"] = (module, filename) => { module.exports = filename; };
 require.extensions[".jpg"] = (module, filename) => { module.exports = filename; };
-const { sanitizeProfile, localDay, claimDailyBonus, buyOrSelectHero, exchangeCoins, exchangeDiamonds } = require("../src/game/podium/profile-data.ts");
+const { lookOf, sanitizeProfile, localDay, claimDailyBonus, buyOrSelectHero, exchangeCoins, exchangeDiamonds } = require("../src/game/podium/profile-data.ts");
 const migrated = sanitizeProfile({ hero: "rival", arena: "pines", coins: 1200, gems: 4, battles: 8, wins: 3, streak: 1, lastClaim: "2026-11-26", shake: false, vibration: true });
 assert.equal(migrated.coins, 1200);
 assert.equal(migrated.hero, "rival");
@@ -39,7 +39,7 @@ for (const arena of ["global", "dunes", "pines", "coast", "unknown"]) {
   assert.equal(legacy.arena, 'palace', 'Retired arena selections migrate to the palace');
   assert.deepEqual([legacy.hero, legacy.coins, legacy.gems, legacy.battles, legacy.wins], ['rival', 1200, 4, 8, 3], 'Arena migration retains player progress');
 }
-assert.deepEqual(migrated.ownedHeroes, ["chai", "rival"], "Legacy saves retain both starter fighters");
+assert.deepEqual(migrated.ownedHeroes, ["chai", "rival", "santa", "rahul", "modi"], "Legacy saves keep the starter fighters and receive the free Santa, Rahul and Modi");
 assert.equal(sanitizeProfile({ hero: "scout" }).hero, "chai", "A locked fighter cannot be loaded as selected");
 assert.equal(buyOrSelectHero(migrated, "scout"), migrated, "Insufficient coins cannot unlock a fighter");
 const funded = sanitizeProfile({ coins: 6000, gems: 5 });
@@ -59,6 +59,10 @@ assert.deepEqual(migrated.ownedOutfits, ["classic"]);
 assert.equal(migrated.outfit, "classic");
 assert.equal(sanitizeProfile({ ...migrated, outfit: "royal", ownedOutfits: ["classic"] }).outfit, "classic", "An unowned saved outfit is rejected");
 assert.deepEqual(sanitizeProfile({ ...migrated, ownedOutfits: ["royal", "royal", "unknown"] }).ownedOutfits, ["classic", "royal"]);
+assert.equal(migrated.rahulLook, "polo", "Older saves start with the polo");
+assert.equal(sanitizeProfile({ hero: "rahul", rahulLook: "kurta" }).rahulLook, "kurta", "Rahul's clothes are remembered");
+assert.equal(sanitizeProfile({ hero: "rahul", rahulLook: "crown" }).rahulLook, "polo", "Unknown clothes are rejected");
+assert.deepEqual(["rahul", "chai", "santa"].map((hero) => lookOf(hero, { outfit: "royal", rahulLook: "kurta" })), ["kurta", "royal", "classic"], "Everybody wears their own clothes");
 assert.equal(localDay(new Date(2026, 10, 26)), "2026-11-26");
 assert.equal(claimDailyBonus(migrated, "2026-11-26"), migrated);
 const nextClaim = claimDailyBonus(migrated, "2026-11-27");

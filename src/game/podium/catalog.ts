@@ -1,6 +1,6 @@
 import { battleBackdrops } from "./battle-art";
 
-export type HeroId = "chai" | "rival" | "scout";
+export type HeroId = "chai" | "rival" | "scout" | "santa" | "rahul" | "modi";
 export type ArenaId = "palace" | "great-wall" | "taj-mahal" | "liberty-harbor" | "colosseum" | "eiffel-tower";
 export const heroes = [
   {
@@ -15,8 +15,32 @@ export const heroes = [
     tag: "A cool head. A powerful toss.",
     cost: 0,
   },
-  { id: "scout" as const, name: "Saffron Scout", tag: "A steady aim and a quick smile.", cost: 6000 },
+  { id: "scout" as const, name: "Didi Dhamaka", tag: "Blue border, big smile, unstoppable flower pot.", cost: 6000 },
+  { id: "santa" as const, name: "Santa Dhoom", tag: "Big belly, bigger laugh, flying presents.", cost: 0 },
+  { id: "rahul" as const, name: "Rahul", tag: "Warm smile, long stride, hot potatoes.", cost: 0 },
+  { id: "modi" as const, name: "Narendra Modi", tag: "Big smile, sharp jacket, bouncy dhokla.", cost: 0 },
 ];
+/** Rahul brings two sets of clothes, both free. */
+export const rahulLooks = [
+  { id: "polo" as const, name: "Polo", color: "#f4f1ea" },
+  { id: "kurta" as const, name: "Kurta", color: "#2a2b36" },
+];
+export type RahulLook = (typeof rahulLooks)[number]["id"];
+/** Fighters who do not wear the outfits of the shop. */
+export const signatureLooks: Partial<Record<HeroId, string>> = {
+  scout: "Didi Dhamaka always wears her blue-border sari.",
+  santa: "Santa Dhoom never takes off his red suit.",
+  rahul: "Rahul packs a polo and a kurta.",
+  modi: "Narendra Modi never travels without his saffron jacket.",
+};
+export const wearsOutfits = (hero: HeroId): hero is "chai" | "rival" => !signatureLooks[hero];
+/** Rivals come one after another: beat one to meet the next, lose and it is a rematch. */
+export function rivalFor(hero: HeroId, wins: number): HeroId {
+  const order: HeroId[] = ["rival", "santa", "scout", "rahul", "modi", "chai"];
+  const others = order.filter((id) => id !== hero);
+  return others[wins % others.length];
+}
+export const heroName = (id: HeroId) => heroes.find((hero) => hero.id === id)!.name;
 export const arenas = [
   {
     id: "palace" as const,

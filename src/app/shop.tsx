@@ -1,8 +1,10 @@
 import { router } from "expo-router";
 import { useRef, useState } from "react";
-import { Modal, Pressable, ScrollView, StyleSheet, View, type ImageRequireSource } from "react-native";
+import { Modal, ScrollView, StyleSheet, View, type ImageRequireSource } from "react-native";
+import { Pressable } from "@/components/game/tap-pressable";
 import { Image } from "@/components/game/game-image";
 import { GamePopup, PopupAction, PopupActionRow, PopupFeatureCard, PopupViewport, popupRowAction } from "@/components/game/game-popup";
+import { PopIn } from "@/components/game/pop-in";
 import { PodiumText as Text } from "@/components/game/podium-text";
 import { Badge, Button, Screen } from "@/components/game/podium-ui";
 import type { ActionTone } from "@/components/game/kit-action-face";
@@ -36,7 +38,9 @@ export default function ShopScreen() {
   const [category, setCategory] = useState<Category>("Coins");
   const [purchase, setPurchase] = useState<Purchase | null>(null);
   const pending = useRef<Purchase | null>(null);
-  const artHeight = height < 420 ? Math.max(82, Math.min(112, height - 260)) : 178;
+  const short = height < 420;
+  // On a phone the whole card, with its button, fits without scrolling.
+  const artHeight = short ? Math.max(64, Math.min(112, height - 285)) : 178;
   const columns = width < 460 ? 2 : 3;
   const cardWidth = Math.max(90, Math.min(254, Math.floor((Math.min(width, 1200) - 52 - (columns - 1) * 10) / columns)));
 
@@ -52,7 +56,7 @@ export default function ShopScreen() {
   }
 
   return (
-    <Screen title="Shop" onBack={() => router.canGoBack() ? router.back() : router.replace("/")} scrimColor="#24162bcc">
+    <Screen title="Shop" onBack={() => router.canGoBack() ? router.back() : router.replace("/")} scrimColor="#24162b99">
       <View style={s.toolbar}>
         <View accessibilityRole="tablist" style={s.categories}>
           {categories.map(tab => {
@@ -73,6 +77,7 @@ export default function ShopScreen() {
             );
           })}
         </View>
+        {short ? <Button compact secondary icon="gift" onPress={() => router.push("/rewards")}>Daily gift</Button> : null}
         <View style={s.wallet}>
           <WalletBalance kind="coin" value={profile.coins} />
           <WalletBalance kind="gem" value={profile.gems} />
@@ -81,14 +86,15 @@ export default function ShopScreen() {
 
       <SaveStatus />
 
-      <ScrollView key={category} contentContainerStyle={s.scroll} showsVerticalScrollIndicator>
-        <Text style={s.note}>
+      <ScrollView key={category} contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+        {short ? null : <Text style={s.note}>
           {category === "Coins" ? "Exchange diamonds for coins." : "Exchange coins for diamonds."}
-        </Text>
+        </Text>}
         <View style={s.catalog}>
           {category === "Coins" ? coinPacks.map((pack, index) => (
             <ShopCard
               key={pack.id}
+              order={index}
               name={`${pack.amount.toLocaleString()} coins`}
               caption={packTiers[index]}
               artwork={coinArt}
@@ -114,6 +120,7 @@ export default function ShopScreen() {
           {category === "Diamonds" ? diamondPacks.map((pack, index) => (
             <ShopCard
               key={pack.id}
+              order={index}
               name={`${pack.amount.toLocaleString()} diamonds`}
               caption={packTiers[index]}
               artwork={diamondArt}
@@ -136,7 +143,7 @@ export default function ShopScreen() {
             />
           )) : null}
         </View>
-        <Button compact secondary icon="gift" onPress={() => router.push("/rewards")} style={s.bonus}>Daily Bonus</Button>
+        {short ? null : <Button compact secondary icon="gift" onPress={() => router.push("/rewards")} style={s.bonus}>Daily gift</Button>}
       </ScrollView>
 
       {purchase ? (
@@ -185,13 +192,13 @@ function WalletBalance({ kind, value }: { kind: "coin" | "gem"; value: number })
   );
 }
 
-function ShopCard({ name, caption, artwork, action, affordable = true, disabled, onPress, width, artHeight, artScale = 1, actionTone = "gold" }: {
-  name: string; caption?: string; artwork: ImageRequireSource; action: string; affordable?: boolean;
+function ShopCard({ order, name, caption, artwork, action, affordable = true, disabled, onPress, width, artHeight, artScale = 1, actionTone = "gold" }: {
+  order: number; name: string; caption?: string; artwork: ImageRequireSource; action: string; affordable?: boolean;
   disabled?: boolean; onPress?: () => void; width: number; artHeight: number;
   artScale?: number; actionTone?: ActionTone;
 }) {
   return (
-    <View style={[s.card, { width }]}>
+    <PopIn order={order} style={[s.card, { width }]}>
       <SkinSurface kind="panel-cream" corner={16} />
       <View style={[s.display, { height: artHeight }]}>
         <SkinSurface kind="panel-purple" corner={12} />
@@ -211,7 +218,7 @@ function ShopCard({ name, caption, artwork, action, affordable = true, disabled,
           {action}
         </Button>
       </View>
-    </View>
+    </PopIn>
   );
 }
 

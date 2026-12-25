@@ -1,7 +1,8 @@
 import { router } from "expo-router";
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Pressable } from "@/components/game/tap-pressable";
 import { PodiumText as Text } from "@/components/game/podium-text";
-import { PopupAction, PopupActionRow, PopupFeatureCard, popupRowAction } from "@/components/game/game-popup";
+import { PopupAction, PopupActionRow, popupRowAction } from "@/components/game/game-popup";
 import { PopupScreen } from "@/components/game/popup-screen";
 import { SkinSurface } from "@/components/game/skin-surface";
 import { Image } from "@/components/game/game-image";
@@ -10,8 +11,16 @@ import { useGameLayout } from "@/components/game/use-game-layout";
 import { useProfile } from "@/game/podium/profile";
 
 const controls = [
-  { key: "shake", title: "Screen shake", detail: "Camera shake on cup impacts" },
+  { key: "sound", title: "Sounds", detail: "Bonks and boings" },
+  { key: "music", title: "Music", detail: "Silly background tunes" },
+  { key: "shake", title: "Screen shake", detail: "Camera shake on hits" },
   { key: "vibration", title: "Vibration", detail: "Haptic feedback on hits" },
+] as const;
+
+const difficulties = [
+  { id: "easy", title: "Easy" },
+  { id: "normal", title: "Normal" },
+  { id: "hard", title: "Hard" },
 ] as const;
 
 export default function SettingsScreen() {
@@ -49,27 +58,42 @@ export default function SettingsScreen() {
           );
         })}
       </View>
-      <PopupFeatureCard style={s.tipCard}>
-        <Image source={cartoonArt["icon-help"]} accessible={false} resizeMode="contain" style={s.tipIcon} />
-        <Text style={s.tipText}>Drag back on the arena to aim, or use Angle and Power controls. Tap forward to cancel.</Text>
-      </PopupFeatureCard>
+      <View accessibilityRole="radiogroup" accessibilityLabel="Computer difficulty" style={s.difficultyRow}>
+        <Text style={[s.title, s.difficultyLabel]}>Computer</Text>
+        {difficulties.map(({ id, title }) => {
+          const selected = profile.difficulty === id;
+          return (
+            <Pressable
+              key={id}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: selected }}
+              aria-checked={selected}
+              onPress={() => update({ difficulty: id })}
+              style={({ pressed }) => [s.difficulty, pressed && s.pressed]}
+            >
+              <SkinSurface kind={selected ? "button-gold" : "panel-cream"} corner={10} />
+              <Text style={s.title}>{title}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
     </PopupScreen>
   );
 }
 
 const s = StyleSheet.create({
   controls: { gap: 8 },
-  sideBySide: { flexDirection: "row" },
+  sideBySide: { flexDirection: "row", flexWrap: "wrap" },
   control: {
-    minHeight: 64, paddingHorizontal: 12, paddingVertical: 10, gap: 10, flexDirection: "row", alignItems: "center",
+    minHeight: 56, paddingHorizontal: 12, paddingVertical: 7, gap: 10, flexDirection: "row", alignItems: "center",
   },
-  half: { flex: 1, minWidth: 0 },
+  half: { flexGrow: 1, flexBasis: "46%", minWidth: 0 },
   pressed: { opacity: 0.78 },
   copy: { flex: 1, minWidth: 0, gap: 2 },
   title: { color: "#493044", fontSize: 15, lineHeight: 18, fontWeight: "900" },
   detail: { color: "#694638", fontSize: 12, lineHeight: 15, fontWeight: "700" },
   toggle: { width: 60, height: 30 },
-  tipCard: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 8 },
-  tipIcon: { width: 22, height: 22 },
-  tipText: { flex: 1, color: "#fff0d2", fontSize: 12, lineHeight: 16, fontWeight: "700" },
+  difficultyRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  difficultyLabel: { flex: 1 },
+  difficulty: { minHeight: 44, minWidth: 84, paddingHorizontal: 12, alignItems: "center", justifyContent: "center" },
 });

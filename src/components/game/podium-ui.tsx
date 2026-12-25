@@ -2,22 +2,19 @@ import { PodiumText as Text } from "@/components/game/podium-text";
 import { memo, useState, type ReactNode } from "react";
 import { Image } from "@/components/game/game-image";
 import {
-  
-  Pressable,
   StyleSheet,
   View,
   useWindowDimensions,
   type StyleProp,
   type ViewStyle,
 } from "react-native";
+import { Pressable } from "@/components/game/tap-pressable";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { arenas, heroes, type HeroId } from "@/game/podium/catalog";
 import { useProfile } from "@/game/podium/profile";
 import { mobileIcons, mobileBadges } from "@/game/podium/mobile-art";
 import { SkinSurface } from "./skin-surface";
-import { ComponentSurface } from "./component-surface";
 import { KitActionFace, type ActionTone } from "./kit-action-face";
-import { finalArt } from "@/game/podium/final-art";
 import { battleFighters, battleAvatars } from "@/game/podium/battle-art";
 import { gameTheme } from '@/game/podium/design-system';
 import { IllustratedFrame } from './illustrated-frame';
@@ -38,7 +35,7 @@ export const Fighter = memo(function Fighter({ hero, width = 180, height = 240, 
 }) {
   return <Image source={avatar ? battleAvatars[hero] : battleFighters[hero]} accessibilityLabel={heroes.find(item => item.id === hero)?.name} resizeMode="contain" fadeDuration={0} style={{ width, height, transform: [{ scaleX: flip ? -1 : 1 }] }} />;
 });
-export function Icon({ name, size = 30 }: { name: string; size?: number }) {
+function Icon({ name, size = 30 }: { name: string; size?: number }) {
   const [failedSource, setFailedSource] = useState<number>();
   const source = name === "next" ? mobileIcons.back : mobileIcons[name as keyof typeof mobileIcons] ?? mobileIcons.battle;
   if (failedSource === source && (name === "back" || name === "next")) {
@@ -49,7 +46,7 @@ export function Icon({ name, size = 30 }: { name: string; size?: number }) {
 export function UtilityButton({ icon, label, onPress, disabled, style }: { icon: string; label: string; onPress: () => void; disabled?: boolean; style?: StyleProp<ViewStyle> }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} onPress={onPress} disabled={disabled} style={[ui.utility, disabled && ui.disabled, style]}>
     {({ pressed }) => <>
-      <ComponentSurface source={finalArt[disabled ? "utility-disabled" : pressed ? "utility-pressed" : "utility-normal"]} />
+      <SkinSurface kind={disabled ? "utility-disabled" : pressed ? "utility-pressed" : "utility"} corner={16} />
       <View pointerEvents="none" style={{ opacity: disabled ? 0.45 : 1, transform: [{ translateY: pressed ? 1 : -1 }] }}><Icon name={icon} size={26} /></View>
     </>}
   </Pressable>;
@@ -194,7 +191,6 @@ const ui = StyleSheet.create({
     textTransform: "uppercase",
   },
   headingTextCompact: { fontSize: 22 },
-  back: { width: 48, minHeight: 48, paddingHorizontal: 6, gap: 0 },
   utility: { width: 48, height: 48, minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center", backgroundColor: "transparent", borderRadius: 11 },
   content: { flex: 1, minHeight: 0, paddingHorizontal: 16, paddingBottom: 12, gap: 10, width: "100%", maxWidth: 1200, alignSelf: "center" },
   panel: {

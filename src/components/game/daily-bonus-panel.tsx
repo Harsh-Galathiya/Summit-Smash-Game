@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Image } from "@/components/game/game-image";
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Pressable } from "@/components/game/tap-pressable";
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -11,6 +12,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { cartoonArt } from "@/game/podium/cartoon-art";
 import { dailyRewards } from "@/game/podium/profile-data";
+import { PopIn } from "./pop-in";
 import { PodiumText as Text } from "./podium-text";
 import { SkinSurface } from "./skin-surface";
 
@@ -249,13 +251,9 @@ export function DailyBonusPanel({
           ].map((row) => (
             <View key={row[0]} style={s.row}>
               {row.map((index) => (
-                <DayTile
-                  key={index}
-                  index={index}
-                  state={tileState(index)}
-                  compact={compact}
-                  onPress={canTapClaim}
-                />
+                <PopIn key={index} order={index} style={s.tileSlot}>
+                  <DayTile index={index} state={tileState(index)} compact={compact} onPress={canTapClaim} />
+                </PopIn>
               ))}
             </View>
           ))}

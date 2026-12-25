@@ -1,7 +1,8 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
+import { Pressable } from "@/components/game/tap-pressable";
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Animated, { FadeIn, FadeOut, ReduceMotion, useReducedMotion } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOut, ReduceMotion, ZoomIn, useReducedMotion } from 'react-native-reanimated';
 import { router, useLocalSearchParams } from 'expo-router';
 import { arenas, type ArenaId } from '@/game/podium/catalog';
 import { gameTheme } from '@/game/podium/design-system';
@@ -12,26 +13,27 @@ import { PodiumText as Text } from './podium-text';
 import { Button, GameScreenHeader, UtilityButton } from './podium-ui';
 import { IllustratedFrame } from './illustrated-frame';
 import { SkinSurface } from './skin-surface';
-import { ComponentSurface } from './component-surface';
 import { useGameLayout } from './use-game-layout';
 
 type Arena = (typeof arenas)[number];
 const enter = FadeIn.duration(180).reduceMotion(ReduceMotion.System);
+// A new arena pops up like a postcard.
+const postcard = ZoomIn.springify().damping(15).stiffness(230).withInitialValues({ transform: [{ scale: 0.86 }] }).reduceMotion(ReduceMotion.System);
 const exit = FadeOut.duration(100).reduceMotion(ReduceMotion.System);
 const highlight = FadeIn.duration(100).reduceMotion(ReduceMotion.System);
 const cardGap = 8;
 
 function SelectedBadge({ small = false, label = 'Highlighted arena' }: { small?: boolean; label?: string }) {
   return <View accessible accessibilityLabel={label} style={[s.badge, small && s.smallBadge]}>
-    <ComponentSurface source={cartoonArt.utility} corner={small ? 8 : 10} />
+    <SkinSurface kind="utility" corner={small ? 8 : 10} />
     <Image source={cartoonArt['icon-check']} accessible={false} resizeMode="contain" style={small ? s.smallCheck : s.check} />
   </View>;
 }
 function ArenaPreview({ arena, saved, width, compact }: { arena: Arena; saved: boolean; width: number; compact: boolean }) {
   return <View style={[s.preview, { width, height: width * 9 / 16 }]}>
     <View style={s.previewWindow}>
-      <ComponentSurface source={cartoonArt['panel-cream']} corner={12} />
-      <Animated.View key={arena.id} entering={enter} exiting={exit} style={s.previewImage}>
+      <SkinSurface kind="panel-cream" corner={12} />
+      <Animated.View key={arena.id} entering={postcard} exiting={exit} style={s.previewImage}>
         <Image source={arena.image} resizeMode="contain" accessibilityLabel={`${arena.name} arena preview`} style={s.fill} />
       </Animated.View>
     </View>
@@ -98,7 +100,7 @@ export function ArenaSelectionScreen() {
     else router.replace('/battle');
   };
   return <View style={s.screen}>
-    <Image source={arenas[0].image} resizeMode="cover" accessible={false} style={StyleSheet.absoluteFill} />
+    <Animated.View key={arena.id} entering={enter} style={StyleSheet.absoluteFill}><Image source={arena.image} resizeMode="cover" accessible={false} style={s.fill} /></Animated.View>
     <View pointerEvents="none" style={s.scrim} />
     <SafeAreaView style={s.safe}>
       <Animated.View entering={enter} style={[s.content, compact && s.contentCompact]}>
@@ -117,7 +119,7 @@ export function ArenaSelectionScreen() {
   </View>;
 }
 const s = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#30213d' }, fill: { width: '100%', height: '100%' }, scrim: { ...StyleSheet.absoluteFill, backgroundColor: '#24152edb' }, safe: { flex: 1 },
+  screen: { flex: 1, backgroundColor: '#30213d' }, fill: { width: '100%', height: '100%' }, scrim: { ...StyleSheet.absoluteFill, backgroundColor: '#24152e80' }, safe: { flex: 1 },
   content: { flex: 1, minHeight: 0, gap: 12, paddingHorizontal: 24, paddingTop: 8, paddingBottom: 12, maxWidth: 1440, width: '100%', alignSelf: 'center' }, contentCompact: { gap: 8, paddingHorizontal: 16, paddingTop: 4, paddingBottom: 8 },
 
 
