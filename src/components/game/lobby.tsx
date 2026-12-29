@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { useEffect, useRef, type ReactNode } from 'react';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { router } from "expo-router";
@@ -5,8 +6,8 @@ import { Image } from "@/components/game/game-image";
 import { StyleSheet, View, type ImageRequireSource } from "react-native";
 import { Pressable } from "@/components/game/tap-pressable";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { arenas, heroName, heroes, rivalFor, wearsOutfits } from "@/game/podium/catalog";
-import { battleAvatars, battleFootAnchors } from "@/game/podium/battle-art";
+import { arenas, heroName, heroes, rivalFor } from "@/game/podium/catalog";
+import { battleAvatars, fighterPicture } from "@/game/podium/battle-art";
 import { mobileBadges, mobileIcons } from "@/game/podium/mobile-art";
 import { localDay, useProfile } from "@/game/podium/profile";
 import { dailyBonusView, lookOf } from "@/game/podium/profile-data";
@@ -57,7 +58,7 @@ function HeaderButton({ kind, label, onPress }: { kind: "help" | "settings"; lab
 
 function RailButton({ item, compact, onPress }: { item: "Fighters" | "Shop"; compact: boolean; onPress: () => void }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={item === "Fighters" ? "Choose fighter" : "Open shop"} onPress={onPress} style={({ pressed }) => [s.railButton, compact && s.railButtonShort, pressed && s.pressed]}>
-    <SkinSurface kind="panel-cream" corner={12} />
+    <SkinSurface kind="panel-cream" />
     <View style={s.railContent}>
       {item === "Fighters" ? <KitIcon source={mobileIcons.fighters} size={compact ? 24 : 28} /> : <LobbyShopIcon />}
       <Text style={s.railLabel}>{item}</Text>
@@ -68,7 +69,7 @@ function RailButton({ item, compact, onPress }: { item: "Fighters" | "Shop"; com
 function SwapButton({ back = false, disabled, onPress }: { back?: boolean; disabled: boolean; onPress: () => void }) {
   if (disabled) return null;
   return <Pressable sound="swap" accessibilityRole="button" accessibilityLabel={back ? "Previous fighter" : "Next fighter"} hitSlop={6} onPress={onPress} style={({ pressed }) => [s.swap, pressed && s.pressed]}>
-    <SkinSurface kind="button-gold" corner={12} />
+    <SkinSurface kind="tile-gold" corner={11} />
     <View style={back ? s.flip : null}><LobbyGlyph name="chevron" size={15} /></View>
   </Pressable>;
 }
@@ -116,14 +117,8 @@ export default function Lobby() {
   const platformWidth = Math.min(stageWidth, Math.max(64, figureWidth * 1.32));
   const platformHeight = platformWidth * .25;
   const footLift = platformHeight * .67;
-  const classic = !wearsOutfits(profile.hero) || profile.outfit === "classic";
-  const spriteWidth = classic ? 260 : 112;
-  const spriteHeight = classic ? 370 : 144;
-  const spriteScale = Math.min(figureWidth / spriteWidth, figureHeight / spriteHeight);
-  const spriteCenter = !wearsOutfits(profile.hero) ? 130 : profile.hero === "chai" ? (classic ? 113 : 49) : (classic ? 115 : 49.5);
-  const spriteSole = classic ? battleFootAnchors[profile.hero] : profile.hero === "chai" ? 137 : 138;
-  const spriteX = (spriteWidth / 2 - spriteCenter) * spriteScale;
-  const spriteY = (figureHeight - spriteHeight * spriteScale) / 2 + (spriteHeight - spriteSole) * spriteScale;
+  const spriteScale = Math.min(figureWidth / fighterPicture.width, figureHeight / fighterPicture.height);
+  const spriteY = (figureHeight - fighterPicture.height * spriteScale) / 2 + (fighterPicture.height - fighterPicture.sole) * spriteScale;
 
   return <View style={s.root}>
     <View pointerEvents="none" style={s.background}>
@@ -156,7 +151,7 @@ export default function Lobby() {
           <View style={[s.stage, stacked && s.stackedStage]}>
             <LobbyHeroStage hero={profile.hero} outfit={lookOf(profile.hero, profile)} name={hero.name} width={stageWidth} fighter={figureHeight}
               platform={{ width: platformWidth, height: platformHeight, lift: footLift }}
-              picture={{ width: figureWidth, height: figureHeight, transform: [{ translateX: spriteX }, { translateY: spriteY }] }} />
+              picture={{ width: figureWidth, height: figureHeight, transform: [{ translateY: spriteY }] }} />
             <View style={[s.fighterPicker, { minHeight: pickerHeight }]}>
               <View pointerEvents="none" style={StyleSheet.absoluteFill}><LobbyFighterFace /></View>
               <SwapButton back onPress={() => swap(-1)} disabled={owned.length < 2} />
@@ -167,7 +162,7 @@ export default function Lobby() {
 
           <View style={[s.actions, { width: stacked ? "100%" : actionWidth }]}>
             <View accessible accessibilityLabel={`Next rival: ${heroName(rival)}. Win streak ${profile.streak}. Three in a row earns bonus diamonds.`} style={s.rival}>
-              <SkinSurface kind="panel-cream" corner={13} />
+              <SkinSurface kind="panel-cream" />
               <Image source={battleAvatars[rival]} accessible={false} resizeMode="contain" fadeDuration={0} style={s.rivalFace} />
               <View style={s.copy}>
                 <Text style={s.arenaCaption}>NEXT RIVAL</Text>
@@ -180,7 +175,7 @@ export default function Lobby() {
               </View>
             </View>
             <Pressable accessibilityRole="button" accessibilityLabel={"Change arena, currently " + arena.name} onPress={() => router.push("/arenas?selection=1")} style={({ pressed }) => [s.arena, { minHeight: compact ? 58 : 68 }, pressed && s.pressed]}>
-              <SkinSurface kind="panel-cream" corner={13} />
+              <SkinSurface kind="panel-cream" />
               <View style={s.arenaContent}>
                 <Image source={arena.image} accessible={false} resizeMode="cover" fadeDuration={0} style={[s.arenaPicture, width < 700 && s.arenaPictureSmall]} />
                 <View style={s.copy}><Text numberOfLines={1} style={s.arenaCaption}>ARENA</Text><Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.78} style={[s.label, width < 700 && s.labelSmall]}>{arena.name}</Text></View>
@@ -228,10 +223,10 @@ const s = StyleSheet.create({
   railButton: { width: 82, minHeight: 62, justifyContent: "center", paddingHorizontal: 6, paddingVertical: 6 },
   railButtonShort: { width: 68, minHeight: 54, paddingHorizontal: 4, paddingVertical: 4 },
   railContent: { alignItems: "center", zIndex: 1 },
-  railLabel: { color: "#40273c", fontSize: 11, fontWeight: "900", lineHeight: 14 },
+  railLabel: { color: colors.ink, fontSize: 12, fontWeight: "900", lineHeight: 15 },
   copy: { flex: 1, minWidth: 0 },
-  label: { color: "#40273c", fontSize: 15, fontWeight: "900" },
-  labelSmall: { fontSize: 12.5 },
+  label: { color: colors.ink, fontSize: 15, fontWeight: "900" },
+  labelSmall: { fontSize: 13 },
   stage: { flex: 1, minHeight: 0, minWidth: 0, alignSelf: "stretch", justifyContent: "flex-end", alignItems: "center", gap: 5 },
   stackedStage: { width: "100%" },
   fighterPicker: { width: "100%", maxWidth: 250, paddingHorizontal: 8, paddingVertical: 6, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6 },
@@ -242,15 +237,15 @@ const s = StyleSheet.create({
   streak: { flexDirection: "row", alignItems: "center", gap: 3, marginTop: 1 },
   pip: { width: 9, height: 9, borderRadius: 5, borderWidth: 1.5, borderColor: "#8c6a4a", backgroundColor: "#e8d3b0" },
   pipOn: { backgroundColor: "#ff7a2f", borderColor: "#b3440c" },
-  streakText: { flexShrink: 1, color: "#694638", fontSize: 10, lineHeight: 13, fontWeight: "800", marginLeft: 2 },
-  arenaPicture: { width: 46, height: 34, borderRadius: 8, borderWidth: 2, borderColor: "#fff3dc" },
+  streakText: { flexShrink: 1, color: colors.muted, fontSize: 12, lineHeight: 15, fontWeight: "800", marginLeft: 2 },
+  arenaPicture: { width: 46, height: 34, borderRadius: 8, borderWidth: 2, borderColor: colors.cream },
   arenaPictureSmall: { width: 36, height: 30 },
   glow: { position: "absolute", top: -5, left: -5, right: -5, bottom: -5, borderRadius: 24, backgroundColor: "#ffe169" },
-  fighterName: { flex: 1, color: "#fff3dc", fontSize: 17, fontWeight: "900", textAlign: "center", zIndex: 1 },
+  fighterName: { flex: 1, color: colors.cream, fontSize: 17, fontWeight: "900", textAlign: "center", zIndex: 1 },
   actions: { gap: 7 },
   arena: { justifyContent: "center", paddingHorizontal: 12, paddingVertical: 7 },
   arenaContent: { flexDirection: "row", alignItems: "center", gap: 6, zIndex: 1 },
-  arenaCaption: { color: "#694638", fontSize: 9, fontWeight: "800", letterSpacing: .55 },
+  arenaCaption: { color: colors.muted, fontSize: 12, fontWeight: "800", letterSpacing: .55 },
   battle: { minHeight: 62, paddingHorizontal: 8, paddingBottom: 4, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
   battleCompact: { minHeight: 53 },
   battleContent: { flexDirection: "row", alignItems: "center", gap: 8, zIndex: 1 },

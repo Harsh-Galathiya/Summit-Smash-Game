@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { router } from "expo-router";
 import { StyleSheet, View } from "react-native";
 import { DailyBonusPanel } from "@/components/game/daily-bonus-panel";
@@ -15,7 +16,7 @@ function WalletPill({ kind, value }: { kind: "coin" | "gem"; value: number }) {
   const icon = kind === "coin" ? cartoonArt.coin : cartoonArt.diamond;
   return (
     <View accessible accessibilityLabel={`${value.toLocaleString()} ${kind === "coin" ? "coins" : "diamonds"}`} style={s.walletPill}>
-      <SkinSurface kind="wallet" corner={14} />
+      <SkinSurface kind="wallet" />
       <Image source={icon} accessible={false} resizeMode="contain" style={s.walletIcon} />
       <Text numberOfLines={1} style={s.walletValue}>{value.toLocaleString()}</Text>
     </View>
@@ -91,6 +92,7 @@ const s = StyleSheet.create({
     width: "100%",
     maxWidth: 1080,
     alignSelf: "center",
+    justifyContent: "center",
     gap: 10,
   },
   pageCompact: { gap: 6 },
@@ -114,7 +116,7 @@ const s = StyleSheet.create({
     paddingVertical: 5,
   },
   noteGift: { width: 22, height: 22 },
-  noteText: { flex: 1, color: "#fff0d2", fontSize: 13, fontWeight: "800" },
+  noteText: { flex: 1, color: colors.cream, fontSize: 13, fontWeight: "800" },
   walletRow: { flexDirection: "row", alignItems: "center", gap: 6 },
   walletPill: {
     minWidth: 86,
@@ -126,8 +128,8 @@ const s = StyleSheet.create({
     gap: 5,
   },
   walletIcon: { width: 18, height: 18 },
-  walletValue: { color: "#fff5de", fontSize: 13, fontWeight: "900", fontVariant: ["tabular-nums"] },
-  boardWrap: { flex: 1, minHeight: 0 },
+  walletValue: { color: colors.cream, fontSize: 13, fontWeight: "900", fontVariant: ["tabular-nums"] },
+  boardWrap: { flex: 1, minHeight: 0, maxHeight: 440 },
   footer: { alignItems: "center" },
   cta: { minWidth: 260, width: "54%", maxWidth: 420 },
 });

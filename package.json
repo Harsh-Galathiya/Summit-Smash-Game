@@ -54,9 +54,10 @@
     "test:assets": "node scripts/check-cartoon-assets.cjs",
     "test:asset-policy": "node scripts/check-asset-policy.cjs",
     "build:branding": "node scripts/build-cartoon-branding.cjs",
-    "build:ui": "node scripts/build-cartoon-ui.cjs",
+    "build:ui": "node scripts/build-ui-masters.cjs && node scripts/build-cartoon-ui.cjs",
     "build:sounds": "node scripts/build-sounds.cjs",
     "test:sound": "node scripts/check-sound.cjs",
+    "build:models": "node scripts/shrink-models.cjs",
     "build:arenas": "node scripts/build-arena-models.cjs",
     "build:outfits": "node scripts/build-outfit-assets.cjs",
     "test:progression": "node scripts/check-progression.cjs"

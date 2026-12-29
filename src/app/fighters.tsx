@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Image } from "@/components/game/game-image";
@@ -10,8 +11,9 @@ import { Badge, Button, Screen } from "@/components/game/podium-ui";
 import { SaveStatus } from "@/components/game/save-status";
 import { SkinSurface } from "@/components/game/skin-surface";
 import { useGameLayout } from "@/components/game/use-game-layout";
-import { battleAvatars, battleFootAnchors } from "@/game/podium/battle-art";
-import { heroes, rahulLooks, signatureLooks, wearsOutfits } from "@/game/podium/catalog";
+import { battleAvatars, fighterPicture } from "@/game/podium/battle-art";
+import { banter } from "@/game/podium/banter";
+import { heroes, rahulLooks, signatureLooks, weapons, wearsOutfits } from "@/game/podium/catalog";
 import { cartoonArt } from "@/game/podium/cartoon-art";
 import { lobbyFighterArt } from "@/game/podium/lobby-outfits";
 import { useProfile } from "@/game/podium/profile";
@@ -98,13 +100,13 @@ export default function FightersScreen() {
           <FighterShowcase
             hero={previewHero}
             outfit={activeOutfit}
-                        height={sideBySide ? undefined : Math.round(height * 0.34)}
+            height={sideBySide ? undefined : Math.round(height * 0.34)}
           />
           <View style={s.recordPill}>
-            <SkinSurface kind="panel-purple" corner={10} />
+            <SkinSurface kind="panel-purple" />
             <Text numberOfLines={1} style={s.record}>
               {heroOwned
-                ? `${profile.wins} wins · ${profile.battles} duels · ${profile.streak} streak`
+                ? `${profile.wins} wins · ${profile.battles} battles · ${profile.streak} in a row`
                 : `Locked · Unlock for ${previewHero.cost.toLocaleString()} coins`}
             </Text>
           </View>
@@ -121,7 +123,7 @@ export default function FightersScreen() {
               <Text numberOfLines={1} style={s.tag}>{previewHero.tag}</Text>
             </View>
             <View accessible accessibilityLabel={`${profile.coins.toLocaleString()} coins`} style={s.walletPill}>
-              <SkinSurface kind="wallet" corner={12} />
+              <SkinSurface kind="wallet" />
               <Badge kind="coin" size={18} />
               <Text style={s.walletText}>{profile.coins.toLocaleString()}</Text>
             </View>
@@ -134,7 +136,7 @@ export default function FightersScreen() {
               <Text style={s.sectionTitle}>Roster</Text>
               <Text style={s.sectionMeta}>{profile.ownedHeroes.length}/{heroes.length} unlocked</Text>
             </View>
-            <View style={s.rosterRow}>
+            <View style={[s.rosterRow, tiny && s.tinyRow]}>
               {heroes.map((item) => {
                 const owned = profile.ownedHeroes.includes(item.id);
                 const selected = previewHero.id === item.id;
@@ -171,10 +173,11 @@ export default function FightersScreen() {
                       accessibilityLabel={`${look.name}${worn ? ", equipped" : ", owned"}`}
                       accessibilityState={{ selected: worn, disabled: !storageReady }}
                       disabled={!storageReady}
+                      hitSlop={{ top: 4, bottom: 4 }}
                       onPress={() => update({ rahulLook: look.id })}
                       style={({ pressed }) => [s.outfitChip, compact && s.outfitChipCompact, pressed && s.pressedCard]}
                     >
-                      <SkinSurface kind={worn ? "button-gold" : "panel-cream"} corner={10} />
+                      <SkinSurface kind={worn ? "button-gold" : "panel-cream"} />
                       <View style={[s.swatch, { backgroundColor: look.color }]} />
                       <View style={s.outfitCopy}>
                         <Text numberOfLines={1} style={[s.outfitName, worn && s.outfitNameEquipped]}>{look.name}</Text>
@@ -186,7 +189,7 @@ export default function FightersScreen() {
               </View>
             ) : !wearsOutfits(previewHero.id) ? (
               <View style={s.scoutNote}>
-                <SkinSurface kind="panel-cream" corner={10} />
+                <SkinSurface kind="panel-cream" />
                 <Text style={s.scoutNoteText}>{signatureLooks[previewHero.id]}</Text>
               </View>
             ) : (
@@ -202,6 +205,7 @@ export default function FightersScreen() {
                       accessibilityLabel={`${outfit.name}${equipped ? ", equipped" : owned ? ", owned" : `, ${outfit.cost} coins`}`}
                       accessibilityState={{ selected: equipped, disabled: !storageReady || (!owned && !affordable) }}
                       disabled={!storageReady || (!owned && !affordable)}
+                      hitSlop={{ top: 4, bottom: 4 }}
                       onPress={() => handleOutfitPress(outfit)}
                       style={({ pressed }) => [
                         s.outfitChip,
@@ -210,7 +214,7 @@ export default function FightersScreen() {
                         pressed && s.pressedCard,
                       ]}
                     >
-                      <SkinSurface kind={equipped ? "button-gold" : "panel-cream"} corner={10} />
+                      <SkinSurface kind={equipped ? "button-gold" : "panel-cream"} />
                       <View style={[s.swatch, { backgroundColor: outfit.color }]} />
                       <View style={s.outfitCopy}>
                         <Text numberOfLines={1} style={[s.outfitName, equipped && s.outfitNameEquipped]}>
@@ -224,7 +228,7 @@ export default function FightersScreen() {
                       </View>
                       {equipped ? (
                         <Image source={cartoonArt["icon-check"]} accessible={false} resizeMode="contain" style={s.chipIcon} />
-                      ) : !owned ? (
+                      ) : !owned && !tiny ? (
                         <Image source={cartoonArt["icon-lock"]} accessible={false} resizeMode="contain" style={s.chipIcon} />
                       ) : null}
                     </Pressable>
@@ -233,6 +237,11 @@ export default function FightersScreen() {
               </View>
             )}
           </View>
+
+          {height >= 380 ? <View style={s.weapon}>
+            <Text numberOfLines={1} style={s.weaponName}>Throws: {weapons[previewHero.id]}</Text>
+            <Text numberOfLines={1} style={s.quote}>“{banter(previewHero.id, "hit", 0).text}”</Text>
+          </View> : null}
 
           <View style={s.footer}>
             {!heroOwned ? (
@@ -284,7 +293,7 @@ export default function FightersScreen() {
             >
               <PopupFeatureCard style={s.unlockCard}>
                 <View style={s.unlockThumb}>
-                  <SkinSurface kind="panel-cream" corner={10} />
+                  <SkinSurface kind="panel-cream" />
                   <Image source={unlockPrompt.artwork} accessible={false} resizeMode="contain" style={s.unlockArt} />
                 </View>
                 <View style={s.unlockCopy}>
@@ -308,7 +317,6 @@ export default function FightersScreen() {
 
 function FighterShowcase({ hero, outfit, height }: { hero: Hero; outfit: Look; height?: number }) {
   const [bounds, setBounds] = useState({ width: 0, height: 0 });
-  const classic = !wearsOutfits(hero.id) || outfit === "classic";
   const stageWidth = Math.max(80, bounds.width);
   const stageHeight = Math.max(80, bounds.height);
 
@@ -319,13 +327,8 @@ function FighterShowcase({ hero, outfit, height }: { hero: Hero; outfit: Look; h
   const platformHeight = platformWidth * 0.28;
   const footLift = platformHeight * 0.62;
 
-  const spriteWidth = classic ? 260 : 112;
-  const spriteHeight = classic ? 370 : 144;
-  const spriteScale = Math.min(figureWidth / spriteWidth, figureHeight / spriteHeight);
-  const spriteCenter = !wearsOutfits(hero.id) ? 130 : hero.id === "chai" ? (classic ? 113 : 49) : (classic ? 115 : 49.5);
-  const spriteSole = classic ? battleFootAnchors[hero.id] : hero.id === "chai" ? 137 : 138;
-  const spriteX = (spriteWidth / 2 - spriteCenter) * spriteScale;
-  const spriteY = (figureHeight - spriteHeight * spriteScale) / 2 + (spriteHeight - spriteSole) * spriteScale;
+  const spriteScale = Math.min(figureWidth / fighterPicture.width, figureHeight / fighterPicture.height);
+  const spriteY = (figureHeight - fighterPicture.height * spriteScale) / 2 + (fighterPicture.height - fighterPicture.sole) * spriteScale;
 
   return (
     <View
@@ -334,7 +337,7 @@ function FighterShowcase({ hero, outfit, height }: { hero: Hero; outfit: Look; h
     >
       {bounds.width > 0 ? <LobbyHeroStage hero={hero.id} outfit={outfit} name={hero.name} width={stageWidth} fighter={figureHeight}
         platformArt={cartoonArt.platform} platform={{ width: platformWidth, height: platformHeight, lift: footLift }}
-        picture={{ width: figureWidth, height: figureHeight, transform: [{ translateX: spriteX }, { translateY: spriteY }] }} /> : null}
+        picture={{ width: figureWidth, height: figureHeight, transform: [{ translateY: spriteY }] }} /> : null}
     </View>
   );
 }
@@ -356,7 +359,7 @@ function FighterCard({ hero, owned, selected, compact, tiny, onPress }: {
         <View style={[s.cardLabelBand, selected && s.cardLabelBandSelected]} />
       </View>
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, !selected && s.inactiveFrame]}>
-        <SkinSurface kind={selected ? "frame-selected" : "frame-card"} corner={14} />
+        <SkinSurface kind={selected ? "frame-selected" : "frame-card"} />
       </View>
       <View style={s.cardBody}>
         <Image
@@ -368,18 +371,18 @@ function FighterCard({ hero, owned, selected, compact, tiny, onPress }: {
         />
       </View>
       <View style={[s.cardNameWrap, tiny && s.tinyNameWrap]}>
-        <Text numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.78} style={[s.cardName, tiny && s.tinyName, selected && s.selectedName]}>
+        <Text numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.78} style={[s.cardName, compact && s.compactCardName, tiny && s.tinyName, selected && s.selectedName]}>
           {hero.name}
         </Text>
       </View>
       {selected && owned ? (
-        <View style={s.statusBadge}>
-          <SkinSurface kind="utility" corner={8} />
+        <View style={[s.statusBadge, tiny && s.tinyBadge]}>
+          <SkinSurface kind="utility" corner={9} />
           <Image source={cartoonArt["icon-check"]} accessible={false} resizeMode="contain" style={s.badgeIcon} />
         </View>
       ) : !owned ? (
-        <View style={s.statusBadge}>
-          <SkinSurface kind="utility" corner={8} />
+        <View style={[s.statusBadge, tiny && s.tinyBadge]}>
+          <SkinSurface kind="utility" corner={9} />
           <Image source={cartoonArt["icon-lock"]} accessible={false} resizeMode="contain" style={s.badgeIcon} />
         </View>
       ) : null}
@@ -396,30 +399,31 @@ const s = StyleSheet.create({
   showcase: { width: "100%", alignItems: "center", justifyContent: "flex-end", minWidth: 0 },
   wideShowcase: { flex: 1, minHeight: 0 },
   recordPill: { paddingHorizontal: 14, paddingVertical: 6 },
-  record: { color: "#fff0d2", fontSize: 12, lineHeight: 15, fontWeight: "900", textAlign: "center" },
+  record: { color: colors.cream, fontSize: 12, lineHeight: 15, fontWeight: "900", textAlign: "center" },
   console: { flex: 1.2, minWidth: 0, minHeight: 0, padding: 16, gap: 10 },
   wideConsole: { height: "100%", maxHeight: 410, alignSelf: "center" },
-  compactConsole: { padding: 11, gap: 6 },
-  tinyConsole: { padding: 9, gap: 4 },
+  compactConsole: { paddingHorizontal: 16, paddingVertical: 12, gap: 6 },
+  tinyConsole: { flex: 1.75, paddingHorizontal: 13, paddingVertical: 11, gap: 4 },
   headerRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, borderBottomWidth: 1, borderBottomColor: "#9b6e785e", paddingBottom: 6 },
   details: { flex: 1, minWidth: 0 },
-  fighterName: { color: "#fff0d2", fontSize: 28, lineHeight: 32, fontWeight: "900" },
+  fighterName: { color: colors.cream, fontSize: 28, lineHeight: 32, fontWeight: "900" },
   compactName: { fontSize: 22, lineHeight: 25 },
-  tag: { color: "#dcc1bd", fontSize: 12, lineHeight: 15, fontWeight: "700" },
+  tag: { color: colors.lilac, fontSize: 12, lineHeight: 15, fontWeight: "700" },
   walletPill: { flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 12, paddingVertical: 6, minHeight: 34 },
-  walletText: { color: "#ffdb87", fontSize: 13, fontWeight: "900", fontVariant: ["tabular-nums"] },
+  walletText: { color: colors.gold, fontSize: 13, fontWeight: "900", fontVariant: ["tabular-nums"] },
   rosterSection: { gap: 4 },
   sectionHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  sectionTitle: { color: "#ffdda0", fontSize: 14, lineHeight: 17, fontWeight: "900", textTransform: "uppercase" },
-  sectionMeta: { color: "#dac4d7", fontSize: 12, lineHeight: 15, fontWeight: "800" },
+  sectionTitle: { color: colors.gold, fontSize: 14, lineHeight: 17, fontWeight: "900", textTransform: "uppercase" },
+  sectionMeta: { color: colors.lilac, fontSize: 12, lineHeight: 15, fontWeight: "800" },
   rosterRow: { flexDirection: "row", gap: 8 },
+  tinyRow: { gap: 4 },
   card: { flex: 1, minWidth: 0, minHeight: 108, paddingHorizontal: 8, paddingVertical: 8, alignItems: "center", justifyContent: "space-between", gap: 3 },
   compactCard: { minHeight: 84, paddingVertical: 6, paddingHorizontal: 6 },
-  tinyCard: { minHeight: 68, paddingHorizontal: 4, gap: 0 },
+  tinyCard: { minHeight: 80, paddingHorizontal: 4, gap: 0 },
   cardInner: { position: "absolute", top: 6, bottom: 6, left: 6, right: 6, borderRadius: 10, overflow: "hidden" },
   cardStage: { flex: 1, backgroundColor: "#361d4e" },
   cardStageSelected: { backgroundColor: "#4f2a70" },
-  cardLabelBand: { height: 30, backgroundColor: "#fff0d2", borderTopWidth: 1, borderTopColor: "#d9b489" },
+  cardLabelBand: { height: 30, backgroundColor: colors.cream, borderTopWidth: 1, borderTopColor: "#d9b489" },
   cardLabelBandSelected: { backgroundColor: "#43245f", borderTopColor: "#ffbe3666" },
   cardBody: { flex: 1, alignItems: "center", justifyContent: "center" },
   cardNameWrap: { minHeight: 26, paddingHorizontal: 4, alignItems: "center", justifyContent: "center" },
@@ -427,34 +431,39 @@ const s = StyleSheet.create({
   pressedCard: { transform: [{ scale: 0.97 }], opacity: 0.86 },
   inactiveFrame: { opacity: 0.86 },
   statusBadge: { position: "absolute", right: 7, top: 7, width: 22, height: 22, alignItems: "center", justifyContent: "center" },
+  tinyBadge: { right: 3, top: 3, width: 18, height: 18 },
   badgeIcon: { width: 14, height: 14 },
   avatar: { height: 50, width: 50 },
   compactAvatar: { height: 38, width: 38 },
   tinyAvatar: { height: 30, width: 30 },
   lockedAvatar: { opacity: 0.74 },
-  cardName: { color: "#482b40", fontSize: 11, lineHeight: 13, fontWeight: "900", textAlign: "center" },
-  tinyName: { fontSize: 8, lineHeight: 10 },
-  selectedName: { color: "#fff0d2" },
+  cardName: { color: colors.ink, fontSize: 12, lineHeight: 15, fontWeight: "900", textAlign: "center" },
+  compactCardName: { fontSize: 11, lineHeight: 14, letterSpacing: -0.2 },
+  tinyName: { fontSize: 10.5, lineHeight: 12, letterSpacing: -0.3 },
+  selectedName: { color: colors.cream },
   outfitSection: { gap: 4 },
   outfitRow: { flexDirection: "row", gap: 6 },
   outfitChip: { flex: 1, minWidth: 0, minHeight: 40, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, paddingHorizontal: 7, paddingVertical: 5 },
   outfitChipCompact: { minHeight: 36, paddingHorizontal: 5, gap: 4 },
   disabledChip: { opacity: 0.62 },
-  swatch: { width: 12, height: 12, borderRadius: 6, borderWidth: 1.5, borderColor: "#482b40" },
+  swatch: { width: 12, height: 12, borderRadius: 6, borderWidth: 1.5, borderColor: colors.ink },
   outfitCopy: { flexShrink: 1, minWidth: 0 },
-  outfitName: { color: "#482b40", fontSize: 11, lineHeight: 13, fontWeight: "900" },
+  outfitName: { color: colors.ink, fontSize: 12, lineHeight: 15, fontWeight: "900" },
   outfitNameEquipped: { color: "#2b1606" },
-  outfitCost: { color: "#795842", fontSize: 9, lineHeight: 11, fontWeight: "900" },
+  outfitCost: { color: colors.muted, fontSize: 12, lineHeight: 15, fontWeight: "900" },
   chipIcon: { width: 13, height: 13 },
   scoutNote: { minHeight: 36, justifyContent: "center", paddingHorizontal: 12, paddingVertical: 6 },
-  scoutNoteText: { color: "#694638", fontSize: 12, fontWeight: "800", textAlign: "center" },
+  scoutNoteText: { color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: "center" },
+  weapon: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 10, backgroundColor: "#2a0f3a80" },
+  weaponName: { color: colors.gold, fontSize: 13, lineHeight: 17, fontWeight: "900" },
+  quote: { flexShrink: 1, color: colors.cream, fontSize: 13, lineHeight: 17, fontWeight: "800" },
   footer: { marginTop: "auto" },
   unlockCard: { flexDirection: "row", alignItems: "center", gap: 12 },
   unlockThumb: { width: 68, height: 68, padding: 6, alignItems: "center", justifyContent: "center" },
   unlockArt: { width: "100%", height: "100%" },
   unlockCopy: { flex: 1, minWidth: 0, gap: 4 },
-  unlockDetail: { color: "#fff0d2", fontSize: 13, lineHeight: 17, fontWeight: "700" },
+  unlockDetail: { color: colors.cream, fontSize: 13, lineHeight: 17, fontWeight: "700" },
   unlockCost: { flexDirection: "row", alignItems: "center", gap: 5 },
-  unlockCostText: { color: "#ffdb87", fontSize: 15, fontWeight: "900", fontVariant: ["tabular-nums"] },
-  unlockAfter: { color: "#dfc8dc", fontSize: 11, fontWeight: "800", fontVariant: ["tabular-nums"] },
+  unlockCostText: { color: colors.gold, fontSize: 15, fontWeight: "900", fontVariant: ["tabular-nums"] },
+  unlockAfter: { color: colors.lilac, fontSize: 12, fontWeight: "800", fontVariant: ["tabular-nums"] },
 });

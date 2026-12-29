@@ -135,7 +135,13 @@ export function buildSantaModel(): { scene: THREE.Object3D; animations: THREE.An
     dress(fore, [limb(0.08, 0.07, 0.265, red), fluff(0.064, 0.03, [0, -0.26, 0], [1, 1, 1], 8)]);
     // The rig measures the palm along +y, so the hand bone points down the arm.
     hand.rotation.x = Math.PI;
-    dress(hand, [ball(0.068, mitten, [0, 0.062, 0], [0.85, 1.2, 1.05]), ball(0.03, mitten, [-sign * 0.012, 0.045, -0.064], [1, 1.5, 1], [-0.6, 0, 0])]);
+    dress(hand, [
+      // Chunky knitted mittens: a round paw, a real thumb and a ribbed cuff with a snowflake on the back.
+      ball(0.07, mitten, [-sign * 0.006, 0.078, 0.004], [0.8, 1.28, 1.04]),
+      { geometry: sweep([[0, 0.028, -0.036], [-sign * 0.012, 0.062, -0.082], [-sign * 0.02, 0.104, -0.094]], (t) => 0.03 - t * 0.005, 6, 9), paint: mitten }, ball(0.0252, mitten, [-sign * 0.02, 0.104, -0.094]),
+      ...[0, 1, 2].map((i): Part => ({ geometry: new THREE.TorusGeometry(0.056 - Math.abs(i - 1) * 0.001, 0.009, 5, 16), paint: i % 2 ? "#ffffff" : "#1f7d43", at: [0, 0.002 + i * 0.014, 0], turn: [Math.PI / 2, 0, 0], size: [0.9, 1, 1] })),
+      ...[0, 1, 2].map((i): Part => ({ geometry: new THREE.CapsuleGeometry(0.0042, 0.044, 2, 5), paint: "#ffffff", at: [sign * 0.049, 0.085, 0.004], turn: [(i * Math.PI) / 3, 0, 0] })),
+    ]);
 
     const thigh = skeleton(`thigh${side}`, hips, sign * 0.115, -0.03);
     const shin = skeleton(`shin${side}`, thigh, 0, -0.305, 0.008);

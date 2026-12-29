@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { StyleSheet, View } from "react-native";
 import { Pressable } from "@/components/game/tap-pressable";
 import { useProfile } from "@/game/podium/profile";
@@ -16,8 +17,8 @@ export function SaveStatus() {
 }
 
 const styles = StyleSheet.create({
-  notice: { flexDirection: "row", alignItems: "center", paddingHorizontal: 10, backgroundColor: "#302039", borderRadius: 8, gap: 8 },
-  message: { color: "#fff0d2", fontSize: 13 },
+  notice: { flexDirection: "row", alignItems: "center", paddingHorizontal: 10, backgroundColor: colors.night, borderRadius: 8, gap: 8 },
+  message: { color: colors.cream, fontSize: 13 },
   description: { flex: 1 },
   action: { marginLeft: "auto", minHeight: 44, justifyContent: "center", paddingHorizontal: 8 },
 });

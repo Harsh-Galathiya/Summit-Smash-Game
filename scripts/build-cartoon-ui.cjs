@@ -3,16 +3,21 @@ const path = require('node:path');
 const sharp = require('sharp');
 const root = path.resolve(__dirname, '..');
 const dir = path.join(root, 'assets/ui');
+// [folder, width, height, cap]. Frames are only drawn from their nine pieces, so their middle is kept tiny.
+const framed = (folder, cap, middle = 8) => [folder, cap * 2 + middle, cap * 2 + middle, cap];
 const definitions = {
-  'panel-cream':['panels',240,160,24], 'panel-purple':['panels',240,100,26],
-  'frame-card':['cards',120,160,24], 'frame-selected':['cards',120,160,24],
-  'reward-today':['cards',180,140,24], 'reward-claimed':['cards',180,140,24], 'reward-finale':['cards',144,192,26],
-  utility:['buttons',48,48,16], wallet:['wallet',180,44,20],
-  platform:['cards',280,96,0], 'progress-track':['progress',120,24,10], 'progress-fill':['progress',120,20,8], 'progress-fill-red':['progress',120,20,8],
-  'button-gold-pressed':['buttons',240,56,22], 'utility-pressed':['buttons',48,48,16], 'utility-disabled':['buttons',48,48,16],
-  'toggle-on':['progress',56,28,0], 'toggle-off':['progress',56,28,0],
+  'panel-cream':framed('panels',28), 'panel-purple':framed('panels',24),
+  'frame-card':framed('cards',26), 'frame-selected':framed('cards',26),
+  'reward-today':framed('cards',24), 'reward-claimed':framed('cards',24), 'reward-finale':framed('cards',24),
+  utility:framed('buttons',20,4), 'utility-pressed':framed('buttons',20,4), 'utility-disabled':framed('buttons',20,4),
+  'tile-gold':framed('buttons',22), 'tile-gold-pressed':framed('buttons',22),
+  wallet:['wallet',48,41,20], 'progress-track':['progress',32,25,12], 'progress-fill':['progress',28,20,9], 'progress-fill-red':['progress',28,20,9],
+  'toggle-on':['progress',60,33,0], 'toggle-off':['progress',60,33,0],
+  platform:['cards',280,99,0],
+  'ribbon-left':['popups',70,48,0], 'ribbon-band':['popups',4,48,0], 'ribbon-right':['popups',78,48,0], 'ribbon-crown':['popups',125,82,0],
 };
-for (const tone of ['gold','blue','green','red','gray']) definitions['button-'+tone]=['buttons',240,56,22];
+for (const tone of ['gold','gold-pressed','blue','green','red','gray']) definitions['button-'+tone]=['buttons',60,56,26];
+for (const name of ['giant','bouncy','dizzy']) definitions['special-'+name]=['icons',40,40,0];
 for (const name of ['coin','diamond','chest','gift','trophy','coin-stack','diamond-stack']) definitions[name]=['rewards',96,96,0];
 for (const name of ['battle','fighters','arenas','settings','pause','back','close','replay','home','help','shop','check','wind','lock','chevron']) definitions['icon-'+name]=['icons',40,40,0];
 for (const name of ['pull','aim','release']) definitions['tutorial-'+name]=['tutorial',160,104,0];
@@ -20,13 +25,17 @@ definitions.wordmark=['branding',450,300,0];
 
 async function run() {
   const manifest=[];
+  // Old exports go first, so a renamed or resized piece never leaves files behind.
+  for (const category of new Set(Object.values(definitions).map(([folder]) => folder))) fs.rmSync(path.join(dir,category),{recursive:true,force:true});
   for (const [name,[category,w,h,cap]] of Object.entries(definitions)) {
     const source=path.join(dir,'source',name+'.webp');
     if (!fs.existsSync(source)) throw new Error('Missing generated master: '+name);
     const dest=path.join(dir,category); fs.mkdirSync(dest,{recursive:true});
     // Trim empty margins only; preserve natural aspect ratio for non-9-sliced icons/artwork.
-    const resizeFit = cap > 0 || name === 'platform' || name.startsWith('toggle-') ? 'fill' : 'contain';
-    const normalized=await sharp(source).trim({threshold:12}).resize(w*3,h*3,{fit:resizeFit,background:{r:0,g:0,b:0,alpha:0}}).png().toBuffer();
+    const drawn = cap > 0 || name.startsWith('ribbon-');
+    const resizeFit = drawn || name === 'platform' || name.startsWith('toggle-') ? 'fill' : 'contain';
+    const master = drawn ? sharp(source) : sharp(source).trim({threshold:12});
+    const normalized=await master.resize(w*3,h*3,{fit:resizeFit,background:{r:0,g:0,b:0,alpha:0}}).png().toBuffer();
     const files=[];
     for (const density of [1,2,3]) {
       const suffix=density===1?'':`@${density}x`;

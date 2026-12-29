@@ -5,13 +5,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeIn, FadeOut, ReduceMotion, ZoomIn, useReducedMotion } from 'react-native-reanimated';
 import { router, useLocalSearchParams } from 'expo-router';
 import { arenas, type ArenaId } from '@/game/podium/catalog';
-import { gameTheme } from '@/game/podium/design-system';
+import { colors } from '@/game/podium/design-system';
 import { cartoonArt } from '@/game/podium/cartoon-art';
 import { useProfile } from '@/game/podium/profile';
 import { Image } from './game-image';
 import { PodiumText as Text } from './podium-text';
 import { Button, GameScreenHeader, UtilityButton } from './podium-ui';
-import { IllustratedFrame } from './illustrated-frame';
 import { SkinSurface } from './skin-surface';
 import { useGameLayout } from './use-game-layout';
 
@@ -32,14 +31,14 @@ function SelectedBadge({ small = false, label = 'Highlighted arena' }: { small?:
 function ArenaPreview({ arena, saved, width, compact }: { arena: Arena; saved: boolean; width: number; compact: boolean }) {
   return <View style={[s.preview, { width, height: width * 9 / 16 }]}>
     <View style={s.previewWindow}>
-      <SkinSurface kind="panel-cream" corner={12} />
+      <SkinSurface kind="panel-cream" />
       <Animated.View key={arena.id} entering={postcard} exiting={exit} style={s.previewImage}>
         <Image source={arena.image} resizeMode="contain" accessibilityLabel={`${arena.name} arena preview`} style={s.fill} />
       </Animated.View>
     </View>
-    <IllustratedFrame kind="preview-frame" corner={compact ? 16 : 20} />
+    <SkinSurface kind="frame-selected" corner={compact ? 20 : 26} />
     {saved && <SelectedBadge label="Current arena" />}
-    <View style={[s.previewName, compact && s.previewNameCompact]}><IllustratedFrame kind="name-plate" corner={12} />
+    <View style={[s.previewName, compact && s.previewNameCompact]}><SkinSurface kind="panel-purple" />
       <Text accessibilityLiveRegion="polite" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} maxFontSizeMultiplier={1.3} style={[s.previewNameText, compact && s.previewNameTextCompact]}>{arena.name}</Text>
     </View>
   </View>;
@@ -51,11 +50,11 @@ const ArenaCard = memo(function ArenaCard({ arena, active, width, height, onChoo
     onPress={() => onChoose(arena.id)} style={({ pressed }) => [s.card, { width, height }, pressed && s.pressed]}>
     <View style={s.cardWindow}><Image source={arena.image} accessible={false} resizeMode="cover" style={s.fill} /></View>
     <Animated.View key={active ? 'active' : 'normal'} entering={highlight} pointerEvents="none" style={s.cardFrame}>
-      <IllustratedFrame kind={active ? 'preview-frame' : 'card-frame'} corner={12} />
+      <SkinSurface kind={active ? 'frame-selected' : 'frame-card'} />
     </Animated.View>
     {active && <SelectedBadge small />}
-    <View style={s.cardName}>{active ? <IllustratedFrame kind="name-plate" corner={10} /> : <SkinSurface corner={10} />}
-      <Text maxFontSizeMultiplier={1.25} style={[s.cardNameText, !active && s.cardNameInactive]}>{arena.name}</Text>
+    <View style={s.cardName}><SkinSurface kind={active ? "panel-purple" : "panel-cream"} corner={active ? 11 : 12} />
+      <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} maxFontSizeMultiplier={1.25} style={[s.cardNameText, !active && s.cardNameInactive]}>{arena.name}</Text>
     </View>
   </Pressable>;
 });
@@ -91,6 +90,8 @@ export function ArenaSelectionScreen() {
   const arena = arenas[index];
   // On short phones fit the complete landmark, rather than stretching a wide matte.
   const previewWidth = Math.min(Math.min(width, 1440) * 0.58, Math.max(180, width - 160), previewRowHeight > 16 ? Math.min(420, previewRowHeight - 16) * 16 / 9 : width * 0.58);
+  // All six arenas fit side by side, so none is hidden past the edge.
+  const cardWidth = Math.max(94, Math.min(compact ? 160 : 224, Math.floor((Math.min(width, 1440) - (compact ? 32 : 48) - cardGap * (arenas.length - 1)) / arenas.length)));
   const choose = useCallback((id: ArenaId) => setChosen(id), []);
   const move = (step: number) => setChosen(arenas[(index + step + arenas.length) % arenas.length].id);
   const goBack = () => router.canGoBack() ? router.back() : router.replace('/');
@@ -106,11 +107,11 @@ export function ArenaSelectionScreen() {
       <Animated.View entering={enter} style={[s.content, compact && s.contentCompact]}>
         <GameScreenHeader title="CHOOSE ARENA" onBack={goBack} compact={compact} inset={false} />
         <View style={s.previewRow} onLayout={({ nativeEvent: { layout } }) => setPreviewRowHeight(layout.height)}>
-          <UtilityButton icon="back" label="Previous arena" onPress={() => move(-1)} disabled={arenas.length < 2} />
+          <UtilityButton icon="previous" label="Previous arena" onPress={() => move(-1)} disabled={arenas.length < 2} />
           <ArenaPreview arena={arena} saved={profile.arena === chosen} width={previewWidth} compact={compact} />
           <UtilityButton icon="next" label="Next arena" onPress={() => move(1)} disabled={arenas.length < 2} />
         </View>
-        <ArenaCardList chosen={chosen} onChoose={choose} height={compact ? 64 : 104} cardWidth={compact ? 136 : 176} />
+        <ArenaCardList chosen={chosen} onChoose={choose} height={compact ? 64 : 104} cardWidth={cardWidth} />
         <View style={s.actionRow}><Button compact={compact} disabled={!storageReady} icon={selection ? undefined : 'battle'} label={`${selection ? 'Select' : 'Battle in'} ${arena.name}`} onPress={confirm} style={s.battleButton}>
           {selection ? 'Select arena' : 'Battle'}
         </Button></View>
@@ -124,9 +125,9 @@ const s = StyleSheet.create({
 
 
   previewRow: { flex: 1, minHeight: 88, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 16, paddingBottom: 16 }, preview: { height: '100%', maxHeight: 420 }, previewWindow: { position: 'absolute', top: 7, bottom: 7, left: 7, right: 7, borderRadius: 10, overflow: 'hidden' }, previewImage: { ...StyleSheet.absoluteFill },
-  previewName: { position: 'absolute', bottom: -16, left: '18%', right: '18%', minHeight: 40, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 6 }, previewNameCompact: { left: '6%', right: '6%', minHeight: 32, paddingVertical: 4 }, previewNameText: { color: '#fff0d2', fontSize: 20, lineHeight: 26, fontWeight: '900', textAlign: 'center' }, previewNameTextCompact: { fontSize: 16, lineHeight: 24 },
+  previewName: { position: 'absolute', bottom: -16, left: '18%', right: '18%', minHeight: 40, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 6 }, previewNameCompact: { left: '6%', right: '6%', minHeight: 32, paddingVertical: 4 }, previewNameText: { color: colors.cream, fontSize: 20, lineHeight: 26, fontWeight: '900', textAlign: 'center' }, previewNameTextCompact: { fontSize: 16, lineHeight: 24 },
   badge: { position: 'absolute', right: 12, top: 12, width: 32, height: 32, alignItems: 'center', justifyContent: 'center' }, smallBadge: { right: 6, top: 4, width: 24, height: 24 }, check: { width: 24, height: 24 }, smallCheck: { width: 18, height: 18 },
-  cardList: { paddingBottom: 4 }, card: { paddingBottom: 4 }, cardFrame: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 16 }, cardWindow: { position: 'absolute', top: 6, left: 6, right: 6, bottom: 22, borderRadius: 8, overflow: 'hidden' }, cardName: { position: 'absolute', left: 0, right: 0, bottom: 0, minHeight: 28, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8, paddingVertical: 4 }, cardNameText: { color: '#fff0d2', fontSize: 12, lineHeight: 16, fontWeight: '900', textAlign: 'center' },
-  cardNameInactive: { color: gameTheme.colors.ink },
+  cardList: { paddingBottom: 4 }, card: { paddingBottom: 4 }, cardFrame: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 16 }, cardWindow: { position: 'absolute', top: 6, left: 6, right: 6, bottom: 22, borderRadius: 8, overflow: 'hidden' }, cardName: { position: 'absolute', left: 0, right: 0, bottom: 0, minHeight: 28, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, paddingVertical: 4 }, cardNameText: { color: colors.cream, fontSize: 12, lineHeight: 16, fontWeight: '900', textAlign: 'center' },
+  cardNameInactive: { color: colors.ink },
   actionRow: { alignItems: 'center' }, battleButton: { minWidth: 240, maxWidth: 360, width: '36%' }, pressed: { transform: [{ translateY: 2 }], opacity: 0.9 },
 });

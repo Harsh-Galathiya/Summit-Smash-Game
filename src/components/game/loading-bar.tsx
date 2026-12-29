@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, { Easing, FadeInDown, FadeOutUp, ReduceMotion, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
@@ -44,8 +45,8 @@ export function LoadingBar({ progress, width, lines }: { progress: number; width
     <FunnyLines lines={lines} />
     <View>
       <View style={s.track}>
-        <SkinSurface kind="progress-track" corner={6} />
-        <Animated.View style={[s.fill, bar]}><SkinSurface kind="progress-fill" corner={5} /></Animated.View>
+        <SkinSurface kind="progress-track" />
+        <Animated.View style={[s.fill, bar]}><SkinSurface kind="progress-fill" /></Animated.View>
       </View>
       <Animated.View pointerEvents="none" style={[s.cup, cup]}><Image source={battleCup} accessible={false} resizeMode="contain" fadeDuration={0} style={s.cupArt} /></Animated.View>
     </View>
@@ -56,7 +57,7 @@ const s = StyleSheet.create({
   loader: { paddingHorizontal: inset, paddingTop: 10, paddingBottom: 15, gap: 9 },
   lines: { height: 20, alignItems: "center", justifyContent: "center" },
   line: { position: "absolute", left: 0, right: 0, alignItems: "center" },
-  text: { color: "#fff0cf", fontWeight: "800", fontSize: 14, lineHeight: 19 },
+  text: { color: colors.cream, fontWeight: "800", fontSize: 14, lineHeight: 19 },
   track: { height: 13, borderRadius: 6, overflow: "hidden" },
   fill: { flex: 1, transformOrigin: "left center" },
   cup: { position: "absolute", left: 0, top: -11, width: 30, height: 30 },

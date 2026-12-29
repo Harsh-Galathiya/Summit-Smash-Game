@@ -9,17 +9,24 @@ const pad = (buffer, fill) => Buffer.concat([buffer, Buffer.alloc((4 - (buffer.l
 // line: where the painting's own foreground starts (0 top, 1 bottom); the 3D ground begins there.
 // strip: the part of the left side, without the landmark, that is reused to widen the view.
 // twin: mirror the right edge instead, for buildings that run out of the picture.
-// cut: drop objects sliced by the right edge. branches: [x0, x1, y0, y1] areas whose cropped
-// tree branches are replaced by sky, because half a tree cannot be widened; wipe also clears clouds
-// that the branches overlapped.
+// cut: drop objects sliced by the right edge. The join with the reused strip follows the path where both
+// pictures look most alike, so no bush, wall or cloud is cut by a straight or blurry line.
+// clear: [x0, x1, y0, y1] areas that become open sky: cropped tree branches and clouds that would be sliced.
+// whole: objects of the strip that must not be cut by the join.
+// Complete clouds are painted back afterwards, behind the landmark.
 const arenas = {
-  palace: { line: 0.79, twin: true },
-  'great-wall': { line: 0.785, twin: true, wipe: true, branches: [[0, 0.32, 0, 0.26]] },
-  'taj-mahal': { line: 0.83, strip: 0.3, wipe: true, branches: [[0, 0.36, 0, 0.14], [0, 0.3, 0.14, 0.3], [0, 0.15, 0.3, 0.372], [0, 0.03, 0.372, 0.41]] },
-  'liberty-harbor': { line: 0.77, strip: 0.44, cut: 0.93, branches: [[0, 0.36, 0, 0.262], [0, 0.045, 0.262, 0.36]] },
-  colosseum: { line: 0.71, strip: 0.44, cut: 0.94, branches: [[0, 0.42, 0, 0.31]] },
-  'eiffel-tower': { line: 0.785, strip: 0.55, cut: 0.93, wipe: true, branches: [[0, 0.4, 0, 0.12], [0, 0.34, 0.12, 0.32], [0.125, 0.34, 0.27, 0.36], [0, 0.06, 0.32, 0.46]] },
+  palace: { line: 0.79, twin: true, clear: [[0, 0.205, 0.01, 0.165], [0.915, 1, 0.07, 0.165]] },
+  'great-wall': { line: 0.785, twin: true, clear: [[0, 0.32, 0, 0.26], [0.945, 1, 0.19, 0.265]] },
+  'taj-mahal': { line: 0.83, strip: 0.3, clear: [[0, 0.3, 0, 0.305], [0.3, 0.36, 0, 0.14], [0, 0.15, 0.3, 0.372], [0, 0.03, 0.372, 0.41], [0, 0.012, 0.4, 0.42], [0.17, 0.33, 0.33, 0.402], [0.765, 1, 0, 0.152], [0.943, 1, 0.31, 0.41]] },
+  'liberty-harbor': { line: 0.77, strip: 0.44, cut: 0.93, whole: [[0, 0.112], [0.315, 0.53]], clear: [[0, 0.52, 0, 0.19], [0, 0.36, 0.18, 0.262], [0.081, 0.36, 0.25, 0.289], [0.0885, 0.36, 0.28, 0.296], [0.103, 0.36, 0.25, 0.32], [0.03, 0.0745, 0.24, 0.292], [0, 0.045, 0.262, 0.36], [0.834, 1, 0, 0.15], [0.9, 1, 0.24, 0.345], [0.84, 0.95, 0.345, 0.41]] },
+  colosseum: { line: 0.71, strip: 0.44, cut: 0.94, clear: [[0, 0.42, 0, 0.32], [0.14, 0.42, 0.31, 0.342], [0.845, 1, 0.13, 0.27], [0.885, 0.95, 0.29, 0.385]] },
+  'eiffel-tower': { line: 0.785, strip: 0.55, cut: 0.93, clear: [[0, 0.4, 0, 0.12], [0, 0.34, 0.12, 0.325], [0.103, 0.34, 0.27, 0.36], [0, 0.088, 0.3, 0.345], [0, 0.074, 0.31, 0.46], [0.79, 1, 0.12, 0.3], [0.81, 0.945, 0.33, 0.42]] },
 };
+// A complete cloud of the same painter for each kind of sky: [picture, x0, x1, y0, y1].
+const cloudOf = { blue: ['colosseum', 0.64, 0.92, 0.005, 0.152], violet: ['great-wall', 0.515, 0.745, 0.02, 0.15] };
+const blueSkies = ['liberty-harbor', 'colosseum'];
+// Where the clouds float: middle and height as parts of the wide picture, size, mirrored.
+const clouds = [[0.05, 0.36, 0.7, 0], [0.14, 0.2, 1.05, 1], [0.24, 0.42, 0.62, 0], [0.33, 0.12, 0.85, 0], [0.45, 0.3, 0.75, 1], [0.57, 0.09, 0.7, 0], [0.7, 0.2, 0.95, 1], [0.81, 0.4, 0.6, 0], [0.87, 0.1, 0.8, 0], [0.96, 0.28, 1, 1]];
 const side = 0.55; // extra width on each side, in picture widths
 const sky = 0.27; // extra sky above, in picture heights
 const below = 0.02;
@@ -48,59 +55,128 @@ function skyRows(data, w, rows) {
   }));
 }
 
-function clearBranches(data, w, h, areas, rows, wipe) {
-  const grow = 5;
+function clearSky(data, w, h, areas, rows) {
   for (const [x0, x1, y0, y1] of areas) {
     const left = Math.round(x0 * w), right = Math.round(x1 * w), top = Math.round(y0 * h), bottom = Math.round(y1 * h);
-    const hit = new Uint8Array(w * h);
     for (let y = top; y < bottom; y++) for (let x = left; x < right; x++) {
       const i = (y * w + x) * 3;
-      if (!wipe && isSky(data[i], data[i + 1], data[i + 2])) continue;
-      for (let v = Math.max(top, y - grow); v <= Math.min(bottom - 1, y + grow); v++) hit.fill(1, v * w + Math.max(left, x - grow), v * w + Math.min(right, x + grow + 1));
+      // Fade into the painted sky, so a lamp's glow is not cut by a straight edge.
+      const edge = isSky(data[i], data[i + 1], data[i + 2]) ? Math.min(1, (bottom - y) / 5, x1 < 1 ? (right - x) / 5 : 1, x0 ? (x - left) / 5 : 1) : 1;
+      for (let c = 0; c < 3; c++) data[i + c] += (rows[y][c] - data[i + c]) * edge;
     }
-    for (let y = top; y < bottom; y++) for (let x = left; x < right; x++)
-      if (hit[y * w + x]) {
-        const i = (y * w + x) * 3;
-        // Fade back into the painted sky, so a lamp's glow is not cut by a straight edge.
-        const edge = isSky(data[i], data[i + 1], data[i + 2]) ? Math.min(1, (bottom - y) / 40, (right - x) / 40) : 1;
-        for (let c = 0; c < 3; c++) data[i + c] += (rows[y][c] - data[i + c]) * edge;
-      }
   }
 }
 
-async function panorama(id, { line, strip = 0.5, twin, cut = 1, branches = [], wipe = false }) {
+/** The path from top to bottom where two pictures differ least. `a` and `b` give the pixel at (column, row). */
+function quietPath(a, b, width, height) {
+  const cost = new Float32Array(width * height), from = new Int8Array(width * height);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    let here = 0;
+    for (let c = 0; c < 3; c++) here += Math.abs(a(x, y, c) - b(x, y, c)) + Math.abs(a(x + 1, y, c) - b(x + 1, y, c));
+    if (!y) { cost[x] = here; continue; }
+    let best = Infinity;
+    for (const d of [0, -1, 1, -2, 2]) {
+      if (x + d < 0 || x + d >= width) continue;
+      const v = cost[(y - 1) * width + x + d] + Math.abs(d) * 4;
+      if (v < best) { best = v; from[y * width + x] = d; }
+    }
+    cost[y * width + x] = best + here;
+  }
+  let x = 0;
+  for (let i = 1; i < width; i++) if (cost[(height - 1) * width + i] < cost[(height - 1) * width + x]) x = i;
+  const total = cost[(height - 1) * width + x], path = new Int32Array(height);
+  for (let y = height - 1; y >= 0; y--) { path[y] = x; x += from[y * width + x]; }
+  return { total, path };
+}
+
+const read = async (id) => {
   const { data, info } = await sharp(path.join(root, `assets/ui/locations/${id}.webp`)).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const { width: w, height: h } = info;
+  return { data, w: info.width, h: info.height };
+};
+
+/** How a complete cloud differs from the sky behind it. */
+async function cutCloud(kind) {
+  const [id, x0, x1, y0, y1] = cloudOf[kind], { data, w, h } = await read(id);
+  const left = Math.round(x0 * w), top = Math.round(y0 * h), cw = Math.round((x1 - x0) * w), ch = Math.round((y1 - y0) * h), light = new Float32Array(cw * ch * 3);
+  for (let y = 0; y < ch; y++) {
+    const l = ((top + y) * w + left) * 3, r = l + (cw - 1) * 3;
+    for (let x = 0; x < cw; x++) {
+      const i = l + x * 3, edge = Math.min(1, x / 12, (cw - 1 - x) / 12, y / 6, (ch - 1 - y) / 6);
+      for (let c = 0; c < 3; c++) {
+        const d = data[i + c] - (data[l + c] + (data[r + c] - data[l + c]) * (x / cw));
+        light[(y * cw + x) * 3 + c] = (Math.abs(d) < 4 ? 0 : d) * edge;
+      }
+    }
+  }
+  return { light, cw, ch };
+}
+
+async function panorama(id, { line, strip = 0.5, twin, cut = 1, clear = [], whole = [] }) {
+  const { data, w, h } = await read(id);
   const rows = skyRows(data, w, Math.round(h * 0.47));
-  clearBranches(data, w, h, branches, rows, wipe);
+  clearSky(data, w, h, clear, rows);
   const ext = Math.round(w * side), up = Math.round(h * sky), kept = Math.round(h * (line + below));
   const W = w + ext * 2, H = up + kept, out = Buffer.alloc(W * H * 3);
   const fold = (v, n) => { const m = ((v % (2 * n)) + 2 * n) % (2 * n); return m < n ? m : 2 * n - 1 - m; };
-  const s = Math.round(w * strip), feather = Math.round(w * 0.05), edge = Math.round(w * cut);
+  const s = Math.round(w * strip), edge = Math.round(w * cut), overlap = Math.round(w * 0.13), begin = edge - overlap;
+  // Try many places of the strip; the quietest join wins.
+  let join = null, start = s;
+  if (!twin) for (let at = Math.round(w * 0.16); at <= s; at += 6) {
+    if (whole.some(([from, to]) => at > from * w && at - overlap < to * w)) continue;
+    const found = quietPath((x, y, c) => data[(y * w + begin + x) * 3 + c], (x, y, c) => data[(y * w + fold(at - x, s)) * 3 + c], overlap - 1, kept);
+    if (!join || found.total < join.total) { join = found; start = at; }
+  }
+  // Smooth out faint marks in open sky.
+  for (let y = 0; y < Math.round(h * 0.43); y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 3, off = Math.abs(data[i] - rows[y][0]) + Math.abs(data[i + 1] - rows[y][1]) + Math.abs(data[i + 2] - rows[y][2]), calm = Math.max(0, Math.min(1, (42 - off) / 18));
+    for (let c = 0; c < 3; c++) data[i + c] += (rows[y][c] - data[i + c]) * calm;
+  }
   const slope = rows[0].map((v, c) => (v - rows[60][c]) / 60);
+  const skyAt = (y, c) => Math.max(0, Math.min(255, y < 0 ? rows[0][c] + slope[c] * -y * 0.5 : rows[Math.min(y, rows.length - 1)][c]));
   for (let y = 0; y < H; y++) {
     const sy = y - up;
     for (let x = 0; x < W; x++) {
       const o = (y * W + x) * 3;
       if (sy < 0) {
         // The sky above the painting continues its own gradient.
-        for (let c = 0; c < 3; c++) out[o + c] = Math.max(0, Math.min(255, rows[0][c] + slope[c] * -sy * 0.5));
+        for (let c = 0; c < 3; c++) out[o + c] = skyAt(sy, c);
         continue;
       }
       const px = x - ext;
-      const reused = () => fold(s - 1 - (px - (edge - feather)), s);
       let a, b = 0, mix = 0;
       if (px < 0) a = fold(px, s);
       else if (twin) a = fold(px, w);
-      else if (px < edge - feather) a = px;
-      else if (px < edge) { a = px; b = reused(); mix = (px - (edge - feather)) / feather; } // melt the edge into the strip
-      else a = reused();
+      else if (px < begin) a = px;
+      else {
+        a = Math.min(px, w - 1);
+        b = fold(start - (px - begin), s);
+        mix = Math.max(0, Math.min(1, (px - begin - join.path[sy] + 2) / 4));
+      }
       // Blend the first rows into the added sky.
-      const join = Math.min(1, sy / 24);
+      const blend = Math.min(1, sy / 24);
       for (let c = 0; c < 3; c++) {
         const va = data[(sy * w + a) * 3 + c];
         const v = mix ? va + (data[(sy * w + b) * 3 + c] - va) * mix : va;
-        out[o + c] = rows[0][c] + (v - rows[0][c]) * join;
+        out[o + c] = rows[0][c] + (v - rows[0][c]) * blend;
+      }
+    }
+  }
+  const { light, cw, ch } = await cutCloud(blueSkies.includes(id) ? 'blue' : 'violet');
+  for (const [mx, my, size, mirrored] of clouds) {
+    const wide = Math.round(cw * size), high = Math.round(ch * size), left = Math.round(mx * W - wide / 2), top = Math.round(my * (up + rows.length));
+    for (let y = 0; y < high; y++) for (let x = 0; x < wide; x++) {
+      const X = left + x, Y = top + y;
+      if (X < 0 || X >= W || Y < 0 || Y >= up + rows.length) continue;
+      const u = Math.min(cw - 2, (mirrored ? wide - 1 - x : x) / size), v = Math.min(ch - 2, y / size), i = Math.floor(u), k = Math.floor(v), fu = u - i, fv = v - k, o = (Y * W + X) * 3;
+      // Only on open sky, so clouds pass behind towers and never lie on another cloud.
+      let off = 0;
+      for (let c = 0; c < 3; c++) off += Math.abs(out[o + c] - skyAt(Y - up, c));
+      const show = Math.max(0, 1 - Math.max(0, off - 20) / 25);
+      if (!show) continue;
+      for (let c = 0; c < 3; c++) {
+        const at = (a, b) => light[(b * cw + a) * 3 + c];
+        const d = (at(i, k) * (1 - fu) + at(i + 1, k) * fu) * (1 - fv) + (at(i, k + 1) * (1 - fu) + at(i + 1, k + 1) * fu) * fv;
+        out[o + c] = Math.max(0, Math.min(255, out[o + c] + d * show));
       }
     }
   }

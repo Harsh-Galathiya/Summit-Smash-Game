@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { useEffect, useState } from "react";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
 import Animated, { FadeOut, ReduceMotion, SlideInLeft, SlideInRight, ZoomIn } from "react-native-reanimated";
@@ -17,7 +18,7 @@ function Corner({ hero, height, right = false }: { hero: HeroId; height: number;
   return <Animated.View entering={slide} style={s.corner}>
     <Image source={battleFighters[hero]} accessible={false} resizeMode="contain" fadeDuration={0} style={{ width: height * 0.72, height, transform: [{ scaleX: right ? -1 : 1 }] }} />
     <View style={s.name}>
-      <SkinSurface kind="panel-purple" corner={12} />
+      <SkinSurface kind="panel-purple" />
       <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={s.nameText}>{heroName(hero)}</Text>
     </View>
   </Animated.View>;
@@ -53,15 +54,15 @@ export function MatchLoading({ arena, player, opponent }: { arena: ArenaId; play
 }
 
 const s = StyleSheet.create({
-  root: { ...StyleSheet.absoluteFill, backgroundColor: "#302039", overflow: "hidden" },
+  root: { ...StyleSheet.absoluteFill, backgroundColor: colors.night, overflow: "hidden" },
   art: { ...StyleSheet.absoluteFill, width: "100%", height: "100%" },
   shade: { ...StyleSheet.absoluteFill, backgroundColor: "#2a164080" },
   safe: { flex: 1, alignItems: "center", justifyContent: "space-between", paddingTop: 12, paddingBottom: 16, paddingHorizontal: 12 },
-  place: { color: "#fff3dc", fontSize: 22, lineHeight: 27, fontWeight: "900", textShadowColor: "#210d30", textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 3 },
+  place: { color: colors.cream, fontSize: 22, lineHeight: 27, fontWeight: "900", textShadowColor: "#210d30", textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 3 },
   row: { flex: 1, width: "100%", maxWidth: 900, flexDirection: "row", alignItems: "center", justifyContent: "center" },
   corner: { flex: 1, alignItems: "center", zIndex: 1 },
   name: { marginTop: -10, minWidth: 130, maxWidth: "94%", paddingHorizontal: 16, paddingVertical: 6, alignItems: "center" },
-  nameText: { color: "#fff0d2", fontSize: 16, lineHeight: 20, fontWeight: "900" },
+  nameText: { color: colors.cream, fontSize: 16, lineHeight: 20, fontWeight: "900" },
   middle: { width: 90, alignItems: "center", justifyContent: "center" },
   center: { position: "absolute", left: "50%", top: "50%", width: 0, height: 0, alignItems: "center", justifyContent: "center" },
   versus: { color: "#ffd23f", fontSize: 58, lineHeight: 68, fontWeight: "900", textShadowColor: "#7a1f3d", textShadowOffset: { width: 0, height: 4 }, textShadowRadius: 6 },

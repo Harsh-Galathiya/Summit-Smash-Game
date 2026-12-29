@@ -11,15 +11,17 @@ type ArenaTheme = {
   shade: string;
   drift: [string, string];
   lawn?: boolean;
+  /** Stones of the path in front: slabs, and the border. */
+  path: [string, string, string];
 };
 
 export const arenaThemes: Record<ArenaId, ArenaTheme> = {
-  palace: { sky: "#8d74f5", far: "#eda068", near: "#c96f4c", sun: "#ffe9c4", shade: "#a5688a", drift: ["#ffb02e", "#ff7a3d"] },
-  "great-wall": { sky: "#8a74fb", far: "#e59a62", near: "#b9684c", sun: "#ffe4c6", shade: "#8f6596", drift: ["#ffb3cf", "#ff86b4"] },
-  "taj-mahal": { sky: "#8d77fb", far: "#f0b184", near: "#cf8263", sun: "#fff0d6", shade: "#a274a8", drift: ["#ff8fc0", "#ffd3e4"] },
-  "liberty-harbor": { sky: "#0f92ff", far: "#a9dc34", near: "#5fae2f", sun: "#fff8e0", shade: "#6f8fb8", drift: ["#ffffff", "#ff5a5a"], lawn: true },
-  colosseum: { sky: "#0f8fff", far: "#a5da36", near: "#69ab30", sun: "#fff6da", shade: "#7a8fae", drift: ["#8ed05a", "#d8433b"], lawn: true },
-  "eiffel-tower": { sky: "#8b74fb", far: "#eeae7c", near: "#c67c60", sun: "#ffe8cc", shade: "#94699c", drift: ["#ffc24d", "#ff9f6b"] },
+  palace: { sky: "#8d74f5", far: "#eda068", near: "#c96f4c", sun: "#ffe9c4", shade: "#a5688a", drift: ["#ffb02e", "#ff7a3d"], path: ["#f3bd86", "#e9ab72", "#ffd77a"] },
+  "great-wall": { sky: "#8a74fb", far: "#e59a62", near: "#b9684c", sun: "#ffe4c6", shade: "#8f6596", drift: ["#ffb3cf", "#ff86b4"], path: ["#d9b596", "#caa184", "#8f6458"] },
+  "taj-mahal": { sky: "#8d77fb", far: "#8fbf4a", near: "#5f9a3c", sun: "#fff0d6", shade: "#a274a8", drift: ["#ff8fc0", "#ffd3e4"], lawn: true, path: ["#fff1e6", "#f3dccf", "#58a99a"] },
+  "liberty-harbor": { sky: "#0f92ff", far: "#a9dc34", near: "#5fae2f", sun: "#fff8e0", shade: "#6f8fb8", drift: ["#ffffff", "#ff5a5a"], path: ["#ead9bd", "#dcc7a6", "#b98a62"], lawn: true },
+  colosseum: { sky: "#0f8fff", far: "#a5da36", near: "#69ab30", sun: "#fff6da", shade: "#7a8fae", drift: ["#8ed05a", "#d8433b"], path: ["#ecd6a6", "#dcc18c", "#b8935c"], lawn: true },
+  "eiffel-tower": { sky: "#8b74fb", far: "#eeae7c", near: "#c67c60", sun: "#ffe8cc", shade: "#94699c", drift: ["#ffc24d", "#ff9f6b"], path: ["#f6d3ae", "#eac197", "#b77d60"] },
 };
 
 export const landmarkDepth = -46;
@@ -51,18 +53,39 @@ function bush(light: string, dark: string, flower?: string): Part[] {
   return parts;
 }
 
+/** A palm leaf that rises, bends over and hangs down, folded along the middle. */
+function frond(length: number, rise: number): THREE.BufferGeometry {
+  const positions: number[] = [], uvs: number[] = [], index: number[] = [], steps = 6;
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps, x = length * Math.sin(t * 1.35), y = rise * Math.sin(t * Math.PI * 0.9) - t * t * 1.7, w = 0.62 * Math.sin(Math.PI * (0.12 + t * 0.88));
+    positions.push(x, y - w * 0.45, -w, x, y, 0, x, y, 0, x, y - w * 0.45, w);
+    uvs.push(0, t, 0, t, 1, t, 1, t);
+    // Both sides are drawn, because the leaves are seen from below as well.
+    if (i < steps) for (const k of [0, 2]) {
+      const a = i * 4 + k, b = a + 1, c = a + 4, d = a + 5;
+      index.push(a, b, c, b, d, c, a, c, b, b, c, d);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("normal", new THREE.Float32BufferAttribute(positions.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(index);
+  return geometry;
+}
+
 function palm(): Part[] {
   const parts: Part[] = [];
   for (let i = 0; i < 6; i++) parts.push(tube(0.24 - i * 0.015, 0.3 - i * 0.015, 1.1, i % 2 ? "#a9713f" : "#8f5a33", [Math.sin(i * 0.25) * 0.5, 0.5 + i * 1.02, 0], [0, 0, -0.08 * i * 0.6], 7));
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2;
-    parts.push({ geometry: new THREE.ConeGeometry(0.42, 3, 4), paint: i % 2 ? "#5fa53a" : "#7cc048", at: [0.48 + Math.cos(a) * 1.35, 6.25 - 0.35, Math.sin(a) * 1.35], turn: [Math.sin(a) * 1.95, 0, -Math.cos(a) * 1.95], size: [1, 1, 0.5] });
-  }
+  for (let i = 0; i < 9; i++) parts.push({ geometry: frond(i % 2 ? 3.1 : 2.6, i % 2 ? 0.75 : 1.25), paint: (_c, u) => (u > 0.5 ? "#8fd052" : "#549a37"), at: [0.48, 6.05, 0], turn: [0, (i / 9) * Math.PI * 2, 0] });
   for (const x of [-0.1, 0.25]) parts.push(ball(0.24, "#d8892f", [0.45 + x, 5.9, 0.35], [1, 1, 1], 0));
   return parts;
 }
 
-const cypress = (): Part[] => [tube(0.18, 0.22, 0.8, "#7a4a30", [0, 0.4, 0]), smooth(1, (c) => (c.x > 0.1 ? "#4f9a3c" : "#2f7440"), [0, 3.4, 0], [0.85, 3, 0.85])];
+const cypress = (): Part[] => [
+  tube(0.18, 0.22, 0.8, "#7a4a30", [0, 0.4, 0]),
+  ...[[0.8, 1.35], [0.9, 2.3], [0.8, 3.3], [0.64, 4.25], [0.46, 5.1], [0.27, 5.85]].map(([r, y], i) => ball(r, leafy("#5da544", "#33783f"), [i % 2 ? 0.07 : -0.07, y, 0], [1, 1.25, 1])),
+];
 
 function blossomTree(): Part[] {
   const pink: Paint = (c) => (c.y > 0.1 ? "#ffc4da" : "#f58db4");
@@ -118,6 +141,57 @@ const pots = (): Part[] => [
 
 const rock = (light: string, dark: string): Part[] => [ball(0.9, leafy(light, dark), [0, 0.4, 0], [1.3, 0.8, 1], 0), ball(0.5, leafy(light, dark), [1.1, 0.2, 0.3], [1.2, 0.8, 1], 0)];
 
+/** A low round stage with a pattern painted on top. */
+function dais(radius: number, side: string, pattern: (angle: number, reach: number) => string): Part[] {
+  const top = new THREE.RingGeometry(0.01, radius, 48, 9);
+  top.rotateX(-Math.PI / 2);
+  return [
+    tube(radius, radius * 1.05, 0.9, side, [0, 0.2, 0], [0, 0, 0], 32),
+    { geometry: top, paint: (c) => pattern(Math.atan2(c.z, c.x), Math.hypot(c.x, c.z) / radius), at: [0, 0.67, 0] },
+  ];
+}
+const petals = (angle: number, count: number) => Math.cos(angle * count) * 0.5 + 0.5;
+
+const diya = (x: number, z: number): Part[] => [smooth(0.36, "#c9603a", [x, 0.85, z], [1, 0.55, 1]), cone(0.17, 0.55, "#ffd84a", [x, 1.3, z], [0, 0, 0], 6)];
+/** Festival rangoli with oil lamps around it. */
+const rangoli = (): Part[] => [
+  ...dais(4.2, "#b85f45", (a, r) => (r > 0.9 ? "#fff3dc" : r > 0.62 ? (petals(a, 12) > (r - 0.62) * 3 ? "#ff5d8f" : "#ffc233") : r > 0.34 ? (petals(a, 8) > (r - 0.34) * 3 ? "#ff8b2e" : "#3fb7a5") : r > 0.14 ? "#fff3dc" : "#e0418a")),
+  ...Array.from({ length: 8 }, (_, i) => diya(Math.cos((i * Math.PI) / 4) * 3.95, Math.sin((i * Math.PI) / 4) * 3.95)).flat(),
+];
+/** Yin and yang in the courtyard of the wall, between two stone lanterns. */
+const garden = (): Part[] => [
+  ...dais(3.8, "#8d6470", (a, r) => {
+    const x = Math.cos(a) * r / 0.8, z = Math.sin(a) * r / 0.8;
+    if (r > 0.8) return r > 0.92 ? "#c99a86" : "#e33d35";
+    const up = Math.hypot(x, z - 0.5), down = Math.hypot(x, z + 0.5);
+    return up < 0.17 ? "#4a3b52" : down < 0.17 ? "#fff4e4" : (x > 0 || up < 0.5) && down > 0.5 ? "#fff4e4" : "#4a3b52";
+  }),
+  ...[-1, 1].flatMap((i) => [tube(0.35, 0.5, 1.4, "#a99a9f", [i * 5, 0.7, 0]), box(1.1, 0.8, 1.1, "#ffd98a", [i * 5, 1.75, 0]), cone(1.15, 0.7, "#7d6b78", [i * 5, 2.5, 0], [0, Math.PI / 4, 0], 4)]),
+];
+/** Inlaid marble star, like the floors of the Taj. */
+const marble = (): Part[] => dais(4.2, "#d9c3cf", (a, r) => (r > 0.88 ? "#4d7fb8" : r > 0.8 ? "#fff8f0" : r > 0.42 + 0.34 * petals(a, 8) ? "#f3dfe6" : r > 0.3 ? "#d8577f" : r > 0.2 ? "#fff8f0" : "#3f8f86"));
+/** A picnic in the park. */
+const picnic = (): Part[] => [
+  { geometry: new THREE.BoxGeometry(6, 0.12, 4.4, 10, 1, 8), paint: (c) => ((Math.floor((c.x + 30) / 0.6) + Math.floor((c.z + 30) / 0.55)) % 2 ? "#ffffff" : "#ef4d4a"), at: [0, 0.72, 0], turn: [0.06, 0.2, 0] },
+  box(1.5, 0.9, 1, "#b9793f", [-1.3, 1.25, -0.4]), { geometry: new THREE.TorusGeometry(0.6, 0.08, 5, 12, Math.PI), paint: "#8f5a2c", at: [-1.3, 1.65, -0.4] },
+  smooth(0.72, (c, u) => (Math.floor(u * 14) % 2 ? "#2f8f45" : "#69c35a"), [1.2, 1.35, 0], [1.25, 0.95, 0.95]), smooth(0.24, "#ff5a5a", [0, 1, 0.9]), smooth(0.24, "#ffd23f", [0.5, 1, 1.2]),
+];
+/** Roman mosaic: a laurel wreath around a sun. */
+const mosaic = (): Part[] => dais(4, "#cdb284", (a, r) => (r > 0.9 ? "#8f3d33" : r > 0.8 ? "#f4e5c0" : r > 0.56 ? (petals(a + r * 2.2, 14) > 0.45 ? "#4f8f45" : "#f4e5c0") : r > 0.24 + 0.24 * petals(a, 10) ? "#f4e5c0" : "#f2a93b"));
+/** A small fountain on the square. */
+const fountain = (): Part[] => [
+  tube(3.2, 3.4, 1, "#e7c7a4", [0, 0.5, 0], [0, 0, 0], 24), tube(2.85, 2.85, 0.1, "#6fc3f0", [0, 1, 0], [0, 0, 0], 24), tube(0.35, 0.55, 2.2, "#f2dcc0", [0, 1.7, 0], [0, 0, 0], 10),
+  tube(1.5, 0.5, 0.5, "#e7c7a4", [0, 2.7, 0], [0, 0, 0], 18), tube(1.3, 1.3, 0.08, "#8fd6fa", [0, 2.95, 0], [0, 0, 0], 18), smooth(0.35, "#d8f2ff", [0, 3.5, 0], [0.8, 1.9, 0.8]),
+  ...Array.from({ length: 6 }, (_, i): Part => ({ geometry: new THREE.TorusGeometry(0.75, 0.07, 4, 8, Math.PI), paint: "#d8f2ff", at: [Math.cos((i * Math.PI) / 3) * 1.75, 2, Math.sin((i * Math.PI) / 3) * 1.75], turn: [0, (-i * Math.PI) / 3, 0], size: [0.7, 1.5, 1] })),
+];
+const centrepiece: Record<ArenaId, () => Part[]> = { palace: rangoli, "great-wall": garden, "taj-mahal": marble, "liberty-harbor": picnic, colosseum: mosaic, "eiffel-tower": fountain };
+
+/** A few blades of grass, some with a flower. */
+const tuft = (green: string, flower?: string): Part[] => [
+  ...[-0.35, 0, 0.35].map((x, i) => cone(0.16, 0.9 + (i % 2) * 0.35, green, [x, 0.5, 0], [0, 0, -x * 0.9], 3)),
+  ...(flower ? [ball(0.2, flower, [0.1, 1.2, 0.1], [1, 0.8, 1], 0)] : []),
+];
+
 /** What grows and stands in each arena. Tall pieces stay at the sides so the landmark is never covered. */
 const planting: Record<ArenaId, { tall: (() => Part[])[]; low: (() => Part[])[] }> = {
   palace: { tall: [palm, pots, palm], low: [() => bush("#8cc63f", "#4f8f3a", "#ffb02e"), () => bush("#a3cf4a", "#5d9a3b"), pots, () => bush("#8cc63f", "#4f8f3a", "#ff7a3d")] },
@@ -128,15 +202,51 @@ const planting: Record<ArenaId, { tall: (() => Part[])[]; low: (() => Part[])[] 
   "eiffel-tower": { tall: [lamp, topiary, cafe], low: [() => bush("#7fbf52", "#458c47", "#ff8fae"), topiary, () => bush("#94cb5a", "#4f944a", "#ffd35c"), cafe] },
 };
 
+/** Size of one ground cell, and where the round floors lie. */
+const cell = [5, 4.125], floors = [[-14, -23], [24, -25]];
+
+/** Height of the ground at a cell corner. It is level under the path and the round floors, so nothing pokes through. */
+function bump(x: number, z: number) {
+  const level = (gap: number) => Math.max(0, Math.min(1, gap / 5));
+  let k = Math.min(1, (z - landmarkDepth) / 16) * level(Math.abs(z + 6.8) - 6.4);
+  for (const [fx, fz] of floors) k *= level(Math.hypot(x - fx, z - fz) - 7.5);
+  return (Math.sin(x * 0.19 + z * 0.3) + Math.sin(x * 0.07 - z * 0.21)) * 0.28 * k;
+}
+
+/** Height of the drawn ground anywhere, for things that stand on it. */
+function standAt(x: number, z: number) {
+  const i = Math.floor(x / cell[0]), j = Math.floor((z - landmarkDepth) / cell[1]), u = x / cell[0] - i, v = (z - landmarkDepth) / cell[1] - j;
+  const at = (a: number, b: number) => bump(a * cell[0], landmarkDepth + b * cell[1]);
+  return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - v) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * v;
+}
+
+const pathMiddle = (x: number) => -6.8 + Math.sin(x * 0.085) * 1.9;
+
+/** A winding path of stone slabs between the landmark and the hill. */
+function path([light, dark, border]: ArenaTheme["path"]): Part {
+  const positions: number[] = [], uvs: number[] = [], index: number[] = [], rows = [-2.3, -1.9, -0.65, 0.65, 1.9, 2.3], width = 2.4;
+  for (let i = -26; i < 27; i++) for (let row = 0; row < 5; row++) {
+    const rim = row === 0 || row === 4, from = (i + (row % 2 ? 0 : 0.5)) * width, gap = rim ? 0 : 0.05, n = positions.length / 3;
+    for (const [x, z] of [[from + gap, rows[row] + gap], [from + gap, rows[row + 1] - gap], [from + width - gap, rows[row + 1] - gap], [from + width - gap, rows[row] + gap]]) {
+      positions.push(x, 0.06, pathMiddle(x) + z);
+      uvs.push(rim ? 1 : ((i * 7 + row * 5) & 3) / 8, 0);
+    }
+    index.push(n, n + 1, n + 2, n, n + 2, n + 3);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("normal", new THREE.Float32BufferAttribute(positions.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(index);
+  return { geometry, paint: (_c, u) => (u > 0.9 ? border : u > 0.2 ? dark : light) };
+}
+
 function ground(theme: ArenaTheme): Part {
-  const geometry = new THREE.PlaneGeometry(230, 66, 46, 16);
+  const geometry = new THREE.PlaneGeometry(cell[0] * 46, cell[1] * 16, 46, 16);
   geometry.rotateX(-Math.PI / 2);
   geometry.translate(0, 0, landmarkDepth + 33);
   const p = geometry.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i), z = p.getZ(i), depth = Math.min(1, (z - landmarkDepth) / 16);
-    p.setY(i, (Math.sin(x * 0.19 + z * 0.3) + Math.sin(x * 0.07 - z * 0.21)) * 0.28 * depth);
-  }
+  for (let i = 0; i < p.count; i++) p.setY(i, bump(p.getX(i), p.getZ(i)));
   geometry.computeVertexNormals();
   const far = new THREE.Color(theme.far), near = new THREE.Color(theme.near), tone = new THREE.Color();
   return {
@@ -144,23 +254,36 @@ function ground(theme: ArenaTheme): Part {
     paint: (c) => {
       tone.lerpColors(far, near, Math.min(1, Math.max(0, (c.z - landmarkDepth) / 40)));
       // One tone per ground cell: paving slabs, or mown stripes on the lawns.
-      const column = Math.floor(c.x / 5), row = Math.floor((c.z - landmarkDepth) / 4.125);
+      const column = Math.floor(c.x / cell[0]), row = Math.floor((c.z - landmarkDepth) / cell[1]);
       const patch = theme.lawn ? (column % 2 ? 0.8 : -0.8) : Math.sin(column * 12.9 + row * 78.2);
-      return `#${tone.multiplyScalar(1 + patch * 0.035).getHexString()}`;
+      return `#${tone.multiplyScalar(1 + patch * 0.05).getHexString()}`;
     },
   };
 }
 
 export function buildArenaScenery(arena: ArenaId): THREE.BufferGeometry {
   const rand = random(arena.length * 7919 + arena.charCodeAt(0));
-  const parts: Part[] = [ground(arenaThemes[arena])];
+  const theme = arenaThemes[arena];
+  const parts: Part[] = [ground(theme), path(theme.path)];
   const add = (make: () => Part[], x: number, z: number, scale: number) => {
-    const place = new THREE.Matrix4().compose(new THREE.Vector3(x, -0.1, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (rand() - 0.5) * 0.7), new THREE.Vector3(scale, scale, scale));
+    const place = new THREE.Matrix4().compose(new THREE.Vector3(x, standAt(x, z) - 0.08, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (rand() - 0.5) * 0.7), new THREE.Vector3(scale, scale, scale));
     for (const part of make()) parts.push({ ...part, place });
   };
   const { tall, low } = planting[arena];
   [-46, -35, -24, 40, 50].forEach((x, i) => add(tall[i % tall.length], x + (rand() - 0.5) * 3, -32 + (i % 2) * 7, 1.35 + rand() * 0.25));
   for (let i = 0; i < 13; i++) add(low[i % low.length], -50 + i * 8.2 + (rand() - 0.5) * 4, -36 + (i % 3) * 6.5 + rand() * 2, 0.8 + rand() * 0.45);
+  // One special thing in the middle of the view, and grass and flowers so no corner is bare.
+  for (const [x, z] of floors) add(centrepiece[arena], x, z, 1);
+  for (let i = 0; i < 46; i++) add(() => tuft(theme.lawn ? "#6fbf35" : i % 2 ? "#8fbf4a" : "#6fa544", i % 3 ? undefined : theme.drift[i % 2]), -56 + ((i * 0.618) % 1) * 116, -38 + ((i * 0.377) % 1) * 24, 0.6 + rand() * 0.45);
+  // Low plants along both sides of the path, seen when the camera rises with a throw.
+  for (let i = 0; i < 12; i++) {
+    const x = -44 + i * 8 + (rand() - 0.5) * 3, behind = i % 2 === 0;
+    add(low[(i + (i >> 2)) % low.length], x, pathMiddle(x) + (behind ? -4.4 : 4.2), (behind ? 0.75 : 0.55) + rand() * 0.2);
+  }
+  for (let i = 0; i < 40; i++) {
+    const x = -46 + ((i * 0.618) % 1) * 92, away = 3 + ((i * 0.377) % 1) * 4;
+    add(() => tuft(theme.lawn ? "#7fcf3c" : i % 2 ? "#8fbf4a" : "#6fa544", i % 2 ? undefined : theme.drift[(i >> 1) % 2]), x, pathMiddle(x) + (i % 3 ? -away : away), 0.45 + rand() * 0.35);
+  }
   return mergeParts(parts);
 }
 

@@ -1,9 +1,8 @@
 import { cartoonArt } from './cartoon-art';
-import starterFootAnchors from "../../../assets/podium/battle/foot-anchors.json";
 
 export const battleFighters = {
-  chai: require("../../../assets/podium/battle/fighter-chai.webp"),
-  rival: require("../../../assets/podium/battle/fighter-rival.webp"),
+  chai: require("../../../assets/podium/shop/fighter-chai.webp"),
+  rival: require("../../../assets/podium/shop/fighter-rival.webp"),
   scout: require("../../../assets/podium/shop/fighter-scout.webp"),
   santa: require("../../../assets/podium/shop/fighter-santa.webp"),
   rahul: require("../../../assets/podium/shop/fighter-rahul.webp"),
@@ -20,10 +19,11 @@ export const battleBackdrops = {
   colosseum: require("../../../assets/ui/locations/colosseum.webp"),
   'eiffel-tower': require("../../../assets/ui/locations/eiffel-tower.webp"),
 };
-export const battleFootAnchors = { ...starterFootAnchors, scout: 353, santa: 353, rahul: 353, modi: 353 };
+/** Every fighter picture is drawn from the 3D model at this size, with the soles at the same height. */
+export const fighterPicture = { width: 260, height: 370, sole: 353 };
 export const battleAvatars = {
-  chai: require("../../../assets/podium/battle/avatar-chai.webp"),
-  rival: require("../../../assets/podium/battle/avatar-rival.webp"),
+  chai: require("../../../assets/podium/shop/avatar-chai.webp"),
+  rival: require("../../../assets/podium/shop/avatar-rival.webp"),
   scout: require("../../../assets/podium/shop/avatar-scout.webp"),
   santa: require("../../../assets/podium/shop/avatar-santa.webp"),
   rahul: require("../../../assets/podium/shop/avatar-rahul.webp"),

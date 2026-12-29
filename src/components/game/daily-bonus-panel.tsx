@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { useEffect } from "react";
 import { Image } from "@/components/game/game-image";
 import { StyleSheet, View } from "react-native";
@@ -49,7 +50,7 @@ function DayTile({
 
   const content = (
     <Animated.View style={[s.tileInner, compact && s.tileInnerCompact, animatedStyle]}>
-      <SkinSurface kind={skin} corner={14} />
+      <SkinSurface kind={skin} />
       <View style={[s.dayHeader, isToday && s.dayHeaderToday, isCollected && s.dayHeaderClaimed]}>
         <Text numberOfLines={1} style={[s.dayText, isToday && s.dayTextToday, isCollected && s.dayTextClaimed]}>
           DAY {index + 1}
@@ -61,7 +62,7 @@ function DayTile({
 
       <View style={[s.rewardRow, isCollected && s.claimedDim]}>
         <Image source={coinIcon} accessible={false} resizeMode="contain" style={[s.tileIcon, compact && s.tileIconCompact]} />
-        <View style={s.valueStack}>
+        <View style={[s.valueStack, compact && s.valueStackCompact]}>
           <Text numberOfLines={1} style={[s.coinValue, compact && s.coinValueCompact, isToday && s.coinValueToday]}>
             +{coins}
           </Text>
@@ -124,7 +125,7 @@ function FinaleHeroCard({
 
   const body = (
     <View style={[s.finaleInner, !wide && s.finaleWideRow, compact && s.finaleCompact]}>
-      <SkinSurface kind={skin} corner={16} />
+      <SkinSurface kind={skin} />
       <View style={[s.finaleHeader, !wide && s.finaleHeaderInline]}>
         <View style={[s.finaleTag, isToday && s.finaleTagToday, isCollected && s.finaleTagClaimed]}>
           <Text numberOfLines={1} style={[s.finaleTagText, darkSurface && s.finaleTagTextDark]}>
@@ -136,7 +137,7 @@ function FinaleHeroCard({
         ) : null}
       </View>
 
-      <View style={[s.finaleCenter, !wide && s.finaleCenterRow, isCollected && s.claimedDim]}>
+      <View style={[s.finaleCenter, wide ? s.finaleCenterTall : s.finaleCenterRow, isCollected && s.claimedDim]}>
         <Image
           source={cartoonArt.chest}
           accessible={false}
@@ -230,10 +231,10 @@ export function DailyBonusPanel({
         </View>
         <View style={s.progressWrap}>
           <View style={s.track}>
-            <SkinSurface kind="progress-track" corner={5} />
+            <SkinSurface kind="progress-track" />
             {pct > 0 ? (
               <View style={[s.fill, { transform: [{ scaleX: pct / 100 }] }]}>
-                <SkinSurface kind="progress-fill" corner={4} />
+                <SkinSurface kind="progress-fill" />
               </View>
             ) : null}
           </View>
@@ -301,7 +302,7 @@ const s = StyleSheet.create({
     justifyContent: "space-between",
     gap: 2,
   },
-  tileInnerCompact: { minHeight: 62, paddingHorizontal: 8, paddingTop: 6, paddingBottom: 7 },
+  tileInnerCompact: { minHeight: 62, paddingHorizontal: 9, paddingTop: 5, paddingBottom: 6, gap: 0 },
   dayHeader: {
     flexDirection: "row",
     alignItems: "center",
@@ -313,24 +314,25 @@ const s = StyleSheet.create({
   },
   dayHeaderToday: { backgroundColor: "#e68e1a36" },
   dayHeaderClaimed: { backgroundColor: "#507c4924" },
-  dayText: { color: "#5f3b32", fontSize: 11, lineHeight: 14, fontWeight: "900", letterSpacing: 0.3 },
+  dayText: { color: "#5f3b32", fontSize: 12, lineHeight: 15, fontWeight: "900", letterSpacing: 0.3 },
   dayTextToday: { color: "#8c3d08" },
   dayTextClaimed: { color: "#2d5537" },
   checkBadge: { width: 14, height: 14 },
 
   rewardRow: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6 },
   claimedDim: { opacity: 0.78 },
-  tileIcon: { width: 32, height: 32 },
+  tileIcon: { width: 54, height: 54 },
   tileIconCompact: { width: 26, height: 26 },
   valueStack: { alignItems: "flex-start" },
-  coinValue: { color: "#40273c", fontSize: 17, lineHeight: 20, fontWeight: "900", fontVariant: ["tabular-nums"] },
+  valueStackCompact: { flexDirection: "row", alignItems: "center", gap: 6 },
+  coinValue: { color: colors.ink, fontSize: 22, lineHeight: 26, fontWeight: "900", fontVariant: ["tabular-nums"] },
   coinValueCompact: { fontSize: 14, lineHeight: 16 },
   coinValueToday: { color: "#682908" },
   gemChip: { flexDirection: "row", alignItems: "center", gap: 2 },
-  gemSmall: { width: 12, height: 12 },
-  gemText: { color: "#762ea8", fontSize: 11, lineHeight: 13, fontWeight: "900", fontVariant: ["tabular-nums"] },
+  gemSmall: { width: 14, height: 14 },
+  gemText: { color: "#762ea8", fontSize: 12, lineHeight: 15, fontWeight: "900", fontVariant: ["tabular-nums"] },
 
-  tileStatus: { color: "#795842", fontSize: 11, lineHeight: 13, fontWeight: "900", textAlign: "center" },
+  tileStatus: { color: colors.muted, fontSize: 12, lineHeight: 15, fontWeight: "900", textAlign: "center" },
   statusToday: { color: "#9c400a" },
   statusClaimed: { color: "#2d5537" },
 
@@ -357,15 +359,16 @@ const s = StyleSheet.create({
   },
   finaleTagToday: { backgroundColor: "#e68e1a36" },
   finaleTagClaimed: { backgroundColor: "#507c4924" },
-  finaleTagText: { color: "#5f3b32", fontSize: 11, lineHeight: 14, fontWeight: "900", letterSpacing: 0.3 },
-  finaleTagTextDark: { color: "#ffdf85" },
+  finaleTagText: { color: "#5f3b32", fontSize: 12, lineHeight: 15, fontWeight: "900", letterSpacing: 0.3 },
+  finaleTagTextDark: { color: colors.gold },
   finaleCheck: { width: 16, height: 16 },
 
   finaleCenter: { alignItems: "center", justifyContent: "center", gap: 6 },
+  finaleCenterTall: { flex: 1, minHeight: 0 },
   finaleCenterRow: { flexDirection: "row", gap: 10 },
-  chestHero: { width: 78, height: 68 },
-  chestHeroCompact: { width: 62, height: 54 },
-  chestHeroRow: { width: 48, height: 42 },
+  chestHero: { flex: 1, minHeight: 0, width: 150, maxHeight: 140 },
+  chestHeroCompact: { width: 92, maxHeight: 84 },
+  chestHeroRow: { flex: 0, width: 48, height: 42 },
 
   finalePrizes: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 5 },
   finalePrizesRow: { flexWrap: "nowrap" },
@@ -380,10 +383,10 @@ const s = StyleSheet.create({
   },
   prizePillDark: { backgroundColor: "#251137b8", borderWidth: 1, borderColor: "#f3be4e66" },
   pillIcon: { width: 15, height: 15 },
-  pillValue: { color: "#40273c", fontSize: 13, lineHeight: 16, fontWeight: "900", fontVariant: ["tabular-nums"] },
-  pillValueDark: { color: "#fff5d6" },
+  pillValue: { color: colors.ink, fontSize: 13, lineHeight: 16, fontWeight: "900", fontVariant: ["tabular-nums"] },
+  pillValueDark: { color: colors.cream },
 
-  finaleStatus: { color: "#694638", fontSize: 11, lineHeight: 14, fontWeight: "900", textAlign: "center" },
-  finaleStatusDark: { color: "#ffd678" },
+  finaleStatus: { color: colors.muted, fontSize: 12, lineHeight: 15, fontWeight: "900", textAlign: "center" },
+  finaleStatusDark: { color: colors.gold },
   pressed: { transform: [{ scale: 0.97 }], opacity: 0.9 },
 });

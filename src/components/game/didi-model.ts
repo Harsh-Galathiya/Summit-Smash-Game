@@ -8,7 +8,7 @@ const white = "#ffffff", dark = "#20130f", brown = "#5a3018", lips = "#b3413f", 
 
 /** Pleated sari skirt with the wide and thin blue stripes near the hem. */
 function skirt(): Part {
-  const top = 0.1, hem = -0.6, around = 48;
+  const top = 0.1, hem = -0.6, around = 96;
   const rows = [0.1, 0.04, -0.05, -0.16, -0.27, -0.38, -0.46, -0.478, -0.49, -0.508, -0.52, -0.585, -0.6];
   const points = rows.map((y) => {
     const t = (top - y) / (top - hem);
@@ -21,13 +21,18 @@ function skirt(): Part {
     const angle = Math.atan2(x, z);
     // Deep pleats in front, soft folds elsewhere.
     const front = Math.exp(-((angle / 0.55) ** 2));
-    const wave = 1 + t * (0.022 * Math.sin(angle * 8) + 0.06 * front * Math.sin(angle * 12));
+    const wave = 1 + t * (0.022 * Math.sin(angle * 8) + 0.085 * front * Math.sin(angle * 12));
     p.setXYZ(i, x * wave, y, z * wave * 0.86);
   }
   geometry.computeVertexNormals();
   return {
     geometry,
-    paint: ({ y }) => (y < -0.585 ? sari : y < -0.52 ? blue : (y < -0.49 && y > -0.508) || (y < -0.46 && y > -0.478) ? blue : sari),
+    paint: ({ x, y, z }) => {
+      if ((y > -0.585 && y < -0.52) || (y < -0.49 && y > -0.508) || (y < -0.46 && y > -0.478)) return blue;
+      // The hollows of the pleats lie in soft shade.
+      const angle = Math.atan2(x, z), front = Math.exp(-((angle / 0.6) ** 2)), depth = Math.min(1, (top - y) / 0.25);
+      return blend(sari, "#cfc8d8", depth * Math.max(0, -Math.sin(angle * 12)) * front * 0.8 + depth * Math.max(0, -Math.sin(angle * 8)) * (1 - front) * 0.35);
+    },
   };
 }
 
@@ -176,8 +181,15 @@ export function buildDidiModel(): { scene: THREE.Object3D; animations: THREE.Ani
     hand.rotation.x = Math.PI;
     dress(hand, [
       ball(0.053, skin, [0, 0.052, 0], [0.8, 1.05, 1.05]),
-      ...[-1.5, -0.5, 0.5, 1.5].map((i) => ball(0.0185, skin, [0, 0.107 - Math.abs(i) * 0.005, i * 0.023], [1, 1.7, 0.95])),
-      ball(0.02, skin, [-sign * 0.01, 0.05, -0.054], [1, 1.7, 1], [-0.6, 0, 0]),
+      // Four round fingers, gently curled, and a thumb.
+      ...[-1.5, -0.5, 0.5, 1.5].flatMap((i): Part[] => {
+        const long = 0.078 - Math.abs(i - 0.2) * 0.009, z = i * 0.025;
+        return [
+          { geometry: sweep([[0, 0.075, z * 0.9], [-sign * 0.004, 0.075 + long * 0.55, z * 1.05], [-sign * 0.022, 0.075 + long, z * 1.1]], (t) => 0.0148 - t * 0.0022, 5, 8), paint: skin },
+          ball(0.0128, skin, [-sign * 0.022, 0.075 + long, z * 1.1]),
+        ];
+      }),
+      { geometry: sweep([[0, 0.03, -0.035], [-sign * 0.012, 0.06, -0.064], [-sign * 0.022, 0.093, -0.073]], (t) => 0.0185 - t * 0.004, 5, 8), paint: skin }, ball(0.0147, skin, [-sign * 0.022, 0.093, -0.073]),
     ]);
 
     const thigh = skeleton(`thigh${side}`, hips, sign * 0.092, -0.03);

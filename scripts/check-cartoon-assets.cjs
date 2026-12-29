@@ -13,7 +13,7 @@ async function run(){
   const source=sharp(path.join(root,item.source)); const meta=await source.metadata(); const stats=await source.stats();
   assert.ok(meta.hasAlpha,'Generated master has alpha: '+item.name);
   assert.equal(stats.channels[3].min,0,'Genuine transparent pixels: '+item.name);
-  assert.ok(meta.width>=1024 || meta.height>=1024,'High-resolution source: '+item.name);
+  assert.ok(meta.width>=item.width*2 || meta.height>=item.height*2,'Master is at least double size: '+item.name);
   for(const file of item.files){const p=path.join(root,'assets/ui',file.file),m=await sharp(p).metadata();assert.equal(m.width,file.width);assert.equal(m.height,file.height);assert.ok(m.width<=2048&&m.height<=2048,'GPU dimensions');}
   const full=item.files.filter(f=>f.file.endsWith(item.name+'.webp')||f.file.endsWith(item.name+'@2x.webp')||f.file.endsWith(item.name+'@3x.webp'));
   assert.equal(full.length,item.cap?0:3,'Three full-image densities, or only slices: '+item.name);

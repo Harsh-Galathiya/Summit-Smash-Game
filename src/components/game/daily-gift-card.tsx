@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
 import { Pressable } from "@/components/game/tap-pressable";
@@ -40,7 +41,7 @@ export function DailyGiftCard({
       style={({ pressed }) => [s.card, pressed && s.pressed]}
     >
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, claimed && s.claimedArt]}>
-        <SkinSurface kind={claimed ? "panel-cream" : "reward-today"} corner={14} />
+        <SkinSurface kind={claimed ? "panel-cream" : "reward-today"} />
       </View>
       <Animated.View pointerEvents="none" style={[s.artSpace, rewardStyle]}>
         <Image
@@ -72,11 +73,11 @@ const s = StyleSheet.create({
   artSpace: { width: 40, height: 38, alignItems: "center", justifyContent: "center" },
   giftIcon: { width: 38, height: 38 },
   alert: { position: "absolute", top: -5, right: -4, width: 17, height: 17, borderRadius: 9, borderWidth: 1.5, borderColor: "#ffffff", backgroundColor: "#e6323c", alignItems: "center", justifyContent: "center" },
-  alertText: { color: "#ffffff", fontSize: 11, lineHeight: 14, fontWeight: "900" },
+  alertText: { color: "#ffffff", fontSize: 12, lineHeight: 15, fontWeight: "900" },
   giftClaimed: { opacity: 0.62 },
   claimedArt: { opacity: 0.92 },
   copy: { flex: 1, minWidth: 0, zIndex: 1 },
-  title: { color: "#40273c", fontSize: 16, lineHeight: 18, fontWeight: "900" },
+  title: { color: colors.ink, fontSize: 16, lineHeight: 18, fontWeight: "900" },
   reward: { color: "#8c3d08", fontSize: 12, lineHeight: 15, fontWeight: "900" },
   rewardClaimed: { color: "#2d5537" },
   indicator: { width: 16, height: 16, zIndex: 1 },

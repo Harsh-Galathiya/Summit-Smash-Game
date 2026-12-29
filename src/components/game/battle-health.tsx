@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { memo, useEffect } from "react";
 import { Image } from "@/components/game/game-image";
 import { StyleSheet, View } from "react-native";
@@ -18,7 +19,7 @@ export const BattleHealth = memo(function BattleHealth({ hero, hp, active, compa
     <View pointerEvents="none" style={[s.panel, compact && s.compactPanel, computer && s.cpuPanel]}>
       <BattlePlate kind={computer ? "cpu" : "player"} />
       <View style={[s.portrait, compact && s.compactPortrait]}>
-        <SkinSurface kind={active ? "button-gold" : "utility"} corner={9} />
+        <SkinSurface kind={active ? "tile-gold" : "utility"} />
         <Image source={battleAvatars[hero]} accessible={false} resizeMode="contain" fadeDuration={0} style={[s.avatar, computer && s.cpuAvatar]} />
       </View>
       <View style={s.info}>
@@ -32,7 +33,7 @@ export const BattleHealth = memo(function BattleHealth({ hero, hp, active, compa
           accessibilityValue={{ min: 0, max: 100, now: hp }}
           style={[s.track, compact && s.compactTrack]}
         >
-          <SkinSurface kind="progress-track" corner={5} />
+          <SkinSurface kind="progress-track" />
           <Animated.View style={[s.fill, { transformOrigin: computer ? "right center" : "left center" }, animatedFill]}>
             <SkinSurface kind={computer ? "progress-fill-red" : "progress-fill"} corner={4} />
           </Animated.View>
@@ -44,22 +45,22 @@ export const BattleHealth = memo(function BattleHealth({ hero, hp, active, compa
 
 const s = StyleSheet.create({
   panel: {
-    flex: 1, minWidth: 0, height: 54, flexDirection: "row", alignItems: "center",
+    flex: 1, minWidth: 0, maxWidth: 300, height: 54, flexDirection: "row", alignItems: "center",
     paddingHorizontal: 10, paddingVertical: 6, gap: 8,
   },
   compactPanel: { height: 48, paddingHorizontal: 8, paddingVertical: 5, gap: 6 },
   cpuPanel: { flexDirection: "row-reverse" },
   cpuTitle: { flexDirection: "row-reverse" },
-  activeLabel: { color: "#ffdb87" },
+  activeLabel: { color: colors.gold },
   portrait: { width: 38, height: 38, padding: 4 },
   compactPortrait: { width: 32, height: 32, padding: 3 },
   avatar: { height: "100%", width: "100%" },
   cpuAvatar: { transform: [{ scaleX: -1 }] },
   info: { flex: 1, minWidth: 0, gap: 3 },
   titleRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 4 },
-  label: { flexShrink: 1, color: "#fff1d6", fontSize: 12, lineHeight: 14, fontWeight: "900" },
-  hp: { color: "#b7efb2", fontSize: 12, lineHeight: 14, fontWeight: "900", fontVariant: ["tabular-nums"] },
-  cpuHp: { color: "#ffb89f" },
+  label: { flexShrink: 1, color: colors.cream, fontSize: 12, lineHeight: 14, fontWeight: "900" },
+  hp: { color: colors.good, fontSize: 12, lineHeight: 14, fontWeight: "900", fontVariant: ["tabular-nums"] },
+  cpuHp: { color: colors.bad },
   track: { height: 14, borderRadius: 6, overflow: "hidden" },
   compactTrack: { height: 12 },
   fill: { position: "absolute", left: 2, right: 2, top: 2, bottom: 2 },

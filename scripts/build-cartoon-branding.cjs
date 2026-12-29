@@ -9,9 +9,9 @@ async function splashMark(){
 }
 async function run(){
  fs.mkdirSync('assets/branding',{recursive:true});
- const fighter=await sharp('assets/podium/battle/fighter-chai@3x.webp').trim().resize(560,680,{fit:'inside'}).png().toBuffer();
- const frame=await sharp('assets/ui/source/utility.webp').trim().resize(960,960).png().toBuffer();
- const bustSource=await sharp('assets/podium/battle/fighter-chai@3x.webp').trim().png().toBuffer();
+ const fighter=await sharp('art/original-pictures/battle/fighter-chai@3x.webp').trim().resize(560,680,{fit:'inside'}).png().toBuffer();
+ const frame=await sharp('art/original-ui/source/utility.webp').trim().resize(960,960).png().toBuffer();
+ const bustSource=await sharp('art/original-pictures/battle/fighter-chai@3x.webp').trim().png().toBuffer();
  const bm=await sharp(bustSource).metadata();
  const bust=await sharp(bustSource).extract({left:0,top:0,width:bm.width,height:Math.round(bm.height*0.49)}).resize(740,740,{fit:'inside'}).png().toBuffer();
  const bum=await sharp(bust).metadata();

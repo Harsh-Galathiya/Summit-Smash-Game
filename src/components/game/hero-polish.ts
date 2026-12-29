@@ -1,13 +1,14 @@
 import * as THREE from "three";
+import { addRivalHead } from "./rival-head";
 
 /**
- * Small improvements to the two supplied models, made while loading. The model files are not changed.
+ * Small improvements to the two supplied models, made while loading.
  */
 type Look = { head: number; colors: Record<string, string> };
 const looks: Record<"chai" | "rival", Look> = {
   // Brows and moustache now belong to the same face.
   chai: { head: 1.24, colors: { Brows: "#4b413c", Moustache: "#35291f", Skin: "#fff0e2", EyeWhite: "#fffdf6", Iris: "#6b3a1c", Lips: "#c0574a", Frame: "#2b2426" } },
-  rival: { head: 1.24, colors: { Skin: "#fff3ea", EyeWhite: "#ffffff", Iris: "#3f86c9", Lips: "#d9796c", Brows: "#d9a33f", MouthLine: "#6e2a26" } },
+  rival: { head: 1.2, colors: { Skin: "#fff3ea" } },
 };
 
 /** Sews a new piece onto one bone, in the coordinates of the standing model. */
@@ -62,6 +63,22 @@ function collar(rings: [number, number][], squeeze: number, lean: number, open =
   return geometry;
 }
 
+/** Takes the realistic head off the rival's model; `addRivalHead` gives him a cartoon one. */
+function dropHead(root: THREE.Object3D) {
+  for (const name of ["Eyebrows", "Eyelids", "Eyes_and_Details", "Hair_Strands", "Hair_Volume", "Mouth"]) {
+    const piece = root.getObjectByName(name);
+    piece?.traverse((child) => { if (child instanceof THREE.Mesh) { child.geometry.dispose(); (child.material as THREE.Material).dispose(); } });
+    piece?.removeFromParent();
+  }
+  root.getObjectByName("Body")?.traverse((child) => {
+    if (!(child instanceof THREE.Mesh) || !child.geometry.index) return;
+    const p = child.geometry.attributes.position, all = Array.from(child.geometry.index.array as Uint16Array), kept: number[] = [];
+    // The hands stay; everything above the collar goes.
+    for (let i = 0; i < all.length; i += 3) if (Math.max(p.getY(all[i]), p.getY(all[i + 1]), p.getY(all[i + 2])) < 1.16) kept.push(all[i], all[i + 1], all[i + 2]);
+    child.geometry.setIndex(kept);
+  });
+}
+
 export function polishHero(hero: "chai" | "rival", root: THREE.Object3D) {
   const { head: size, colors } = looks[hero];
   root.updateMatrixWorld(true);
@@ -77,8 +94,12 @@ export function polishHero(hero: "chai" | "rival", root: THREE.Object3D) {
     stitch(root, "chest", collar([[0.1, 1.262], [0.113, 1.277], [0.124, 1.26], [0.136, 1.215], [0.146, 1.18]], 0.95, -0.014), new THREE.MeshStandardMaterial({ name: "Shirt", color: "#f7f4ef", side: THREE.DoubleSide }), "Collar_Fill");
     stitch(root, "chest", collar([[0.126, 1.23], [0.134, 1.262], [0.15, 1.264], [0.178, 1.232], [0.215, 1.17]], 0.82, -0.036, 1.05), new THREE.MeshStandardMaterial({ name: "Trim", color: "#1c2947", side: THREE.DoubleSide }), "Collar_Roll");
   }
+  const headBone = root.getObjectByName("head");
+  if (hero === "rival" && headBone) {
+    dropHead(root);
+    addRivalHead(headBone);
+  }
   // A larger head reads better on a phone, like the fighters built in code.
-  const bone = root.getObjectByName("head");
-  bone?.scale.multiplyScalar(size);
+  headBone?.scale.multiplyScalar(size);
   root.updateMatrixWorld(true);
 }

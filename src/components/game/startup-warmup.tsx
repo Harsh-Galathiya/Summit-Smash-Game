@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Image } from "@/components/game/game-image";
 import { StyleSheet, View, type ImageRequireSource } from "react-native";
-import { arenaUiSlices } from "@/game/podium/arena-ui-art";
 import {
   battleAvatars,
   battleBackdrops,
@@ -13,7 +12,6 @@ import { cartoonArt, cartoonSlices } from "@/game/podium/cartoon-art";
 import { arenas } from "@/game/podium/catalog";
 import { allLobbyOutfits, lobbyFighterArt } from "@/game/podium/lobby-outfits";
 import { mobileBadges, mobileIcons } from "@/game/podium/mobile-art";
-import { popupUiSlices } from "@/game/podium/popup-ui-art";
 import { lookOf, type Profile } from "@/game/podium/profile-data";
 
 const batchSize = 10;
@@ -41,8 +39,6 @@ function allAppImages(profile?: Profile): ImageRequireSource[] {
       ...allLobbyOutfits,
       ...Object.values(cartoonArt),
       ...Object.values(cartoonSlices).flat(),
-      ...Object.values(popupUiSlices).flat(),
-      ...Object.values(arenaUiSlices).flat(),
     ]),
   ];
 }

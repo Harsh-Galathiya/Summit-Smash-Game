@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { router, useFocusEffect } from "expo-router";
 import { Image } from "@/components/game/game-image";
@@ -126,7 +127,7 @@ function PlayableBattle() {
       /> : null}
       {battle.canAim() && battle.opponentOffscreen() ? (
         <View pointerEvents="none" accessible accessibilityLabel={`Opponent is ${battle.opponentDistance()} metres to the right`} style={s.opponentMarker}>
-          <SkinSurface kind="panel-purple" corner={10} />
+          <SkinSurface kind="panel-purple" />
           <Image source={battleAvatars[opponent]} accessible={false} resizeMode="contain" fadeDuration={0} style={s.opponentAvatar} />
           <Text style={s.opponentDistance}>{battle.opponentDistance()} m ▶</Text>
         </View>
@@ -134,7 +135,7 @@ function PlayableBattle() {
       {battle.started && battle.phase === "intro" ? (
         <View pointerEvents="none" style={s.intro}>
           <View style={s.versus}>
-            <SkinSurface kind="panel-purple" corner={14} />
+            <SkinSurface kind="panel-purple" />
             <Text numberOfLines={1} style={s.versusName}>{heroName(player)}</Text>
             <Text style={s.versusMark}>VS</Text>
             <Text numberOfLines={1} style={s.versusName}>{heroName(opponent)}</Text>
@@ -231,9 +232,9 @@ function PlayableBattle() {
                         <Text style={s.pausePlayerHp}>{battle.hp[0]} HP</Text>
                       </View>
                       <View style={s.pauseTrack}>
-                        <SkinSurface kind="progress-track" corner={4} />
+                        <SkinSurface kind="progress-track" />
                         <View style={[s.pauseFill, { transform: [{ scaleX: Math.max(0, Math.min(1, battle.hp[0] / 100)) }] }]}>
-                          <SkinSurface kind="progress-fill" corner={3} />
+                          <SkinSurface kind="progress-fill" />
                         </View>
                       </View>
                     </View>
@@ -243,9 +244,9 @@ function PlayableBattle() {
                         <Text style={s.pauseCpuHp}>{battle.hp[1]} HP</Text>
                       </View>
                       <View style={s.pauseTrack}>
-                        <SkinSurface kind="progress-track" corner={4} />
+                        <SkinSurface kind="progress-track" />
                         <View style={[s.pauseFill, { transform: [{ scaleX: Math.max(0, Math.min(1, battle.hp[1] / 100)) }] }]}>
-                          <SkinSurface kind="progress-fill-red" corner={3} />
+                          <SkinSurface kind="progress-fill-red" />
                         </View>
                       </View>
                     </View>
@@ -253,12 +254,12 @@ function PlayableBattle() {
                 </PopupFeatureCard>
                 <View style={s.pauseToggles}>
                   <Pressable accessibilityRole="switch" accessibilityState={{ checked: profile.sound }} onPress={() => update({ sound: !profile.sound })} style={s.pauseToggle}>
-                    <SkinSurface kind="panel-cream" corner={10} />
+                    <SkinSurface kind="panel-cream" />
                     <Text style={s.pauseToggleLabel}>Sounds</Text>
                     <Image source={cartoonArt[profile.sound ? "toggle-on" : "toggle-off"]} accessible={false} resizeMode="contain" style={s.pauseToggleImg} />
                   </Pressable>
                   <Pressable accessibilityRole="switch" accessibilityState={{ checked: profile.music }} onPress={() => update({ music: !profile.music })} style={s.pauseToggle}>
-                    <SkinSurface kind="panel-cream" corner={10} />
+                    <SkinSurface kind="panel-cream" />
                     <Text style={s.pauseToggleLabel}>Music</Text>
                     <Image source={cartoonArt[profile.music ? "toggle-on" : "toggle-off"]} accessible={false} resizeMode="contain" style={s.pauseToggleImg} />
                   </Pressable>
@@ -275,61 +276,62 @@ const Adjust = memo(function Adjust({ label, value, onStep }: { label: string; v
   return <View style={s.adjust}>
     <BattlePlate kind="adjust" />
     <Pressable accessibilityRole="button" accessibilityLabel={`Decrease ${label}`} onPress={() => onStep(-1)}
-      style={({ pressed }) => [s.adjustButton, pressed && s.pressed]}><Text style={s.symbol}>−</Text></Pressable>
+      style={({ pressed }) => [s.adjustButton, pressed && s.pressed]}><View style={s.step}><SkinSurface kind="tile-gold" corner={12} /><Text style={s.symbol}>−</Text></View></Pressable>
     <View style={s.readout}>
       <Text style={s.adjustLabel}>{label}</Text>
       <Text style={s.value}>{value}</Text>
     </View>
     <Pressable accessibilityRole="button" accessibilityLabel={`Increase ${label}`} onPress={() => onStep(1)}
-      style={({ pressed }) => [s.adjustButton, pressed && s.pressed]}><Text style={s.symbol}>+</Text></Pressable>
+      style={({ pressed }) => [s.adjustButton, pressed && s.pressed]}><View style={s.step}><SkinSurface kind="tile-gold" corner={12} /><Text style={s.symbol}>+</Text></View></Pressable>
   </View>;
 });
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: "#302039" }, overlay: { ...StyleSheet.absoluteFill, justifyContent: "space-between" },
+  root: { flex: 1, backgroundColor: colors.night }, overlay: { ...StyleSheet.absoluteFill, justifyContent: "space-between" },
   opponentMarker: { position: "absolute", right: 12, top: "42%", flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 10, paddingVertical: 6 },
   opponentAvatar: { width: 26, height: 26 },
-  opponentDistance: { color: "#ffdb87", fontSize: 13, fontWeight: "900", fontVariant: ["tabular-nums"] },
+  opponentDistance: { color: colors.gold, fontSize: 13, fontWeight: "900", fontVariant: ["tabular-nums"] },
   intro: { position: "absolute", bottom: 12, left: 0, right: 0, alignItems: "center", gap: 7 },
   versus: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 20, paddingVertical: 8, maxWidth: "94%" },
-  versusName: { flexShrink: 1, color: "#fff0d2", fontSize: 18, fontWeight: "900" },
+  versusName: { flexShrink: 1, color: colors.cream, fontSize: 18, fontWeight: "900" },
   versusMark: { color: "#ffd23f", fontSize: 24, lineHeight: 28, fontWeight: "900" },
-  introHint: { overflow: "hidden", paddingHorizontal: 14, paddingVertical: 5, borderRadius: 12, backgroundColor: "#2e1c3ecc", color: "#fff0d2", fontSize: 13, fontWeight: "800" },
+  introHint: { overflow: "hidden", paddingHorizontal: 14, paddingVertical: 5, borderRadius: 12, backgroundColor: "#2e1c3ecc", color: colors.cream, fontSize: 13, fontWeight: "800" },
   bottom: { paddingHorizontal: 6, paddingBottom: 8, alignItems: "center", gap: 5 },
   hint: { paddingHorizontal: 20, paddingTop: 5, paddingBottom: 7, maxWidth: "100%" },
-  hintText: { color: "#fff0d2", fontSize: 12, fontWeight: "800", textAlign: "center" },
+  hintText: { color: colors.cream, fontSize: 12, fontWeight: "800", textAlign: "center" },
   controls: { flexDirection: "row", gap: 8, alignItems: "stretch", maxWidth: "100%" },
   adjust: { flexDirection: "row", alignItems: "center", minWidth: 0, flexShrink: 1, paddingHorizontal: 8 },
   adjustButton: { width: 48, minHeight: 52, alignItems: "center", justifyContent: "center" },
-  readout: { alignItems: "center", minWidth: 31, justifyContent: "center", paddingTop: 4, paddingBottom: 2 },
-  symbol: { color: "#4b2e42", fontSize: 22, fontWeight: "900" },
-  adjustLabel: { fontSize: 10, color: "#795442" },
-  value: { fontSize: 15, fontWeight: "900", color: "#4b2e42", fontVariant: ["tabular-nums"] },
-  throwButton: { minHeight: 48, paddingHorizontal: 18, paddingBottom: 2, flexDirection: "row", alignItems: "center", justifyContent: "center" },
-  throwText: { color: "#382136", fontSize: 15, fontWeight: "900" },
+  step: { width: 38, height: 38, alignItems: "center", justifyContent: "center", paddingBottom: 3 },
+  readout: { alignItems: "center", minWidth: 46, justifyContent: "center", paddingTop: 4, paddingBottom: 2 },
+  symbol: { color: colors.ink, fontSize: 22, lineHeight: 26, fontWeight: "900" },
+  adjustLabel: { fontSize: 12, lineHeight: 15, fontWeight: "800", color: colors.muted },
+  value: { fontSize: 17, lineHeight: 21, fontWeight: "900", color: colors.ink, fontVariant: ["tabular-nums"] },
+  throwButton: { minHeight: 56, minWidth: 116, paddingHorizontal: 22, paddingBottom: 2, flexDirection: "row", alignItems: "center", justifyContent: "center" },
+  throwText: { color: "#2b1606", fontSize: 20, fontWeight: "900" },
   pressed: { opacity: 0.74 },
   popupCrest: { width: 36, height: 36 },
   rewardCard: { alignItems: "center", paddingVertical: 8, gap: 4 },
-  rewardHeading: { color: "#e6d4e6", fontSize: 11, fontWeight: "900", textTransform: "uppercase", letterSpacing: 0.6 },
+  rewardHeading: { color: colors.lilac, fontSize: 12, fontWeight: "900", textTransform: "uppercase", letterSpacing: 0.6 },
   rewardLine: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: 14 },
   rewardPill: { flexDirection: "row", alignItems: "center", gap: 5 },
-  reward: { fontSize: 19, fontWeight: "900", color: "#ffdb87", fontVariant: ["tabular-nums"] },
-  bonusLine: { color: "#b7efb2", fontSize: 12, fontWeight: "900", textAlign: "center" },
-  streakHint: { color: "#dfc8dc", fontSize: 11, fontWeight: "700", textAlign: "center" },
+  reward: { fontSize: 19, fontWeight: "900", color: colors.gold, fontVariant: ["tabular-nums"] },
+  bonusLine: { color: colors.good, fontSize: 12, fontWeight: "900", textAlign: "center" },
+  streakHint: { color: colors.lilac, fontSize: 12, fontWeight: "700", textAlign: "center" },
   pauseStatus: { gap: 8, paddingVertical: 10 },
   pauseTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
   pauseArena: { flexDirection: "row", alignItems: "center", gap: 7, flexShrink: 1 },
   pauseArenaIcon: { width: 22, height: 22 },
-  pauseArenaName: { color: "#fff0d2", fontSize: 15, fontWeight: "900" },
-  pauseTurn: { color: "#ffdb87", fontSize: 12, fontWeight: "900", textTransform: "uppercase" },
+  pauseArenaName: { color: colors.cream, fontSize: 15, fontWeight: "900" },
+  pauseTurn: { color: colors.gold, fontSize: 12, fontWeight: "900", textTransform: "uppercase" },
   pauseBars: { flexDirection: "row", gap: 12 },
   pauseBarCol: { flex: 1, minWidth: 0, gap: 3 },
   pauseBarLabels: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   pauseTrack: { height: 11, borderRadius: 5, overflow: "hidden" },
   pauseFill: { position: "absolute", left: 2, right: 2, top: 2, bottom: 2, transformOrigin: "left center" },
-  pausePlayerHp: { color: "#b7efb2", fontSize: 11, fontWeight: "900", fontVariant: ["tabular-nums"] },
-  pauseCpuHp: { color: "#ffb89f", fontSize: 11, fontWeight: "900", fontVariant: ["tabular-nums"] },
+  pausePlayerHp: { color: colors.good, fontSize: 12, fontWeight: "900", fontVariant: ["tabular-nums"] },
+  pauseCpuHp: { color: colors.bad, fontSize: 12, fontWeight: "900", fontVariant: ["tabular-nums"] },
   pauseToggles: { flexDirection: "row", gap: 8 },
   pauseToggle: { flex: 1, minHeight: 44, flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 12, paddingVertical: 6 },
-  pauseToggleLabel: { color: "#482b40", fontSize: 13, fontWeight: "900" },
+  pauseToggleLabel: { color: colors.ink, fontSize: 13, fontWeight: "900" },
   pauseToggleImg: { width: 44, height: 22 },
 });

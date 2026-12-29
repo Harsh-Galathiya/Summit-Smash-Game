@@ -8,6 +8,7 @@ import { cartoon, painted, paintedMaterial } from "./cartoon-material";
 import { FighterFace } from "./fighter-face";
 import { FighterRig3D } from "./fighter-rig-3d";
 import { polishHero } from "./hero-polish";
+import { addRahulDetails } from "./rahul-details";
 import { loadGlbFromModule } from "./load-glb";
 import { buildSantaModel } from "./santa-model";
 import { mergeParts, sweep, type Part } from "./vertex-parts";
@@ -66,7 +67,11 @@ export async function loadHero(hero: HeroId): Promise<{ scene: THREE.Object3D; a
   if (hero === "scout") return buildDidiModel();
   if (hero === "santa") return buildSantaModel();
   // Made by scripts/build-rahul.py: already in the style of the game, with both sets of clothes.
-  if (hero === "rahul") return loadGlbFromModule(rahulModel);
+  if (hero === "rahul") {
+    const rahul = await loadGlbFromModule(rahulModel);
+    addRahulDetails(rahul.scene);
+    return rahul;
+  }
   // Sculpted by scripts/build-modi.py; the editable Blender file is art/modi/modi_character.blend.
   if (hero === "modi") return loadGlbFromModule(modiModel);
   const model = await loadGlbFromModule(hero === "rival" ? trumpCharModel : elderCharModel);
@@ -86,7 +91,7 @@ type Paint = { color: THREE.Color; map: THREE.Texture | null };
 /** Recolours the clothes. The original look is remembered, so outfits can be changed back and forth. */
 export function dressFighter(root: THREE.Object3D, outfit: Look) {
   // Rahul changes whole pieces of clothing; what is not worn is not drawn.
-  for (const [name, worn] of [["Outfit_Polo", outfit !== "kurta"], ["Outfit_Kurta", outfit === "kurta"]] as const) setVisible(root.getObjectByName(name) ?? null, worn);
+  for (const [name, worn] of [["Outfit_Polo", outfit !== "kurta"], ["Polo_Collar", outfit !== "kurta"], ["Outfit_Kurta", outfit === "kurta"]] as const) setVisible(root.getObjectByName(name) ?? null, worn);
   const colors = outfit === "classic" || outfit === "kurta" ? null : outfitCloth[outfit];
   root.traverse((child) => {
     if (!(child instanceof THREE.Mesh)) return;
@@ -305,12 +310,26 @@ const propParts: Record<"santa" | "rahul" | "modi", () => Part[]> = {
   },
   // Modi's dhokla: a fat, spongy yellow cube with mustard seeds, coriander, coconut and a green chilli on top.
   modi: () => {
-    const cake = new RoundedBoxGeometry(0.46, 0.34, 0.44, 4, 0.07), p = cake.attributes.position;
-    // Soft steamed sides bulge a little.
-    for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 0.17, fat = 1 + 0.07 * (1 - y * y); p.setX(i, p.getX(i) * fat); p.setZ(i, p.getZ(i) * fat); }
+    const cake = new THREE.BoxGeometry(0.46, 0.34, 0.44, 9, 7, 9), p = cake.attributes.position, round = 0.085, v = new THREE.Vector3(), core = new THREE.Vector3();
+    // Round edges, soft steamed sides that bulge, and a top that rises in the middle.
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i);
+      core.set(THREE.MathUtils.clamp(v.x, round - 0.23, 0.23 - round), THREE.MathUtils.clamp(v.y, round - 0.17, 0.17 - round), THREE.MathUtils.clamp(v.z, round - 0.22, 0.22 - round));
+      v.sub(core).normalize().multiplyScalar(round).add(core);
+      const { x, y, z } = v, fat = 1 + 0.09 * (1 - (y / 0.17) ** 2) + 0.012 * Math.sin(x * 23 + y * 31) * Math.sin(z * 27 - y * 19);
+      p.setXYZ(i, x * fat, y + (y > 0.1 ? 0.03 * Math.max(0, 1 - (x * x + z * z) * 14) : 0), z * fat);
+    }
+    cake.computeVertexNormals();
+    // Little steam holes on the four sides make it a sponge, not a box.
+    const holes = Array.from({ length: 36 }, (_, i): Part => {
+      const face = i % 4, k = Math.floor(i / 4), along = (((k * 0.618 + face * 0.29) % 1) - 0.5) * 0.34, up = (((k * 0.755 + face * 0.17) % 1) - 0.5) * 0.23, bulge = 0.09 * (1 - (up / 0.17) ** 2);
+      const out = (face % 2 ? 0.22 : 0.23) * (1 + bulge) - 0.002, sign = face < 2 ? 1 : -1, r = 0.012 + ((i * 0.271) % 1) * 0.014;
+      return { geometry: new THREE.SphereGeometry(r, 7, 4), paint: i % 3 ? "#d8931f" : "#c47f18", at: face % 2 ? [along, up, sign * out] : [sign * out, up, along], size: face % 2 ? [1.15, 0.8, 0.3] : [0.3, 0.8, 1.15] };
+    });
     const speck = (paint: string, x: number, y: number, z: number, r: number, size = [1, 1, 1], turn = [0, 0, 0]): Part => ({ geometry: new THREE.SphereGeometry(r, 7, 5), paint, at: [x, y, z], size, turn });
     return [
       { geometry: cake, soft: true, paint: (at) => (at.y > 0.15 ? "#ffdf5e" : Math.sin(at.x * 61 + at.y * 47) * Math.sin(at.z * 53 - at.y * 39) > 0.45 ? "#e9a92a" : "#fbc93d") },
+      ...holes,
       ...[[-0.15, 0.1], [0.02, 0.15], [0.16, 0.12], [-0.08, -0.14], [0.17, -0.1], [-0.17, -0.05], [0.06, -0.16]].map(([x, z]) => speck("#3a2418", x, 0.175, z, 0.014)),
       ...[[-0.12, 0.0, 0.5], [0.13, 0.02, -0.7], [-0.02, 0.09, 1.4], [0.06, -0.09, 0.2]].map(([x, z, a]) => speck("#4fae45", x, 0.177, z, 0.036, [1.2, 0.25, 0.6], [0, a, 0])),
       ...[[-0.06, 0.05], [0.09, 0.08], [0.0, -0.11], [-0.15, -0.12]].map(([x, z]) => speck("#fffdf3", x, 0.176, z, 0.02, [1.4, 0.4, 0.5], [0, x * 20, 0])),

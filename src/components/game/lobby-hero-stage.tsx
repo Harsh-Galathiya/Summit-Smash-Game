@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { cartoonArt } from "@/game/podium/cartoon-art";
 import { useIsFocused } from "expo-router";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
@@ -105,7 +106,7 @@ const s = StyleSheet.create({
   platform: { position: "absolute", bottom: 0, alignSelf: "center" },
   fill: { width: "100%", height: "100%" },
   canvas: { position: "absolute", bottom: 0, left: 0, right: 0, alignItems: "center" },
-  bubble: { position: "absolute", maxWidth: 160, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16, borderWidth: 2.5, borderColor: "#302039", backgroundColor: "#fffaf0" },
-  line: { color: "#302039", fontSize: 14, lineHeight: 18, fontWeight: "900", textAlign: "center" },
-  tail: { position: "absolute", left: -7, top: "50%", marginTop: -6, width: 12, height: 12, backgroundColor: "#fffaf0", borderLeftWidth: 2.5, borderBottomWidth: 2.5, borderColor: "#302039", transform: [{ rotate: "45deg" }] },
+  bubble: { position: "absolute", maxWidth: 160, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16, borderWidth: 2.5, borderColor: colors.night, backgroundColor: "#fffaf0" },
+  line: { color: colors.night, fontSize: 14, lineHeight: 18, fontWeight: "900", textAlign: "center" },
+  tail: { position: "absolute", left: -7, top: "50%", marginTop: -6, width: 12, height: 12, backgroundColor: "#fffaf0", borderLeftWidth: 2.5, borderBottomWidth: 2.5, borderColor: colors.night, transform: [{ rotate: "45deg" }] },
 });

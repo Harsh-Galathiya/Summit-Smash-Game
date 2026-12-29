@@ -4,14 +4,14 @@ import type { Look } from "./profile-data";
 
 const art = {
   chai: {
-    royal: require("../../../assets/podium/outfits/chai-royal.webp"),
-    jade: require("../../../assets/podium/outfits/chai-jade.webp"),
-    midnight: require("../../../assets/podium/outfits/chai-midnight.webp"),
+    royal: require("../../../assets/podium/shop/fighter-chai-royal.webp"),
+    jade: require("../../../assets/podium/shop/fighter-chai-jade.webp"),
+    midnight: require("../../../assets/podium/shop/fighter-chai-midnight.webp"),
   },
   rival: {
-    royal: require("../../../assets/podium/outfits/rival-royal.webp"),
-    jade: require("../../../assets/podium/outfits/rival-jade.webp"),
-    midnight: require("../../../assets/podium/outfits/rival-midnight.webp"),
+    royal: require("../../../assets/podium/shop/fighter-rival-royal.webp"),
+    jade: require("../../../assets/podium/shop/fighter-rival-jade.webp"),
+    midnight: require("../../../assets/podium/shop/fighter-rival-midnight.webp"),
   },
 };
 

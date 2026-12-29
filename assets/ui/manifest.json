@@ -3,144 +3,144 @@
     "name": "panel-cream",
     "source": "assets/ui/source/panel-cream.webp",
     "category": "panels",
-    "width": 240,
-    "height": 160,
-    "cap": 24,
+    "width": 64,
+    "height": 64,
+    "cap": 28,
     "files": [
       {
         "file": "panels/panel-cream-00.webp",
-        "width": 24,
-        "height": 24
+        "width": 28,
+        "height": 28
       },
       {
         "file": "panels/panel-cream-01.webp",
-        "width": 192,
-        "height": 24
+        "width": 8,
+        "height": 28
       },
       {
         "file": "panels/panel-cream-02.webp",
-        "width": 24,
-        "height": 24
+        "width": 28,
+        "height": 28
       },
       {
         "file": "panels/panel-cream-10.webp",
-        "width": 24,
-        "height": 112
+        "width": 28,
+        "height": 8
       },
       {
         "file": "panels/panel-cream-11.webp",
-        "width": 192,
-        "height": 112
+        "width": 8,
+        "height": 8
       },
       {
         "file": "panels/panel-cream-12.webp",
-        "width": 24,
-        "height": 112
+        "width": 28,
+        "height": 8
       },
       {
         "file": "panels/panel-cream-20.webp",
-        "width": 24,
-        "height": 24
+        "width": 28,
+        "height": 28
       },
       {
         "file": "panels/panel-cream-21.webp",
-        "width": 192,
-        "height": 24
+        "width": 8,
+        "height": 28
       },
       {
         "file": "panels/panel-cream-22.webp",
+        "width": 28,
+        "height": 28
+      },
+      {
+        "file": "panels/panel-cream-00@2x.webp",
+        "width": 56,
+        "height": 56
+      },
+      {
+        "file": "panels/panel-cream-01@2x.webp",
+        "width": 16,
+        "height": 56
+      },
+      {
+        "file": "panels/panel-cream-02@2x.webp",
+        "width": 56,
+        "height": 56
+      },
+      {
+        "file": "panels/panel-cream-10@2x.webp",
+        "width": 56,
+        "height": 16
+      },
+      {
+        "file": "panels/panel-cream-11@2x.webp",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "panels/panel-cream-12@2x.webp",
+        "width": 56,
+        "height": 16
+      },
+      {
+        "file": "panels/panel-cream-20@2x.webp",
+        "width": 56,
+        "height": 56
+      },
+      {
+        "file": "panels/panel-cream-21@2x.webp",
+        "width": 16,
+        "height": 56
+      },
+      {
+        "file": "panels/panel-cream-22@2x.webp",
+        "width": 56,
+        "height": 56
+      },
+      {
+        "file": "panels/panel-cream-00@3x.webp",
+        "width": 84,
+        "height": 84
+      },
+      {
+        "file": "panels/panel-cream-01@3x.webp",
+        "width": 24,
+        "height": 84
+      },
+      {
+        "file": "panels/panel-cream-02@3x.webp",
+        "width": 84,
+        "height": 84
+      },
+      {
+        "file": "panels/panel-cream-10@3x.webp",
+        "width": 84,
+        "height": 24
+      },
+      {
+        "file": "panels/panel-cream-11@3x.webp",
         "width": 24,
         "height": 24
       },
       {
-        "file": "panels/panel-cream-00@2x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "panels/panel-cream-01@2x.webp",
-        "width": 384,
-        "height": 48
-      },
-      {
-        "file": "panels/panel-cream-02@2x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "panels/panel-cream-10@2x.webp",
-        "width": 48,
-        "height": 224
-      },
-      {
-        "file": "panels/panel-cream-11@2x.webp",
-        "width": 384,
-        "height": 224
-      },
-      {
-        "file": "panels/panel-cream-12@2x.webp",
-        "width": 48,
-        "height": 224
-      },
-      {
-        "file": "panels/panel-cream-20@2x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "panels/panel-cream-21@2x.webp",
-        "width": 384,
-        "height": 48
-      },
-      {
-        "file": "panels/panel-cream-22@2x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "panels/panel-cream-00@3x.webp",
-        "width": 72,
-        "height": 72
-      },
-      {
-        "file": "panels/panel-cream-01@3x.webp",
-        "width": 576,
-        "height": 72
-      },
-      {
-        "file": "panels/panel-cream-02@3x.webp",
-        "width": 72,
-        "height": 72
-      },
-      {
-        "file": "panels/panel-cream-10@3x.webp",
-        "width": 72,
-        "height": 336
-      },
-      {
-        "file": "panels/panel-cream-11@3x.webp",
-        "width": 576,
-        "height": 336
-      },
-      {
         "file": "panels/panel-cream-12@3x.webp",
-        "width": 72,
-        "height": 336
+        "width": 84,
+        "height": 24
       },
       {
         "file": "panels/panel-cream-20@3x.webp",
-        "width": 72,
-        "height": 72
+        "width": 84,
+        "height": 84
       },
       {
         "file": "panels/panel-cream-21@3x.webp",
-        "width": 576,
-        "height": 72
+        "width": 24,
+        "height": 84
       },
       {
         "file": "panels/panel-cream-22@3x.webp",
-        "width": 72,
-        "height": 72
+        "width": 84,
+        "height": 84
       }
     ]
   },
@@ -148,144 +148,144 @@
     "name": "panel-purple",
     "source": "assets/ui/source/panel-purple.webp",
     "category": "panels",
-    "width": 240,
-    "height": 100,
-    "cap": 26,
+    "width": 56,
+    "height": 56,
+    "cap": 24,
     "files": [
       {
         "file": "panels/panel-purple-00.webp",
-        "width": 26,
-        "height": 26
+        "width": 24,
+        "height": 24
       },
       {
         "file": "panels/panel-purple-01.webp",
-        "width": 188,
-        "height": 26
+        "width": 8,
+        "height": 24
       },
       {
         "file": "panels/panel-purple-02.webp",
-        "width": 26,
-        "height": 26
+        "width": 24,
+        "height": 24
       },
       {
         "file": "panels/panel-purple-10.webp",
-        "width": 26,
-        "height": 48
+        "width": 24,
+        "height": 8
       },
       {
         "file": "panels/panel-purple-11.webp",
-        "width": 188,
-        "height": 48
+        "width": 8,
+        "height": 8
       },
       {
         "file": "panels/panel-purple-12.webp",
-        "width": 26,
-        "height": 48
+        "width": 24,
+        "height": 8
       },
       {
         "file": "panels/panel-purple-20.webp",
-        "width": 26,
-        "height": 26
+        "width": 24,
+        "height": 24
       },
       {
         "file": "panels/panel-purple-21.webp",
-        "width": 188,
-        "height": 26
+        "width": 8,
+        "height": 24
       },
       {
         "file": "panels/panel-purple-22.webp",
-        "width": 26,
-        "height": 26
+        "width": 24,
+        "height": 24
       },
       {
         "file": "panels/panel-purple-00@2x.webp",
-        "width": 52,
-        "height": 52
+        "width": 48,
+        "height": 48
       },
       {
         "file": "panels/panel-purple-01@2x.webp",
-        "width": 376,
-        "height": 52
+        "width": 16,
+        "height": 48
       },
       {
         "file": "panels/panel-purple-02@2x.webp",
-        "width": 52,
-        "height": 52
+        "width": 48,
+        "height": 48
       },
       {
         "file": "panels/panel-purple-10@2x.webp",
-        "width": 52,
-        "height": 96
+        "width": 48,
+        "height": 16
       },
       {
         "file": "panels/panel-purple-11@2x.webp",
-        "width": 376,
-        "height": 96
+        "width": 16,
+        "height": 16
       },
       {
         "file": "panels/panel-purple-12@2x.webp",
-        "width": 52,
-        "height": 96
+        "width": 48,
+        "height": 16
       },
       {
         "file": "panels/panel-purple-20@2x.webp",
-        "width": 52,
-        "height": 52
+        "width": 48,
+        "height": 48
       },
       {
         "file": "panels/panel-purple-21@2x.webp",
-        "width": 376,
-        "height": 52
+        "width": 16,
+        "height": 48
       },
       {
         "file": "panels/panel-purple-22@2x.webp",
-        "width": 52,
-        "height": 52
+        "width": 48,
+        "height": 48
       },
       {
         "file": "panels/panel-purple-00@3x.webp",
-        "width": 78,
-        "height": 78
+        "width": 72,
+        "height": 72
       },
       {
         "file": "panels/panel-purple-01@3x.webp",
-        "width": 564,
-        "height": 78
+        "width": 24,
+        "height": 72
       },
       {
         "file": "panels/panel-purple-02@3x.webp",
-        "width": 78,
-        "height": 78
+        "width": 72,
+        "height": 72
       },
       {
         "file": "panels/panel-purple-10@3x.webp",
-        "width": 78,
-        "height": 144
+        "width": 72,
+        "height": 24
       },
       {
         "file": "panels/panel-purple-11@3x.webp",
-        "width": 564,
-        "height": 144
+        "width": 24,
+        "height": 24
       },
       {
         "file": "panels/panel-purple-12@3x.webp",
-        "width": 78,
-        "height": 144
+        "width": 72,
+        "height": 24
       },
       {
         "file": "panels/panel-purple-20@3x.webp",
-        "width": 78,
-        "height": 78
+        "width": 72,
+        "height": 72
       },
       {
         "file": "panels/panel-purple-21@3x.webp",
-        "width": 564,
-        "height": 78
+        "width": 24,
+        "height": 72
       },
       {
         "file": "panels/panel-purple-22@3x.webp",
-        "width": 78,
-        "height": 78
+        "width": 72,
+        "height": 72
       }
     ]
   },
@@ -293,144 +293,144 @@
     "name": "frame-card",
     "source": "assets/ui/source/frame-card.webp",
     "category": "cards",
-    "width": 120,
-    "height": 160,
-    "cap": 24,
+    "width": 60,
+    "height": 60,
+    "cap": 26,
     "files": [
       {
         "file": "cards/frame-card-00.webp",
-        "width": 24,
-        "height": 24
+        "width": 26,
+        "height": 26
       },
       {
         "file": "cards/frame-card-01.webp",
-        "width": 72,
-        "height": 24
+        "width": 8,
+        "height": 26
       },
       {
         "file": "cards/frame-card-02.webp",
-        "width": 24,
-        "height": 24
+        "width": 26,
+        "height": 26
       },
       {
         "file": "cards/frame-card-10.webp",
-        "width": 24,
-        "height": 112
+        "width": 26,
+        "height": 8
       },
       {
         "file": "cards/frame-card-11.webp",
-        "width": 72,
-        "height": 112
+        "width": 8,
+        "height": 8
       },
       {
         "file": "cards/frame-card-12.webp",
-        "width": 24,
-        "height": 112
+        "width": 26,
+        "height": 8
       },
       {
         "file": "cards/frame-card-20.webp",
-        "width": 24,
-        "height": 24
+        "width": 26,
+        "height": 26
       },
       {
         "file": "cards/frame-card-21.webp",
-        "width": 72,
-        "height": 24
+        "width": 8,
+        "height": 26
       },
       {
         "file": "cards/frame-card-22.webp",
+        "width": 26,
+        "height": 26
+      },
+      {
+        "file": "cards/frame-card-00@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "cards/frame-card-01@2x.webp",
+        "width": 16,
+        "height": 52
+      },
+      {
+        "file": "cards/frame-card-02@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "cards/frame-card-10@2x.webp",
+        "width": 52,
+        "height": 16
+      },
+      {
+        "file": "cards/frame-card-11@2x.webp",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "cards/frame-card-12@2x.webp",
+        "width": 52,
+        "height": 16
+      },
+      {
+        "file": "cards/frame-card-20@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "cards/frame-card-21@2x.webp",
+        "width": 16,
+        "height": 52
+      },
+      {
+        "file": "cards/frame-card-22@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "cards/frame-card-00@3x.webp",
+        "width": 78,
+        "height": 78
+      },
+      {
+        "file": "cards/frame-card-01@3x.webp",
+        "width": 24,
+        "height": 78
+      },
+      {
+        "file": "cards/frame-card-02@3x.webp",
+        "width": 78,
+        "height": 78
+      },
+      {
+        "file": "cards/frame-card-10@3x.webp",
+        "width": 78,
+        "height": 24
+      },
+      {
+        "file": "cards/frame-card-11@3x.webp",
         "width": 24,
         "height": 24
       },
       {
-        "file": "cards/frame-card-00@2x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "cards/frame-card-01@2x.webp",
-        "width": 144,
-        "height": 48
-      },
-      {
-        "file": "cards/frame-card-02@2x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "cards/frame-card-10@2x.webp",
-        "width": 48,
-        "height": 224
-      },
-      {
-        "file": "cards/frame-card-11@2x.webp",
-        "width": 144,
-        "height": 224
-      },
-      {
-        "file": "cards/frame-card-12@2x.webp",
-        "width": 48,
-        "height": 224
-      },
-      {
-        "file": "cards/frame-card-20@2x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "cards/frame-card-21@2x.webp",
-        "width": 144,
-        "height": 48
-      },
-      {
-        "file": "cards/frame-card-22@2x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "cards/frame-card-00@3x.webp",
-        "width": 72,
-        "height": 72
-      },
-      {
-        "file": "cards/frame-card-01@3x.webp",
-        "width": 216,
-        "height": 72
-      },
-      {
-        "file": "cards/frame-card-02@3x.webp",
-        "width": 72,
-        "height": 72
-      },
-      {
-        "file": "cards/frame-card-10@3x.webp",
-        "width": 72,
-        "height": 336
-      },
-      {
-        "file": "cards/frame-card-11@3x.webp",
-        "width": 216,
-        "height": 336
-      },
-      {
         "file": "cards/frame-card-12@3x.webp",
-        "width": 72,
-        "height": 336
+        "width": 78,
+        "height": 24
       },
       {
         "file": "cards/frame-card-20@3x.webp",
-        "width": 72,
-        "height": 72
+        "width": 78,
+        "height": 78
       },
       {
         "file": "cards/frame-card-21@3x.webp",
-        "width": 216,
-        "height": 72
+        "width": 24,
+        "height": 78
       },
       {
         "file": "cards/frame-card-22@3x.webp",
-        "width": 72,
-        "height": 72
+        "width": 78,
+        "height": 78
       }
     ]
   },
@@ -438,144 +438,144 @@
     "name": "frame-selected",
     "source": "assets/ui/source/frame-selected.webp",
     "category": "cards",
-    "width": 120,
-    "height": 160,
-    "cap": 24,
+    "width": 60,
+    "height": 60,
+    "cap": 26,
     "files": [
       {
         "file": "cards/frame-selected-00.webp",
-        "width": 24,
-        "height": 24
+        "width": 26,
+        "height": 26
       },
       {
         "file": "cards/frame-selected-01.webp",
-        "width": 72,
-        "height": 24
+        "width": 8,
+        "height": 26
       },
       {
         "file": "cards/frame-selected-02.webp",
-        "width": 24,
-        "height": 24
+        "width": 26,
+        "height": 26
       },
       {
         "file": "cards/frame-selected-10.webp",
-        "width": 24,
-        "height": 112
+        "width": 26,
+        "height": 8
       },
       {
         "file": "cards/frame-selected-11.webp",
-        "width": 72,
-        "height": 112
+        "width": 8,
+        "height": 8
       },
       {
         "file": "cards/frame-selected-12.webp",
-        "width": 24,
-        "height": 112
+        "width": 26,
+        "height": 8
       },
       {
         "file": "cards/frame-selected-20.webp",
-        "width": 24,
-        "height": 24
+        "width": 26,
+        "height": 26
       },
       {
         "file": "cards/frame-selected-21.webp",
-        "width": 72,
-        "height": 24
+        "width": 8,
+        "height": 26
       },
       {
         "file": "cards/frame-selected-22.webp",
+        "width": 26,
+        "height": 26
+      },
+      {
+        "file": "cards/frame-selected-00@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "cards/frame-selected-01@2x.webp",
+        "width": 16,
+        "height": 52
+      },
+      {
+        "file": "cards/frame-selected-02@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "cards/frame-selected-10@2x.webp",
+        "width": 52,
+        "height": 16
+      },
+      {
+        "file": "cards/frame-selected-11@2x.webp",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "cards/frame-selected-12@2x.webp",
+        "width": 52,
+        "height": 16
+      },
+      {
+        "file": "cards/frame-selected-20@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "cards/frame-selected-21@2x.webp",
+        "width": 16,
+        "height": 52
+      },
+      {
+        "file": "cards/frame-selected-22@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "cards/frame-selected-00@3x.webp",
+        "width": 78,
+        "height": 78
+      },
+      {
+        "file": "cards/frame-selected-01@3x.webp",
+        "width": 24,
+        "height": 78
+      },
+      {
+        "file": "cards/frame-selected-02@3x.webp",
+        "width": 78,
+        "height": 78
+      },
+      {
+        "file": "cards/frame-selected-10@3x.webp",
+        "width": 78,
+        "height": 24
+      },
+      {
+        "file": "cards/frame-selected-11@3x.webp",
         "width": 24,
         "height": 24
       },
       {
-        "file": "cards/frame-selected-00@2x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "cards/frame-selected-01@2x.webp",
-        "width": 144,
-        "height": 48
-      },
-      {
-        "file": "cards/frame-selected-02@2x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "cards/frame-selected-10@2x.webp",
-        "width": 48,
-        "height": 224
-      },
-      {
-        "file": "cards/frame-selected-11@2x.webp",
-        "width": 144,
-        "height": 224
-      },
-      {
-        "file": "cards/frame-selected-12@2x.webp",
-        "width": 48,
-        "height": 224
-      },
-      {
-        "file": "cards/frame-selected-20@2x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "cards/frame-selected-21@2x.webp",
-        "width": 144,
-        "height": 48
-      },
-      {
-        "file": "cards/frame-selected-22@2x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "cards/frame-selected-00@3x.webp",
-        "width": 72,
-        "height": 72
-      },
-      {
-        "file": "cards/frame-selected-01@3x.webp",
-        "width": 216,
-        "height": 72
-      },
-      {
-        "file": "cards/frame-selected-02@3x.webp",
-        "width": 72,
-        "height": 72
-      },
-      {
-        "file": "cards/frame-selected-10@3x.webp",
-        "width": 72,
-        "height": 336
-      },
-      {
-        "file": "cards/frame-selected-11@3x.webp",
-        "width": 216,
-        "height": 336
-      },
-      {
         "file": "cards/frame-selected-12@3x.webp",
-        "width": 72,
-        "height": 336
+        "width": 78,
+        "height": 24
       },
       {
         "file": "cards/frame-selected-20@3x.webp",
-        "width": 72,
-        "height": 72
+        "width": 78,
+        "height": 78
       },
       {
         "file": "cards/frame-selected-21@3x.webp",
-        "width": 216,
-        "height": 72
+        "width": 24,
+        "height": 78
       },
       {
         "file": "cards/frame-selected-22@3x.webp",
-        "width": 72,
-        "height": 72
+        "width": 78,
+        "height": 78
       }
     ]
   },
@@ -583,8 +583,8 @@
     "name": "reward-today",
     "source": "assets/ui/source/reward-today.webp",
     "category": "cards",
-    "width": 180,
-    "height": 140,
+    "width": 56,
+    "height": 56,
     "cap": 24,
     "files": [
       {
@@ -594,7 +594,7 @@
       },
       {
         "file": "cards/reward-today-01.webp",
-        "width": 132,
+        "width": 8,
         "height": 24
       },
       {
@@ -605,17 +605,17 @@
       {
         "file": "cards/reward-today-10.webp",
         "width": 24,
-        "height": 92
+        "height": 8
       },
       {
         "file": "cards/reward-today-11.webp",
-        "width": 132,
-        "height": 92
+        "width": 8,
+        "height": 8
       },
       {
         "file": "cards/reward-today-12.webp",
         "width": 24,
-        "height": 92
+        "height": 8
       },
       {
         "file": "cards/reward-today-20.webp",
@@ -624,7 +624,7 @@
       },
       {
         "file": "cards/reward-today-21.webp",
-        "width": 132,
+        "width": 8,
         "height": 24
       },
       {
@@ -639,7 +639,7 @@
       },
       {
         "file": "cards/reward-today-01@2x.webp",
-        "width": 264,
+        "width": 16,
         "height": 48
       },
       {
@@ -650,17 +650,17 @@
       {
         "file": "cards/reward-today-10@2x.webp",
         "width": 48,
-        "height": 184
+        "height": 16
       },
       {
         "file": "cards/reward-today-11@2x.webp",
-        "width": 264,
-        "height": 184
+        "width": 16,
+        "height": 16
       },
       {
         "file": "cards/reward-today-12@2x.webp",
         "width": 48,
-        "height": 184
+        "height": 16
       },
       {
         "file": "cards/reward-today-20@2x.webp",
@@ -669,7 +669,7 @@
       },
       {
         "file": "cards/reward-today-21@2x.webp",
-        "width": 264,
+        "width": 16,
         "height": 48
       },
       {
@@ -684,7 +684,7 @@
       },
       {
         "file": "cards/reward-today-01@3x.webp",
-        "width": 396,
+        "width": 24,
         "height": 72
       },
       {
@@ -695,17 +695,17 @@
       {
         "file": "cards/reward-today-10@3x.webp",
         "width": 72,
-        "height": 276
+        "height": 24
       },
       {
         "file": "cards/reward-today-11@3x.webp",
-        "width": 396,
-        "height": 276
+        "width": 24,
+        "height": 24
       },
       {
         "file": "cards/reward-today-12@3x.webp",
         "width": 72,
-        "height": 276
+        "height": 24
       },
       {
         "file": "cards/reward-today-20@3x.webp",
@@ -714,7 +714,7 @@
       },
       {
         "file": "cards/reward-today-21@3x.webp",
-        "width": 396,
+        "width": 24,
         "height": 72
       },
       {
@@ -728,8 +728,8 @@
     "name": "reward-claimed",
     "source": "assets/ui/source/reward-claimed.webp",
     "category": "cards",
-    "width": 180,
-    "height": 140,
+    "width": 56,
+    "height": 56,
     "cap": 24,
     "files": [
       {
@@ -739,7 +739,7 @@
       },
       {
         "file": "cards/reward-claimed-01.webp",
-        "width": 132,
+        "width": 8,
         "height": 24
       },
       {
@@ -750,17 +750,17 @@
       {
         "file": "cards/reward-claimed-10.webp",
         "width": 24,
-        "height": 92
+        "height": 8
       },
       {
         "file": "cards/reward-claimed-11.webp",
-        "width": 132,
-        "height": 92
+        "width": 8,
+        "height": 8
       },
       {
         "file": "cards/reward-claimed-12.webp",
         "width": 24,
-        "height": 92
+        "height": 8
       },
       {
         "file": "cards/reward-claimed-20.webp",
@@ -769,7 +769,7 @@
       },
       {
         "file": "cards/reward-claimed-21.webp",
-        "width": 132,
+        "width": 8,
         "height": 24
       },
       {
@@ -784,7 +784,7 @@
       },
       {
         "file": "cards/reward-claimed-01@2x.webp",
-        "width": 264,
+        "width": 16,
         "height": 48
       },
       {
@@ -795,17 +795,17 @@
       {
         "file": "cards/reward-claimed-10@2x.webp",
         "width": 48,
-        "height": 184
+        "height": 16
       },
       {
         "file": "cards/reward-claimed-11@2x.webp",
-        "width": 264,
-        "height": 184
+        "width": 16,
+        "height": 16
       },
       {
         "file": "cards/reward-claimed-12@2x.webp",
         "width": 48,
-        "height": 184
+        "height": 16
       },
       {
         "file": "cards/reward-claimed-20@2x.webp",
@@ -814,7 +814,7 @@
       },
       {
         "file": "cards/reward-claimed-21@2x.webp",
-        "width": 264,
+        "width": 16,
         "height": 48
       },
       {
@@ -829,7 +829,7 @@
       },
       {
         "file": "cards/reward-claimed-01@3x.webp",
-        "width": 396,
+        "width": 24,
         "height": 72
       },
       {
@@ -840,17 +840,17 @@
       {
         "file": "cards/reward-claimed-10@3x.webp",
         "width": 72,
-        "height": 276
+        "height": 24
       },
       {
         "file": "cards/reward-claimed-11@3x.webp",
-        "width": 396,
-        "height": 276
+        "width": 24,
+        "height": 24
       },
       {
         "file": "cards/reward-claimed-12@3x.webp",
         "width": 72,
-        "height": 276
+        "height": 24
       },
       {
         "file": "cards/reward-claimed-20@3x.webp",
@@ -859,7 +859,7 @@
       },
       {
         "file": "cards/reward-claimed-21@3x.webp",
-        "width": 396,
+        "width": 24,
         "height": 72
       },
       {
@@ -873,144 +873,144 @@
     "name": "reward-finale",
     "source": "assets/ui/source/reward-finale.webp",
     "category": "cards",
-    "width": 144,
-    "height": 192,
-    "cap": 26,
+    "width": 56,
+    "height": 56,
+    "cap": 24,
     "files": [
       {
         "file": "cards/reward-finale-00.webp",
-        "width": 26,
-        "height": 26
+        "width": 24,
+        "height": 24
       },
       {
         "file": "cards/reward-finale-01.webp",
-        "width": 92,
-        "height": 26
+        "width": 8,
+        "height": 24
       },
       {
         "file": "cards/reward-finale-02.webp",
-        "width": 26,
-        "height": 26
+        "width": 24,
+        "height": 24
       },
       {
         "file": "cards/reward-finale-10.webp",
-        "width": 26,
-        "height": 140
+        "width": 24,
+        "height": 8
       },
       {
         "file": "cards/reward-finale-11.webp",
-        "width": 92,
-        "height": 140
+        "width": 8,
+        "height": 8
       },
       {
         "file": "cards/reward-finale-12.webp",
-        "width": 26,
-        "height": 140
+        "width": 24,
+        "height": 8
       },
       {
         "file": "cards/reward-finale-20.webp",
-        "width": 26,
-        "height": 26
+        "width": 24,
+        "height": 24
       },
       {
         "file": "cards/reward-finale-21.webp",
-        "width": 92,
-        "height": 26
+        "width": 8,
+        "height": 24
       },
       {
         "file": "cards/reward-finale-22.webp",
-        "width": 26,
-        "height": 26
+        "width": 24,
+        "height": 24
       },
       {
         "file": "cards/reward-finale-00@2x.webp",
-        "width": 52,
-        "height": 52
+        "width": 48,
+        "height": 48
       },
       {
         "file": "cards/reward-finale-01@2x.webp",
-        "width": 184,
-        "height": 52
+        "width": 16,
+        "height": 48
       },
       {
         "file": "cards/reward-finale-02@2x.webp",
-        "width": 52,
-        "height": 52
+        "width": 48,
+        "height": 48
       },
       {
         "file": "cards/reward-finale-10@2x.webp",
-        "width": 52,
-        "height": 280
+        "width": 48,
+        "height": 16
       },
       {
         "file": "cards/reward-finale-11@2x.webp",
-        "width": 184,
-        "height": 280
+        "width": 16,
+        "height": 16
       },
       {
         "file": "cards/reward-finale-12@2x.webp",
-        "width": 52,
-        "height": 280
+        "width": 48,
+        "height": 16
       },
       {
         "file": "cards/reward-finale-20@2x.webp",
-        "width": 52,
-        "height": 52
+        "width": 48,
+        "height": 48
       },
       {
         "file": "cards/reward-finale-21@2x.webp",
-        "width": 184,
-        "height": 52
+        "width": 16,
+        "height": 48
       },
       {
         "file": "cards/reward-finale-22@2x.webp",
-        "width": 52,
-        "height": 52
+        "width": 48,
+        "height": 48
       },
       {
         "file": "cards/reward-finale-00@3x.webp",
-        "width": 78,
-        "height": 78
+        "width": 72,
+        "height": 72
       },
       {
         "file": "cards/reward-finale-01@3x.webp",
-        "width": 276,
-        "height": 78
+        "width": 24,
+        "height": 72
       },
       {
         "file": "cards/reward-finale-02@3x.webp",
-        "width": 78,
-        "height": 78
+        "width": 72,
+        "height": 72
       },
       {
         "file": "cards/reward-finale-10@3x.webp",
-        "width": 78,
-        "height": 420
+        "width": 72,
+        "height": 24
       },
       {
         "file": "cards/reward-finale-11@3x.webp",
-        "width": 276,
-        "height": 420
+        "width": 24,
+        "height": 24
       },
       {
         "file": "cards/reward-finale-12@3x.webp",
-        "width": 78,
-        "height": 420
+        "width": 72,
+        "height": 24
       },
       {
         "file": "cards/reward-finale-20@3x.webp",
-        "width": 78,
-        "height": 78
+        "width": 72,
+        "height": 72
       },
       {
         "file": "cards/reward-finale-21@3x.webp",
-        "width": 276,
-        "height": 78
+        "width": 24,
+        "height": 72
       },
       {
         "file": "cards/reward-finale-22@3x.webp",
-        "width": 78,
-        "height": 78
+        "width": 72,
+        "height": 72
       }
     ]
   },
@@ -1018,144 +1018,724 @@
     "name": "utility",
     "source": "assets/ui/source/utility.webp",
     "category": "buttons",
-    "width": 48,
-    "height": 48,
-    "cap": 16,
+    "width": 44,
+    "height": 44,
+    "cap": 20,
     "files": [
       {
         "file": "buttons/utility-00.webp",
-        "width": 16,
-        "height": 16
+        "width": 20,
+        "height": 20
       },
       {
         "file": "buttons/utility-01.webp",
-        "width": 16,
-        "height": 16
+        "width": 4,
+        "height": 20
       },
       {
         "file": "buttons/utility-02.webp",
-        "width": 16,
-        "height": 16
+        "width": 20,
+        "height": 20
       },
       {
         "file": "buttons/utility-10.webp",
-        "width": 16,
-        "height": 16
+        "width": 20,
+        "height": 4
       },
       {
         "file": "buttons/utility-11.webp",
-        "width": 16,
-        "height": 16
+        "width": 4,
+        "height": 4
       },
       {
         "file": "buttons/utility-12.webp",
-        "width": 16,
-        "height": 16
+        "width": 20,
+        "height": 4
       },
       {
         "file": "buttons/utility-20.webp",
-        "width": 16,
-        "height": 16
+        "width": 20,
+        "height": 20
       },
       {
         "file": "buttons/utility-21.webp",
-        "width": 16,
-        "height": 16
+        "width": 4,
+        "height": 20
       },
       {
         "file": "buttons/utility-22.webp",
+        "width": 20,
+        "height": 20
+      },
+      {
+        "file": "buttons/utility-00@2x.webp",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-01@2x.webp",
+        "width": 8,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-02@2x.webp",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-10@2x.webp",
+        "width": 40,
+        "height": 8
+      },
+      {
+        "file": "buttons/utility-11@2x.webp",
+        "width": 8,
+        "height": 8
+      },
+      {
+        "file": "buttons/utility-12@2x.webp",
+        "width": 40,
+        "height": 8
+      },
+      {
+        "file": "buttons/utility-20@2x.webp",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-21@2x.webp",
+        "width": 8,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-22@2x.webp",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-00@3x.webp",
+        "width": 60,
+        "height": 60
+      },
+      {
+        "file": "buttons/utility-01@3x.webp",
+        "width": 12,
+        "height": 60
+      },
+      {
+        "file": "buttons/utility-02@3x.webp",
+        "width": 60,
+        "height": 60
+      },
+      {
+        "file": "buttons/utility-10@3x.webp",
+        "width": 60,
+        "height": 12
+      },
+      {
+        "file": "buttons/utility-11@3x.webp",
+        "width": 12,
+        "height": 12
+      },
+      {
+        "file": "buttons/utility-12@3x.webp",
+        "width": 60,
+        "height": 12
+      },
+      {
+        "file": "buttons/utility-20@3x.webp",
+        "width": 60,
+        "height": 60
+      },
+      {
+        "file": "buttons/utility-21@3x.webp",
+        "width": 12,
+        "height": 60
+      },
+      {
+        "file": "buttons/utility-22@3x.webp",
+        "width": 60,
+        "height": 60
+      }
+    ]
+  },
+  {
+    "name": "utility-pressed",
+    "source": "assets/ui/source/utility-pressed.webp",
+    "category": "buttons",
+    "width": 44,
+    "height": 44,
+    "cap": 20,
+    "files": [
+      {
+        "file": "buttons/utility-pressed-00.webp",
+        "width": 20,
+        "height": 20
+      },
+      {
+        "file": "buttons/utility-pressed-01.webp",
+        "width": 4,
+        "height": 20
+      },
+      {
+        "file": "buttons/utility-pressed-02.webp",
+        "width": 20,
+        "height": 20
+      },
+      {
+        "file": "buttons/utility-pressed-10.webp",
+        "width": 20,
+        "height": 4
+      },
+      {
+        "file": "buttons/utility-pressed-11.webp",
+        "width": 4,
+        "height": 4
+      },
+      {
+        "file": "buttons/utility-pressed-12.webp",
+        "width": 20,
+        "height": 4
+      },
+      {
+        "file": "buttons/utility-pressed-20.webp",
+        "width": 20,
+        "height": 20
+      },
+      {
+        "file": "buttons/utility-pressed-21.webp",
+        "width": 4,
+        "height": 20
+      },
+      {
+        "file": "buttons/utility-pressed-22.webp",
+        "width": 20,
+        "height": 20
+      },
+      {
+        "file": "buttons/utility-pressed-00@2x.webp",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-pressed-01@2x.webp",
+        "width": 8,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-pressed-02@2x.webp",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-pressed-10@2x.webp",
+        "width": 40,
+        "height": 8
+      },
+      {
+        "file": "buttons/utility-pressed-11@2x.webp",
+        "width": 8,
+        "height": 8
+      },
+      {
+        "file": "buttons/utility-pressed-12@2x.webp",
+        "width": 40,
+        "height": 8
+      },
+      {
+        "file": "buttons/utility-pressed-20@2x.webp",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-pressed-21@2x.webp",
+        "width": 8,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-pressed-22@2x.webp",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-pressed-00@3x.webp",
+        "width": 60,
+        "height": 60
+      },
+      {
+        "file": "buttons/utility-pressed-01@3x.webp",
+        "width": 12,
+        "height": 60
+      },
+      {
+        "file": "buttons/utility-pressed-02@3x.webp",
+        "width": 60,
+        "height": 60
+      },
+      {
+        "file": "buttons/utility-pressed-10@3x.webp",
+        "width": 60,
+        "height": 12
+      },
+      {
+        "file": "buttons/utility-pressed-11@3x.webp",
+        "width": 12,
+        "height": 12
+      },
+      {
+        "file": "buttons/utility-pressed-12@3x.webp",
+        "width": 60,
+        "height": 12
+      },
+      {
+        "file": "buttons/utility-pressed-20@3x.webp",
+        "width": 60,
+        "height": 60
+      },
+      {
+        "file": "buttons/utility-pressed-21@3x.webp",
+        "width": 12,
+        "height": 60
+      },
+      {
+        "file": "buttons/utility-pressed-22@3x.webp",
+        "width": 60,
+        "height": 60
+      }
+    ]
+  },
+  {
+    "name": "utility-disabled",
+    "source": "assets/ui/source/utility-disabled.webp",
+    "category": "buttons",
+    "width": 44,
+    "height": 44,
+    "cap": 20,
+    "files": [
+      {
+        "file": "buttons/utility-disabled-00.webp",
+        "width": 20,
+        "height": 20
+      },
+      {
+        "file": "buttons/utility-disabled-01.webp",
+        "width": 4,
+        "height": 20
+      },
+      {
+        "file": "buttons/utility-disabled-02.webp",
+        "width": 20,
+        "height": 20
+      },
+      {
+        "file": "buttons/utility-disabled-10.webp",
+        "width": 20,
+        "height": 4
+      },
+      {
+        "file": "buttons/utility-disabled-11.webp",
+        "width": 4,
+        "height": 4
+      },
+      {
+        "file": "buttons/utility-disabled-12.webp",
+        "width": 20,
+        "height": 4
+      },
+      {
+        "file": "buttons/utility-disabled-20.webp",
+        "width": 20,
+        "height": 20
+      },
+      {
+        "file": "buttons/utility-disabled-21.webp",
+        "width": 4,
+        "height": 20
+      },
+      {
+        "file": "buttons/utility-disabled-22.webp",
+        "width": 20,
+        "height": 20
+      },
+      {
+        "file": "buttons/utility-disabled-00@2x.webp",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-disabled-01@2x.webp",
+        "width": 8,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-disabled-02@2x.webp",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-disabled-10@2x.webp",
+        "width": 40,
+        "height": 8
+      },
+      {
+        "file": "buttons/utility-disabled-11@2x.webp",
+        "width": 8,
+        "height": 8
+      },
+      {
+        "file": "buttons/utility-disabled-12@2x.webp",
+        "width": 40,
+        "height": 8
+      },
+      {
+        "file": "buttons/utility-disabled-20@2x.webp",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-disabled-21@2x.webp",
+        "width": 8,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-disabled-22@2x.webp",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "file": "buttons/utility-disabled-00@3x.webp",
+        "width": 60,
+        "height": 60
+      },
+      {
+        "file": "buttons/utility-disabled-01@3x.webp",
+        "width": 12,
+        "height": 60
+      },
+      {
+        "file": "buttons/utility-disabled-02@3x.webp",
+        "width": 60,
+        "height": 60
+      },
+      {
+        "file": "buttons/utility-disabled-10@3x.webp",
+        "width": 60,
+        "height": 12
+      },
+      {
+        "file": "buttons/utility-disabled-11@3x.webp",
+        "width": 12,
+        "height": 12
+      },
+      {
+        "file": "buttons/utility-disabled-12@3x.webp",
+        "width": 60,
+        "height": 12
+      },
+      {
+        "file": "buttons/utility-disabled-20@3x.webp",
+        "width": 60,
+        "height": 60
+      },
+      {
+        "file": "buttons/utility-disabled-21@3x.webp",
+        "width": 12,
+        "height": 60
+      },
+      {
+        "file": "buttons/utility-disabled-22@3x.webp",
+        "width": 60,
+        "height": 60
+      }
+    ]
+  },
+  {
+    "name": "tile-gold",
+    "source": "assets/ui/source/tile-gold.webp",
+    "category": "buttons",
+    "width": 52,
+    "height": 52,
+    "cap": 22,
+    "files": [
+      {
+        "file": "buttons/tile-gold-00.webp",
+        "width": 22,
+        "height": 22
+      },
+      {
+        "file": "buttons/tile-gold-01.webp",
+        "width": 8,
+        "height": 22
+      },
+      {
+        "file": "buttons/tile-gold-02.webp",
+        "width": 22,
+        "height": 22
+      },
+      {
+        "file": "buttons/tile-gold-10.webp",
+        "width": 22,
+        "height": 8
+      },
+      {
+        "file": "buttons/tile-gold-11.webp",
+        "width": 8,
+        "height": 8
+      },
+      {
+        "file": "buttons/tile-gold-12.webp",
+        "width": 22,
+        "height": 8
+      },
+      {
+        "file": "buttons/tile-gold-20.webp",
+        "width": 22,
+        "height": 22
+      },
+      {
+        "file": "buttons/tile-gold-21.webp",
+        "width": 8,
+        "height": 22
+      },
+      {
+        "file": "buttons/tile-gold-22.webp",
+        "width": 22,
+        "height": 22
+      },
+      {
+        "file": "buttons/tile-gold-00@2x.webp",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "file": "buttons/tile-gold-01@2x.webp",
+        "width": 16,
+        "height": 44
+      },
+      {
+        "file": "buttons/tile-gold-02@2x.webp",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "file": "buttons/tile-gold-10@2x.webp",
+        "width": 44,
+        "height": 16
+      },
+      {
+        "file": "buttons/tile-gold-11@2x.webp",
         "width": 16,
         "height": 16
       },
       {
-        "file": "buttons/utility-00@2x.webp",
-        "width": 32,
-        "height": 32
+        "file": "buttons/tile-gold-12@2x.webp",
+        "width": 44,
+        "height": 16
       },
       {
-        "file": "buttons/utility-01@2x.webp",
-        "width": 32,
-        "height": 32
+        "file": "buttons/tile-gold-20@2x.webp",
+        "width": 44,
+        "height": 44
       },
       {
-        "file": "buttons/utility-02@2x.webp",
-        "width": 32,
-        "height": 32
+        "file": "buttons/tile-gold-21@2x.webp",
+        "width": 16,
+        "height": 44
       },
       {
-        "file": "buttons/utility-10@2x.webp",
-        "width": 32,
-        "height": 32
+        "file": "buttons/tile-gold-22@2x.webp",
+        "width": 44,
+        "height": 44
       },
       {
-        "file": "buttons/utility-11@2x.webp",
-        "width": 32,
-        "height": 32
+        "file": "buttons/tile-gold-00@3x.webp",
+        "width": 66,
+        "height": 66
       },
       {
-        "file": "buttons/utility-12@2x.webp",
-        "width": 32,
-        "height": 32
+        "file": "buttons/tile-gold-01@3x.webp",
+        "width": 24,
+        "height": 66
       },
       {
-        "file": "buttons/utility-20@2x.webp",
-        "width": 32,
-        "height": 32
+        "file": "buttons/tile-gold-02@3x.webp",
+        "width": 66,
+        "height": 66
       },
       {
-        "file": "buttons/utility-21@2x.webp",
-        "width": 32,
-        "height": 32
+        "file": "buttons/tile-gold-10@3x.webp",
+        "width": 66,
+        "height": 24
       },
       {
-        "file": "buttons/utility-22@2x.webp",
-        "width": 32,
-        "height": 32
+        "file": "buttons/tile-gold-11@3x.webp",
+        "width": 24,
+        "height": 24
       },
       {
-        "file": "buttons/utility-00@3x.webp",
-        "width": 48,
-        "height": 48
+        "file": "buttons/tile-gold-12@3x.webp",
+        "width": 66,
+        "height": 24
       },
       {
-        "file": "buttons/utility-01@3x.webp",
-        "width": 48,
-        "height": 48
+        "file": "buttons/tile-gold-20@3x.webp",
+        "width": 66,
+        "height": 66
       },
       {
-        "file": "buttons/utility-02@3x.webp",
-        "width": 48,
-        "height": 48
+        "file": "buttons/tile-gold-21@3x.webp",
+        "width": 24,
+        "height": 66
       },
       {
-        "file": "buttons/utility-10@3x.webp",
-        "width": 48,
-        "height": 48
+        "file": "buttons/tile-gold-22@3x.webp",
+        "width": 66,
+        "height": 66
+      }
+    ]
+  },
+  {
+    "name": "tile-gold-pressed",
+    "source": "assets/ui/source/tile-gold-pressed.webp",
+    "category": "buttons",
+    "width": 52,
+    "height": 52,
+    "cap": 22,
+    "files": [
+      {
+        "file": "buttons/tile-gold-pressed-00.webp",
+        "width": 22,
+        "height": 22
       },
       {
-        "file": "buttons/utility-11@3x.webp",
-        "width": 48,
-        "height": 48
+        "file": "buttons/tile-gold-pressed-01.webp",
+        "width": 8,
+        "height": 22
       },
       {
-        "file": "buttons/utility-12@3x.webp",
-        "width": 48,
-        "height": 48
+        "file": "buttons/tile-gold-pressed-02.webp",
+        "width": 22,
+        "height": 22
       },
       {
-        "file": "buttons/utility-20@3x.webp",
-        "width": 48,
-        "height": 48
+        "file": "buttons/tile-gold-pressed-10.webp",
+        "width": 22,
+        "height": 8
       },
       {
-        "file": "buttons/utility-21@3x.webp",
-        "width": 48,
-        "height": 48
+        "file": "buttons/tile-gold-pressed-11.webp",
+        "width": 8,
+        "height": 8
       },
       {
-        "file": "buttons/utility-22@3x.webp",
-        "width": 48,
-        "height": 48
+        "file": "buttons/tile-gold-pressed-12.webp",
+        "width": 22,
+        "height": 8
+      },
+      {
+        "file": "buttons/tile-gold-pressed-20.webp",
+        "width": 22,
+        "height": 22
+      },
+      {
+        "file": "buttons/tile-gold-pressed-21.webp",
+        "width": 8,
+        "height": 22
+      },
+      {
+        "file": "buttons/tile-gold-pressed-22.webp",
+        "width": 22,
+        "height": 22
+      },
+      {
+        "file": "buttons/tile-gold-pressed-00@2x.webp",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "file": "buttons/tile-gold-pressed-01@2x.webp",
+        "width": 16,
+        "height": 44
+      },
+      {
+        "file": "buttons/tile-gold-pressed-02@2x.webp",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "file": "buttons/tile-gold-pressed-10@2x.webp",
+        "width": 44,
+        "height": 16
+      },
+      {
+        "file": "buttons/tile-gold-pressed-11@2x.webp",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "buttons/tile-gold-pressed-12@2x.webp",
+        "width": 44,
+        "height": 16
+      },
+      {
+        "file": "buttons/tile-gold-pressed-20@2x.webp",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "file": "buttons/tile-gold-pressed-21@2x.webp",
+        "width": 16,
+        "height": 44
+      },
+      {
+        "file": "buttons/tile-gold-pressed-22@2x.webp",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "file": "buttons/tile-gold-pressed-00@3x.webp",
+        "width": 66,
+        "height": 66
+      },
+      {
+        "file": "buttons/tile-gold-pressed-01@3x.webp",
+        "width": 24,
+        "height": 66
+      },
+      {
+        "file": "buttons/tile-gold-pressed-02@3x.webp",
+        "width": 66,
+        "height": 66
+      },
+      {
+        "file": "buttons/tile-gold-pressed-10@3x.webp",
+        "width": 66,
+        "height": 24
+      },
+      {
+        "file": "buttons/tile-gold-pressed-11@3x.webp",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "file": "buttons/tile-gold-pressed-12@3x.webp",
+        "width": 66,
+        "height": 24
+      },
+      {
+        "file": "buttons/tile-gold-pressed-20@3x.webp",
+        "width": 66,
+        "height": 66
+      },
+      {
+        "file": "buttons/tile-gold-pressed-21@3x.webp",
+        "width": 24,
+        "height": 66
+      },
+      {
+        "file": "buttons/tile-gold-pressed-22@3x.webp",
+        "width": 66,
+        "height": 66
       }
     ]
   },
@@ -1163,8 +1743,8 @@
     "name": "wallet",
     "source": "assets/ui/source/wallet.webp",
     "category": "wallet",
-    "width": 180,
-    "height": 44,
+    "width": 48,
+    "height": 41,
     "cap": 20,
     "files": [
       {
@@ -1174,7 +1754,7 @@
       },
       {
         "file": "wallet/wallet-01.webp",
-        "width": 140,
+        "width": 8,
         "height": 20
       },
       {
@@ -1185,17 +1765,17 @@
       {
         "file": "wallet/wallet-10.webp",
         "width": 20,
-        "height": 4
+        "height": 1
       },
       {
         "file": "wallet/wallet-11.webp",
-        "width": 140,
-        "height": 4
+        "width": 8,
+        "height": 1
       },
       {
         "file": "wallet/wallet-12.webp",
         "width": 20,
-        "height": 4
+        "height": 1
       },
       {
         "file": "wallet/wallet-20.webp",
@@ -1204,7 +1784,7 @@
       },
       {
         "file": "wallet/wallet-21.webp",
-        "width": 140,
+        "width": 8,
         "height": 20
       },
       {
@@ -1219,7 +1799,7 @@
       },
       {
         "file": "wallet/wallet-01@2x.webp",
-        "width": 280,
+        "width": 16,
         "height": 40
       },
       {
@@ -1230,17 +1810,17 @@
       {
         "file": "wallet/wallet-10@2x.webp",
         "width": 40,
-        "height": 8
+        "height": 2
       },
       {
         "file": "wallet/wallet-11@2x.webp",
-        "width": 280,
-        "height": 8
+        "width": 16,
+        "height": 2
       },
       {
         "file": "wallet/wallet-12@2x.webp",
         "width": 40,
-        "height": 8
+        "height": 2
       },
       {
         "file": "wallet/wallet-20@2x.webp",
@@ -1249,7 +1829,7 @@
       },
       {
         "file": "wallet/wallet-21@2x.webp",
-        "width": 280,
+        "width": 16,
         "height": 40
       },
       {
@@ -1264,7 +1844,7 @@
       },
       {
         "file": "wallet/wallet-01@3x.webp",
-        "width": 420,
+        "width": 24,
         "height": 60
       },
       {
@@ -1275,17 +1855,17 @@
       {
         "file": "wallet/wallet-10@3x.webp",
         "width": 60,
-        "height": 12
+        "height": 3
       },
       {
         "file": "wallet/wallet-11@3x.webp",
-        "width": 420,
-        "height": 12
+        "width": 24,
+        "height": 3
       },
       {
         "file": "wallet/wallet-12@3x.webp",
         "width": 60,
-        "height": 12
+        "height": 3
       },
       {
         "file": "wallet/wallet-20@3x.webp",
@@ -1294,7 +1874,7 @@
       },
       {
         "file": "wallet/wallet-21@3x.webp",
-        "width": 420,
+        "width": 24,
         "height": 60
       },
       {
@@ -1305,172 +1885,147 @@
     ]
   },
   {
-    "name": "platform",
-    "source": "assets/ui/source/platform.webp",
-    "category": "cards",
-    "width": 280,
-    "height": 96,
-    "cap": 0,
-    "files": [
-      {
-        "file": "cards/platform.webp",
-        "width": 280,
-        "height": 96
-      },
-      {
-        "file": "cards/platform@2x.webp",
-        "width": 560,
-        "height": 192
-      },
-      {
-        "file": "cards/platform@3x.webp",
-        "width": 840,
-        "height": 288
-      }
-    ]
-  },
-  {
     "name": "progress-track",
     "source": "assets/ui/source/progress-track.webp",
     "category": "progress",
-    "width": 120,
-    "height": 24,
-    "cap": 10,
+    "width": 32,
+    "height": 25,
+    "cap": 12,
     "files": [
       {
         "file": "progress/progress-track-00.webp",
-        "width": 10,
-        "height": 10
+        "width": 12,
+        "height": 12
       },
       {
         "file": "progress/progress-track-01.webp",
-        "width": 100,
-        "height": 10
+        "width": 8,
+        "height": 12
       },
       {
         "file": "progress/progress-track-02.webp",
-        "width": 10,
-        "height": 10
+        "width": 12,
+        "height": 12
       },
       {
         "file": "progress/progress-track-10.webp",
-        "width": 10,
-        "height": 4
+        "width": 12,
+        "height": 1
       },
       {
         "file": "progress/progress-track-11.webp",
-        "width": 100,
-        "height": 4
+        "width": 8,
+        "height": 1
       },
       {
         "file": "progress/progress-track-12.webp",
-        "width": 10,
-        "height": 4
+        "width": 12,
+        "height": 1
       },
       {
         "file": "progress/progress-track-20.webp",
-        "width": 10,
-        "height": 10
+        "width": 12,
+        "height": 12
       },
       {
         "file": "progress/progress-track-21.webp",
-        "width": 100,
-        "height": 10
+        "width": 8,
+        "height": 12
       },
       {
         "file": "progress/progress-track-22.webp",
-        "width": 10,
-        "height": 10
+        "width": 12,
+        "height": 12
       },
       {
         "file": "progress/progress-track-00@2x.webp",
-        "width": 20,
-        "height": 20
+        "width": 24,
+        "height": 24
       },
       {
         "file": "progress/progress-track-01@2x.webp",
-        "width": 200,
-        "height": 20
+        "width": 16,
+        "height": 24
       },
       {
         "file": "progress/progress-track-02@2x.webp",
-        "width": 20,
-        "height": 20
+        "width": 24,
+        "height": 24
       },
       {
         "file": "progress/progress-track-10@2x.webp",
-        "width": 20,
-        "height": 8
+        "width": 24,
+        "height": 2
       },
       {
         "file": "progress/progress-track-11@2x.webp",
-        "width": 200,
-        "height": 8
+        "width": 16,
+        "height": 2
       },
       {
         "file": "progress/progress-track-12@2x.webp",
-        "width": 20,
-        "height": 8
+        "width": 24,
+        "height": 2
       },
       {
         "file": "progress/progress-track-20@2x.webp",
-        "width": 20,
-        "height": 20
+        "width": 24,
+        "height": 24
       },
       {
         "file": "progress/progress-track-21@2x.webp",
-        "width": 200,
-        "height": 20
+        "width": 16,
+        "height": 24
       },
       {
         "file": "progress/progress-track-22@2x.webp",
-        "width": 20,
-        "height": 20
+        "width": 24,
+        "height": 24
       },
       {
         "file": "progress/progress-track-00@3x.webp",
-        "width": 30,
-        "height": 30
+        "width": 36,
+        "height": 36
       },
       {
         "file": "progress/progress-track-01@3x.webp",
-        "width": 300,
-        "height": 30
+        "width": 24,
+        "height": 36
       },
       {
         "file": "progress/progress-track-02@3x.webp",
-        "width": 30,
-        "height": 30
+        "width": 36,
+        "height": 36
       },
       {
         "file": "progress/progress-track-10@3x.webp",
-        "width": 30,
-        "height": 12
+        "width": 36,
+        "height": 3
       },
       {
         "file": "progress/progress-track-11@3x.webp",
-        "width": 300,
-        "height": 12
+        "width": 24,
+        "height": 3
       },
       {
         "file": "progress/progress-track-12@3x.webp",
-        "width": 30,
-        "height": 12
+        "width": 36,
+        "height": 3
       },
       {
         "file": "progress/progress-track-20@3x.webp",
-        "width": 30,
-        "height": 30
+        "width": 36,
+        "height": 36
       },
       {
         "file": "progress/progress-track-21@3x.webp",
-        "width": 300,
-        "height": 30
+        "width": 24,
+        "height": 36
       },
       {
         "file": "progress/progress-track-22@3x.webp",
-        "width": 30,
-        "height": 30
+        "width": 36,
+        "height": 36
       }
     ]
   },
@@ -1478,144 +2033,144 @@
     "name": "progress-fill",
     "source": "assets/ui/source/progress-fill.webp",
     "category": "progress",
-    "width": 120,
+    "width": 28,
     "height": 20,
-    "cap": 8,
+    "cap": 9,
     "files": [
       {
         "file": "progress/progress-fill-00.webp",
-        "width": 8,
-        "height": 8
+        "width": 9,
+        "height": 9
       },
       {
         "file": "progress/progress-fill-01.webp",
-        "width": 104,
-        "height": 8
+        "width": 10,
+        "height": 9
       },
       {
         "file": "progress/progress-fill-02.webp",
-        "width": 8,
-        "height": 8
+        "width": 9,
+        "height": 9
       },
       {
         "file": "progress/progress-fill-10.webp",
-        "width": 8,
-        "height": 4
+        "width": 9,
+        "height": 2
       },
       {
         "file": "progress/progress-fill-11.webp",
-        "width": 104,
-        "height": 4
+        "width": 10,
+        "height": 2
       },
       {
         "file": "progress/progress-fill-12.webp",
-        "width": 8,
-        "height": 4
+        "width": 9,
+        "height": 2
       },
       {
         "file": "progress/progress-fill-20.webp",
-        "width": 8,
-        "height": 8
+        "width": 9,
+        "height": 9
       },
       {
         "file": "progress/progress-fill-21.webp",
-        "width": 104,
-        "height": 8
+        "width": 10,
+        "height": 9
       },
       {
         "file": "progress/progress-fill-22.webp",
-        "width": 8,
-        "height": 8
+        "width": 9,
+        "height": 9
       },
       {
         "file": "progress/progress-fill-00@2x.webp",
-        "width": 16,
-        "height": 16
+        "width": 18,
+        "height": 18
       },
       {
         "file": "progress/progress-fill-01@2x.webp",
-        "width": 208,
-        "height": 16
+        "width": 20,
+        "height": 18
       },
       {
         "file": "progress/progress-fill-02@2x.webp",
-        "width": 16,
-        "height": 16
+        "width": 18,
+        "height": 18
       },
       {
         "file": "progress/progress-fill-10@2x.webp",
-        "width": 16,
-        "height": 8
+        "width": 18,
+        "height": 4
       },
       {
         "file": "progress/progress-fill-11@2x.webp",
-        "width": 208,
-        "height": 8
+        "width": 20,
+        "height": 4
       },
       {
         "file": "progress/progress-fill-12@2x.webp",
-        "width": 16,
-        "height": 8
+        "width": 18,
+        "height": 4
       },
       {
         "file": "progress/progress-fill-20@2x.webp",
-        "width": 16,
-        "height": 16
+        "width": 18,
+        "height": 18
       },
       {
         "file": "progress/progress-fill-21@2x.webp",
-        "width": 208,
-        "height": 16
+        "width": 20,
+        "height": 18
       },
       {
         "file": "progress/progress-fill-22@2x.webp",
-        "width": 16,
-        "height": 16
+        "width": 18,
+        "height": 18
       },
       {
         "file": "progress/progress-fill-00@3x.webp",
-        "width": 24,
-        "height": 24
+        "width": 27,
+        "height": 27
       },
       {
         "file": "progress/progress-fill-01@3x.webp",
-        "width": 312,
-        "height": 24
+        "width": 30,
+        "height": 27
       },
       {
         "file": "progress/progress-fill-02@3x.webp",
-        "width": 24,
-        "height": 24
+        "width": 27,
+        "height": 27
       },
       {
         "file": "progress/progress-fill-10@3x.webp",
-        "width": 24,
-        "height": 12
+        "width": 27,
+        "height": 6
       },
       {
         "file": "progress/progress-fill-11@3x.webp",
-        "width": 312,
-        "height": 12
+        "width": 30,
+        "height": 6
       },
       {
         "file": "progress/progress-fill-12@3x.webp",
-        "width": 24,
-        "height": 12
+        "width": 27,
+        "height": 6
       },
       {
         "file": "progress/progress-fill-20@3x.webp",
-        "width": 24,
-        "height": 24
+        "width": 27,
+        "height": 27
       },
       {
         "file": "progress/progress-fill-21@3x.webp",
-        "width": 312,
-        "height": 24
+        "width": 30,
+        "height": 27
       },
       {
         "file": "progress/progress-fill-22@3x.webp",
-        "width": 24,
-        "height": 24
+        "width": 27,
+        "height": 27
       }
     ]
   },
@@ -1623,579 +2178,144 @@
     "name": "progress-fill-red",
     "source": "assets/ui/source/progress-fill-red.webp",
     "category": "progress",
-    "width": 120,
+    "width": 28,
     "height": 20,
-    "cap": 8,
+    "cap": 9,
     "files": [
       {
         "file": "progress/progress-fill-red-00.webp",
-        "width": 8,
-        "height": 8
+        "width": 9,
+        "height": 9
       },
       {
         "file": "progress/progress-fill-red-01.webp",
-        "width": 104,
-        "height": 8
+        "width": 10,
+        "height": 9
       },
       {
         "file": "progress/progress-fill-red-02.webp",
-        "width": 8,
-        "height": 8
+        "width": 9,
+        "height": 9
       },
       {
         "file": "progress/progress-fill-red-10.webp",
-        "width": 8,
-        "height": 4
+        "width": 9,
+        "height": 2
       },
       {
         "file": "progress/progress-fill-red-11.webp",
-        "width": 104,
-        "height": 4
+        "width": 10,
+        "height": 2
       },
       {
         "file": "progress/progress-fill-red-12.webp",
-        "width": 8,
-        "height": 4
+        "width": 9,
+        "height": 2
       },
       {
         "file": "progress/progress-fill-red-20.webp",
-        "width": 8,
-        "height": 8
+        "width": 9,
+        "height": 9
       },
       {
         "file": "progress/progress-fill-red-21.webp",
-        "width": 104,
-        "height": 8
+        "width": 10,
+        "height": 9
       },
       {
         "file": "progress/progress-fill-red-22.webp",
-        "width": 8,
-        "height": 8
+        "width": 9,
+        "height": 9
       },
       {
         "file": "progress/progress-fill-red-00@2x.webp",
-        "width": 16,
-        "height": 16
+        "width": 18,
+        "height": 18
       },
       {
         "file": "progress/progress-fill-red-01@2x.webp",
-        "width": 208,
-        "height": 16
+        "width": 20,
+        "height": 18
       },
       {
         "file": "progress/progress-fill-red-02@2x.webp",
-        "width": 16,
-        "height": 16
+        "width": 18,
+        "height": 18
       },
       {
         "file": "progress/progress-fill-red-10@2x.webp",
-        "width": 16,
-        "height": 8
+        "width": 18,
+        "height": 4
       },
       {
         "file": "progress/progress-fill-red-11@2x.webp",
-        "width": 208,
-        "height": 8
+        "width": 20,
+        "height": 4
       },
       {
         "file": "progress/progress-fill-red-12@2x.webp",
-        "width": 16,
-        "height": 8
+        "width": 18,
+        "height": 4
       },
       {
         "file": "progress/progress-fill-red-20@2x.webp",
-        "width": 16,
-        "height": 16
+        "width": 18,
+        "height": 18
       },
       {
         "file": "progress/progress-fill-red-21@2x.webp",
-        "width": 208,
-        "height": 16
+        "width": 20,
+        "height": 18
       },
       {
         "file": "progress/progress-fill-red-22@2x.webp",
-        "width": 16,
-        "height": 16
+        "width": 18,
+        "height": 18
       },
       {
         "file": "progress/progress-fill-red-00@3x.webp",
-        "width": 24,
-        "height": 24
+        "width": 27,
+        "height": 27
       },
       {
         "file": "progress/progress-fill-red-01@3x.webp",
-        "width": 312,
-        "height": 24
+        "width": 30,
+        "height": 27
       },
       {
         "file": "progress/progress-fill-red-02@3x.webp",
-        "width": 24,
-        "height": 24
+        "width": 27,
+        "height": 27
       },
       {
         "file": "progress/progress-fill-red-10@3x.webp",
-        "width": 24,
-        "height": 12
+        "width": 27,
+        "height": 6
       },
       {
         "file": "progress/progress-fill-red-11@3x.webp",
-        "width": 312,
-        "height": 12
+        "width": 30,
+        "height": 6
       },
       {
         "file": "progress/progress-fill-red-12@3x.webp",
-        "width": 24,
-        "height": 12
+        "width": 27,
+        "height": 6
       },
       {
         "file": "progress/progress-fill-red-20@3x.webp",
-        "width": 24,
-        "height": 24
+        "width": 27,
+        "height": 27
       },
       {
         "file": "progress/progress-fill-red-21@3x.webp",
-        "width": 312,
-        "height": 24
+        "width": 30,
+        "height": 27
       },
       {
         "file": "progress/progress-fill-red-22@3x.webp",
-        "width": 24,
-        "height": 24
-      }
-    ]
-  },
-  {
-    "name": "button-gold-pressed",
-    "source": "assets/ui/source/button-gold-pressed.webp",
-    "category": "buttons",
-    "width": 240,
-    "height": 56,
-    "cap": 22,
-    "files": [
-      {
-        "file": "buttons/button-gold-pressed-00.webp",
-        "width": 22,
-        "height": 22
-      },
-      {
-        "file": "buttons/button-gold-pressed-01.webp",
-        "width": 196,
-        "height": 22
-      },
-      {
-        "file": "buttons/button-gold-pressed-02.webp",
-        "width": 22,
-        "height": 22
-      },
-      {
-        "file": "buttons/button-gold-pressed-10.webp",
-        "width": 22,
-        "height": 12
-      },
-      {
-        "file": "buttons/button-gold-pressed-11.webp",
-        "width": 196,
-        "height": 12
-      },
-      {
-        "file": "buttons/button-gold-pressed-12.webp",
-        "width": 22,
-        "height": 12
-      },
-      {
-        "file": "buttons/button-gold-pressed-20.webp",
-        "width": 22,
-        "height": 22
-      },
-      {
-        "file": "buttons/button-gold-pressed-21.webp",
-        "width": 196,
-        "height": 22
-      },
-      {
-        "file": "buttons/button-gold-pressed-22.webp",
-        "width": 22,
-        "height": 22
-      },
-      {
-        "file": "buttons/button-gold-pressed-00@2x.webp",
-        "width": 44,
-        "height": 44
-      },
-      {
-        "file": "buttons/button-gold-pressed-01@2x.webp",
-        "width": 392,
-        "height": 44
-      },
-      {
-        "file": "buttons/button-gold-pressed-02@2x.webp",
-        "width": 44,
-        "height": 44
-      },
-      {
-        "file": "buttons/button-gold-pressed-10@2x.webp",
-        "width": 44,
-        "height": 24
-      },
-      {
-        "file": "buttons/button-gold-pressed-11@2x.webp",
-        "width": 392,
-        "height": 24
-      },
-      {
-        "file": "buttons/button-gold-pressed-12@2x.webp",
-        "width": 44,
-        "height": 24
-      },
-      {
-        "file": "buttons/button-gold-pressed-20@2x.webp",
-        "width": 44,
-        "height": 44
-      },
-      {
-        "file": "buttons/button-gold-pressed-21@2x.webp",
-        "width": 392,
-        "height": 44
-      },
-      {
-        "file": "buttons/button-gold-pressed-22@2x.webp",
-        "width": 44,
-        "height": 44
-      },
-      {
-        "file": "buttons/button-gold-pressed-00@3x.webp",
-        "width": 66,
-        "height": 66
-      },
-      {
-        "file": "buttons/button-gold-pressed-01@3x.webp",
-        "width": 588,
-        "height": 66
-      },
-      {
-        "file": "buttons/button-gold-pressed-02@3x.webp",
-        "width": 66,
-        "height": 66
-      },
-      {
-        "file": "buttons/button-gold-pressed-10@3x.webp",
-        "width": 66,
-        "height": 36
-      },
-      {
-        "file": "buttons/button-gold-pressed-11@3x.webp",
-        "width": 588,
-        "height": 36
-      },
-      {
-        "file": "buttons/button-gold-pressed-12@3x.webp",
-        "width": 66,
-        "height": 36
-      },
-      {
-        "file": "buttons/button-gold-pressed-20@3x.webp",
-        "width": 66,
-        "height": 66
-      },
-      {
-        "file": "buttons/button-gold-pressed-21@3x.webp",
-        "width": 588,
-        "height": 66
-      },
-      {
-        "file": "buttons/button-gold-pressed-22@3x.webp",
-        "width": 66,
-        "height": 66
-      }
-    ]
-  },
-  {
-    "name": "utility-pressed",
-    "source": "assets/ui/source/utility-pressed.webp",
-    "category": "buttons",
-    "width": 48,
-    "height": 48,
-    "cap": 16,
-    "files": [
-      {
-        "file": "buttons/utility-pressed-00.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-pressed-01.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-pressed-02.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-pressed-10.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-pressed-11.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-pressed-12.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-pressed-20.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-pressed-21.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-pressed-22.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-pressed-00@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-pressed-01@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-pressed-02@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-pressed-10@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-pressed-11@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-pressed-12@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-pressed-20@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-pressed-21@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-pressed-22@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-pressed-00@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-pressed-01@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-pressed-02@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-pressed-10@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-pressed-11@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-pressed-12@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-pressed-20@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-pressed-21@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-pressed-22@3x.webp",
-        "width": 48,
-        "height": 48
-      }
-    ]
-  },
-  {
-    "name": "utility-disabled",
-    "source": "assets/ui/source/utility-disabled.webp",
-    "category": "buttons",
-    "width": 48,
-    "height": 48,
-    "cap": 16,
-    "files": [
-      {
-        "file": "buttons/utility-disabled-00.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-disabled-01.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-disabled-02.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-disabled-10.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-disabled-11.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-disabled-12.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-disabled-20.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-disabled-21.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-disabled-22.webp",
-        "width": 16,
-        "height": 16
-      },
-      {
-        "file": "buttons/utility-disabled-00@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-disabled-01@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-disabled-02@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-disabled-10@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-disabled-11@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-disabled-12@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-disabled-20@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-disabled-21@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-disabled-22@2x.webp",
-        "width": 32,
-        "height": 32
-      },
-      {
-        "file": "buttons/utility-disabled-00@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-disabled-01@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-disabled-02@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-disabled-10@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-disabled-11@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-disabled-12@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-disabled-20@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-disabled-21@3x.webp",
-        "width": 48,
-        "height": 48
-      },
-      {
-        "file": "buttons/utility-disabled-22@3x.webp",
-        "width": 48,
-        "height": 48
+        "width": 27,
+        "height": 27
       }
     ]
   },
@@ -2203,24 +2323,24 @@
     "name": "toggle-on",
     "source": "assets/ui/source/toggle-on.webp",
     "category": "progress",
-    "width": 56,
-    "height": 28,
+    "width": 60,
+    "height": 33,
     "cap": 0,
     "files": [
       {
         "file": "progress/toggle-on.webp",
-        "width": 56,
-        "height": 28
+        "width": 60,
+        "height": 33
       },
       {
         "file": "progress/toggle-on@2x.webp",
-        "width": 112,
-        "height": 56
+        "width": 120,
+        "height": 66
       },
       {
         "file": "progress/toggle-on@3x.webp",
-        "width": 168,
-        "height": 84
+        "width": 180,
+        "height": 99
       }
     ]
   },
@@ -2228,24 +2348,149 @@
     "name": "toggle-off",
     "source": "assets/ui/source/toggle-off.webp",
     "category": "progress",
-    "width": 56,
-    "height": 28,
+    "width": 60,
+    "height": 33,
     "cap": 0,
     "files": [
       {
         "file": "progress/toggle-off.webp",
-        "width": 56,
-        "height": 28
+        "width": 60,
+        "height": 33
       },
       {
         "file": "progress/toggle-off@2x.webp",
-        "width": 112,
-        "height": 56
+        "width": 120,
+        "height": 66
       },
       {
         "file": "progress/toggle-off@3x.webp",
-        "width": 168,
-        "height": 84
+        "width": 180,
+        "height": 99
+      }
+    ]
+  },
+  {
+    "name": "platform",
+    "source": "assets/ui/source/platform.webp",
+    "category": "cards",
+    "width": 280,
+    "height": 99,
+    "cap": 0,
+    "files": [
+      {
+        "file": "cards/platform.webp",
+        "width": 280,
+        "height": 99
+      },
+      {
+        "file": "cards/platform@2x.webp",
+        "width": 560,
+        "height": 198
+      },
+      {
+        "file": "cards/platform@3x.webp",
+        "width": 840,
+        "height": 297
+      }
+    ]
+  },
+  {
+    "name": "ribbon-left",
+    "source": "assets/ui/source/ribbon-left.webp",
+    "category": "popups",
+    "width": 70,
+    "height": 48,
+    "cap": 0,
+    "files": [
+      {
+        "file": "popups/ribbon-left.webp",
+        "width": 70,
+        "height": 48
+      },
+      {
+        "file": "popups/ribbon-left@2x.webp",
+        "width": 140,
+        "height": 96
+      },
+      {
+        "file": "popups/ribbon-left@3x.webp",
+        "width": 210,
+        "height": 144
+      }
+    ]
+  },
+  {
+    "name": "ribbon-band",
+    "source": "assets/ui/source/ribbon-band.webp",
+    "category": "popups",
+    "width": 4,
+    "height": 48,
+    "cap": 0,
+    "files": [
+      {
+        "file": "popups/ribbon-band.webp",
+        "width": 4,
+        "height": 48
+      },
+      {
+        "file": "popups/ribbon-band@2x.webp",
+        "width": 8,
+        "height": 96
+      },
+      {
+        "file": "popups/ribbon-band@3x.webp",
+        "width": 12,
+        "height": 144
+      }
+    ]
+  },
+  {
+    "name": "ribbon-right",
+    "source": "assets/ui/source/ribbon-right.webp",
+    "category": "popups",
+    "width": 78,
+    "height": 48,
+    "cap": 0,
+    "files": [
+      {
+        "file": "popups/ribbon-right.webp",
+        "width": 78,
+        "height": 48
+      },
+      {
+        "file": "popups/ribbon-right@2x.webp",
+        "width": 156,
+        "height": 96
+      },
+      {
+        "file": "popups/ribbon-right@3x.webp",
+        "width": 234,
+        "height": 144
+      }
+    ]
+  },
+  {
+    "name": "ribbon-crown",
+    "source": "assets/ui/source/ribbon-crown.webp",
+    "category": "popups",
+    "width": 125,
+    "height": 82,
+    "cap": 0,
+    "files": [
+      {
+        "file": "popups/ribbon-crown.webp",
+        "width": 125,
+        "height": 82
+      },
+      {
+        "file": "popups/ribbon-crown@2x.webp",
+        "width": 250,
+        "height": 164
+      },
+      {
+        "file": "popups/ribbon-crown@3x.webp",
+        "width": 375,
+        "height": 246
       }
     ]
   },
@@ -2253,144 +2498,289 @@
     "name": "button-gold",
     "source": "assets/ui/source/button-gold.webp",
     "category": "buttons",
-    "width": 240,
+    "width": 60,
     "height": 56,
-    "cap": 22,
+    "cap": 26,
     "files": [
       {
         "file": "buttons/button-gold-00.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-gold-01.webp",
-        "width": 196,
-        "height": 22
+        "width": 8,
+        "height": 26
       },
       {
         "file": "buttons/button-gold-02.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-gold-10.webp",
-        "width": 22,
-        "height": 12
+        "width": 26,
+        "height": 4
       },
       {
         "file": "buttons/button-gold-11.webp",
-        "width": 196,
-        "height": 12
+        "width": 8,
+        "height": 4
       },
       {
         "file": "buttons/button-gold-12.webp",
-        "width": 22,
-        "height": 12
+        "width": 26,
+        "height": 4
       },
       {
         "file": "buttons/button-gold-20.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-gold-21.webp",
-        "width": 196,
-        "height": 22
+        "width": 8,
+        "height": 26
       },
       {
         "file": "buttons/button-gold-22.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-gold-00@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-gold-01@2x.webp",
-        "width": 392,
-        "height": 44
+        "width": 16,
+        "height": 52
       },
       {
         "file": "buttons/button-gold-02@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-gold-10@2x.webp",
-        "width": 44,
-        "height": 24
+        "width": 52,
+        "height": 8
       },
       {
         "file": "buttons/button-gold-11@2x.webp",
-        "width": 392,
-        "height": 24
+        "width": 16,
+        "height": 8
       },
       {
         "file": "buttons/button-gold-12@2x.webp",
-        "width": 44,
-        "height": 24
+        "width": 52,
+        "height": 8
       },
       {
         "file": "buttons/button-gold-20@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-gold-21@2x.webp",
-        "width": 392,
-        "height": 44
+        "width": 16,
+        "height": 52
       },
       {
         "file": "buttons/button-gold-22@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-gold-00@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       },
       {
         "file": "buttons/button-gold-01@3x.webp",
-        "width": 588,
-        "height": 66
+        "width": 24,
+        "height": 78
       },
       {
         "file": "buttons/button-gold-02@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       },
       {
         "file": "buttons/button-gold-10@3x.webp",
-        "width": 66,
-        "height": 36
+        "width": 78,
+        "height": 12
       },
       {
         "file": "buttons/button-gold-11@3x.webp",
-        "width": 588,
-        "height": 36
+        "width": 24,
+        "height": 12
       },
       {
         "file": "buttons/button-gold-12@3x.webp",
-        "width": 66,
-        "height": 36
+        "width": 78,
+        "height": 12
       },
       {
         "file": "buttons/button-gold-20@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       },
       {
         "file": "buttons/button-gold-21@3x.webp",
-        "width": 588,
-        "height": 66
+        "width": 24,
+        "height": 78
       },
       {
         "file": "buttons/button-gold-22@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
+      }
+    ]
+  },
+  {
+    "name": "button-gold-pressed",
+    "source": "assets/ui/source/button-gold-pressed.webp",
+    "category": "buttons",
+    "width": 60,
+    "height": 56,
+    "cap": 26,
+    "files": [
+      {
+        "file": "buttons/button-gold-pressed-00.webp",
+        "width": 26,
+        "height": 26
+      },
+      {
+        "file": "buttons/button-gold-pressed-01.webp",
+        "width": 8,
+        "height": 26
+      },
+      {
+        "file": "buttons/button-gold-pressed-02.webp",
+        "width": 26,
+        "height": 26
+      },
+      {
+        "file": "buttons/button-gold-pressed-10.webp",
+        "width": 26,
+        "height": 4
+      },
+      {
+        "file": "buttons/button-gold-pressed-11.webp",
+        "width": 8,
+        "height": 4
+      },
+      {
+        "file": "buttons/button-gold-pressed-12.webp",
+        "width": 26,
+        "height": 4
+      },
+      {
+        "file": "buttons/button-gold-pressed-20.webp",
+        "width": 26,
+        "height": 26
+      },
+      {
+        "file": "buttons/button-gold-pressed-21.webp",
+        "width": 8,
+        "height": 26
+      },
+      {
+        "file": "buttons/button-gold-pressed-22.webp",
+        "width": 26,
+        "height": 26
+      },
+      {
+        "file": "buttons/button-gold-pressed-00@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "buttons/button-gold-pressed-01@2x.webp",
+        "width": 16,
+        "height": 52
+      },
+      {
+        "file": "buttons/button-gold-pressed-02@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "buttons/button-gold-pressed-10@2x.webp",
+        "width": 52,
+        "height": 8
+      },
+      {
+        "file": "buttons/button-gold-pressed-11@2x.webp",
+        "width": 16,
+        "height": 8
+      },
+      {
+        "file": "buttons/button-gold-pressed-12@2x.webp",
+        "width": 52,
+        "height": 8
+      },
+      {
+        "file": "buttons/button-gold-pressed-20@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "buttons/button-gold-pressed-21@2x.webp",
+        "width": 16,
+        "height": 52
+      },
+      {
+        "file": "buttons/button-gold-pressed-22@2x.webp",
+        "width": 52,
+        "height": 52
+      },
+      {
+        "file": "buttons/button-gold-pressed-00@3x.webp",
+        "width": 78,
+        "height": 78
+      },
+      {
+        "file": "buttons/button-gold-pressed-01@3x.webp",
+        "width": 24,
+        "height": 78
+      },
+      {
+        "file": "buttons/button-gold-pressed-02@3x.webp",
+        "width": 78,
+        "height": 78
+      },
+      {
+        "file": "buttons/button-gold-pressed-10@3x.webp",
+        "width": 78,
+        "height": 12
+      },
+      {
+        "file": "buttons/button-gold-pressed-11@3x.webp",
+        "width": 24,
+        "height": 12
+      },
+      {
+        "file": "buttons/button-gold-pressed-12@3x.webp",
+        "width": 78,
+        "height": 12
+      },
+      {
+        "file": "buttons/button-gold-pressed-20@3x.webp",
+        "width": 78,
+        "height": 78
+      },
+      {
+        "file": "buttons/button-gold-pressed-21@3x.webp",
+        "width": 24,
+        "height": 78
+      },
+      {
+        "file": "buttons/button-gold-pressed-22@3x.webp",
+        "width": 78,
+        "height": 78
       }
     ]
   },
@@ -2398,144 +2788,144 @@
     "name": "button-blue",
     "source": "assets/ui/source/button-blue.webp",
     "category": "buttons",
-    "width": 240,
+    "width": 60,
     "height": 56,
-    "cap": 22,
+    "cap": 26,
     "files": [
       {
         "file": "buttons/button-blue-00.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-blue-01.webp",
-        "width": 196,
-        "height": 22
+        "width": 8,
+        "height": 26
       },
       {
         "file": "buttons/button-blue-02.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-blue-10.webp",
-        "width": 22,
-        "height": 12
+        "width": 26,
+        "height": 4
       },
       {
         "file": "buttons/button-blue-11.webp",
-        "width": 196,
-        "height": 12
+        "width": 8,
+        "height": 4
       },
       {
         "file": "buttons/button-blue-12.webp",
-        "width": 22,
-        "height": 12
+        "width": 26,
+        "height": 4
       },
       {
         "file": "buttons/button-blue-20.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-blue-21.webp",
-        "width": 196,
-        "height": 22
+        "width": 8,
+        "height": 26
       },
       {
         "file": "buttons/button-blue-22.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-blue-00@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-blue-01@2x.webp",
-        "width": 392,
-        "height": 44
+        "width": 16,
+        "height": 52
       },
       {
         "file": "buttons/button-blue-02@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-blue-10@2x.webp",
-        "width": 44,
-        "height": 24
+        "width": 52,
+        "height": 8
       },
       {
         "file": "buttons/button-blue-11@2x.webp",
-        "width": 392,
-        "height": 24
+        "width": 16,
+        "height": 8
       },
       {
         "file": "buttons/button-blue-12@2x.webp",
-        "width": 44,
-        "height": 24
+        "width": 52,
+        "height": 8
       },
       {
         "file": "buttons/button-blue-20@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-blue-21@2x.webp",
-        "width": 392,
-        "height": 44
+        "width": 16,
+        "height": 52
       },
       {
         "file": "buttons/button-blue-22@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-blue-00@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       },
       {
         "file": "buttons/button-blue-01@3x.webp",
-        "width": 588,
-        "height": 66
+        "width": 24,
+        "height": 78
       },
       {
         "file": "buttons/button-blue-02@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       },
       {
         "file": "buttons/button-blue-10@3x.webp",
-        "width": 66,
-        "height": 36
+        "width": 78,
+        "height": 12
       },
       {
         "file": "buttons/button-blue-11@3x.webp",
-        "width": 588,
-        "height": 36
+        "width": 24,
+        "height": 12
       },
       {
         "file": "buttons/button-blue-12@3x.webp",
-        "width": 66,
-        "height": 36
+        "width": 78,
+        "height": 12
       },
       {
         "file": "buttons/button-blue-20@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       },
       {
         "file": "buttons/button-blue-21@3x.webp",
-        "width": 588,
-        "height": 66
+        "width": 24,
+        "height": 78
       },
       {
         "file": "buttons/button-blue-22@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       }
     ]
   },
@@ -2543,144 +2933,144 @@
     "name": "button-green",
     "source": "assets/ui/source/button-green.webp",
     "category": "buttons",
-    "width": 240,
+    "width": 60,
     "height": 56,
-    "cap": 22,
+    "cap": 26,
     "files": [
       {
         "file": "buttons/button-green-00.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-green-01.webp",
-        "width": 196,
-        "height": 22
+        "width": 8,
+        "height": 26
       },
       {
         "file": "buttons/button-green-02.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-green-10.webp",
-        "width": 22,
-        "height": 12
+        "width": 26,
+        "height": 4
       },
       {
         "file": "buttons/button-green-11.webp",
-        "width": 196,
-        "height": 12
+        "width": 8,
+        "height": 4
       },
       {
         "file": "buttons/button-green-12.webp",
-        "width": 22,
-        "height": 12
+        "width": 26,
+        "height": 4
       },
       {
         "file": "buttons/button-green-20.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-green-21.webp",
-        "width": 196,
-        "height": 22
+        "width": 8,
+        "height": 26
       },
       {
         "file": "buttons/button-green-22.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-green-00@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-green-01@2x.webp",
-        "width": 392,
-        "height": 44
+        "width": 16,
+        "height": 52
       },
       {
         "file": "buttons/button-green-02@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-green-10@2x.webp",
-        "width": 44,
-        "height": 24
+        "width": 52,
+        "height": 8
       },
       {
         "file": "buttons/button-green-11@2x.webp",
-        "width": 392,
-        "height": 24
+        "width": 16,
+        "height": 8
       },
       {
         "file": "buttons/button-green-12@2x.webp",
-        "width": 44,
-        "height": 24
+        "width": 52,
+        "height": 8
       },
       {
         "file": "buttons/button-green-20@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-green-21@2x.webp",
-        "width": 392,
-        "height": 44
+        "width": 16,
+        "height": 52
       },
       {
         "file": "buttons/button-green-22@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-green-00@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       },
       {
         "file": "buttons/button-green-01@3x.webp",
-        "width": 588,
-        "height": 66
+        "width": 24,
+        "height": 78
       },
       {
         "file": "buttons/button-green-02@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       },
       {
         "file": "buttons/button-green-10@3x.webp",
-        "width": 66,
-        "height": 36
+        "width": 78,
+        "height": 12
       },
       {
         "file": "buttons/button-green-11@3x.webp",
-        "width": 588,
-        "height": 36
+        "width": 24,
+        "height": 12
       },
       {
         "file": "buttons/button-green-12@3x.webp",
-        "width": 66,
-        "height": 36
+        "width": 78,
+        "height": 12
       },
       {
         "file": "buttons/button-green-20@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       },
       {
         "file": "buttons/button-green-21@3x.webp",
-        "width": 588,
-        "height": 66
+        "width": 24,
+        "height": 78
       },
       {
         "file": "buttons/button-green-22@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       }
     ]
   },
@@ -2688,144 +3078,144 @@
     "name": "button-red",
     "source": "assets/ui/source/button-red.webp",
     "category": "buttons",
-    "width": 240,
+    "width": 60,
     "height": 56,
-    "cap": 22,
+    "cap": 26,
     "files": [
       {
         "file": "buttons/button-red-00.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-red-01.webp",
-        "width": 196,
-        "height": 22
+        "width": 8,
+        "height": 26
       },
       {
         "file": "buttons/button-red-02.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-red-10.webp",
-        "width": 22,
-        "height": 12
+        "width": 26,
+        "height": 4
       },
       {
         "file": "buttons/button-red-11.webp",
-        "width": 196,
-        "height": 12
+        "width": 8,
+        "height": 4
       },
       {
         "file": "buttons/button-red-12.webp",
-        "width": 22,
-        "height": 12
+        "width": 26,
+        "height": 4
       },
       {
         "file": "buttons/button-red-20.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-red-21.webp",
-        "width": 196,
-        "height": 22
+        "width": 8,
+        "height": 26
       },
       {
         "file": "buttons/button-red-22.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-red-00@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-red-01@2x.webp",
-        "width": 392,
-        "height": 44
+        "width": 16,
+        "height": 52
       },
       {
         "file": "buttons/button-red-02@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-red-10@2x.webp",
-        "width": 44,
-        "height": 24
+        "width": 52,
+        "height": 8
       },
       {
         "file": "buttons/button-red-11@2x.webp",
-        "width": 392,
-        "height": 24
+        "width": 16,
+        "height": 8
       },
       {
         "file": "buttons/button-red-12@2x.webp",
-        "width": 44,
-        "height": 24
+        "width": 52,
+        "height": 8
       },
       {
         "file": "buttons/button-red-20@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-red-21@2x.webp",
-        "width": 392,
-        "height": 44
+        "width": 16,
+        "height": 52
       },
       {
         "file": "buttons/button-red-22@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-red-00@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       },
       {
         "file": "buttons/button-red-01@3x.webp",
-        "width": 588,
-        "height": 66
+        "width": 24,
+        "height": 78
       },
       {
         "file": "buttons/button-red-02@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       },
       {
         "file": "buttons/button-red-10@3x.webp",
-        "width": 66,
-        "height": 36
+        "width": 78,
+        "height": 12
       },
       {
         "file": "buttons/button-red-11@3x.webp",
-        "width": 588,
-        "height": 36
+        "width": 24,
+        "height": 12
       },
       {
         "file": "buttons/button-red-12@3x.webp",
-        "width": 66,
-        "height": 36
+        "width": 78,
+        "height": 12
       },
       {
         "file": "buttons/button-red-20@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       },
       {
         "file": "buttons/button-red-21@3x.webp",
-        "width": 588,
-        "height": 66
+        "width": 24,
+        "height": 78
       },
       {
         "file": "buttons/button-red-22@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       }
     ]
   },
@@ -2833,144 +3223,219 @@
     "name": "button-gray",
     "source": "assets/ui/source/button-gray.webp",
     "category": "buttons",
-    "width": 240,
+    "width": 60,
     "height": 56,
-    "cap": 22,
+    "cap": 26,
     "files": [
       {
         "file": "buttons/button-gray-00.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-gray-01.webp",
-        "width": 196,
-        "height": 22
+        "width": 8,
+        "height": 26
       },
       {
         "file": "buttons/button-gray-02.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-gray-10.webp",
-        "width": 22,
-        "height": 12
+        "width": 26,
+        "height": 4
       },
       {
         "file": "buttons/button-gray-11.webp",
-        "width": 196,
-        "height": 12
+        "width": 8,
+        "height": 4
       },
       {
         "file": "buttons/button-gray-12.webp",
-        "width": 22,
-        "height": 12
+        "width": 26,
+        "height": 4
       },
       {
         "file": "buttons/button-gray-20.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-gray-21.webp",
-        "width": 196,
-        "height": 22
+        "width": 8,
+        "height": 26
       },
       {
         "file": "buttons/button-gray-22.webp",
-        "width": 22,
-        "height": 22
+        "width": 26,
+        "height": 26
       },
       {
         "file": "buttons/button-gray-00@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-gray-01@2x.webp",
-        "width": 392,
-        "height": 44
+        "width": 16,
+        "height": 52
       },
       {
         "file": "buttons/button-gray-02@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-gray-10@2x.webp",
-        "width": 44,
-        "height": 24
+        "width": 52,
+        "height": 8
       },
       {
         "file": "buttons/button-gray-11@2x.webp",
-        "width": 392,
-        "height": 24
+        "width": 16,
+        "height": 8
       },
       {
         "file": "buttons/button-gray-12@2x.webp",
-        "width": 44,
-        "height": 24
+        "width": 52,
+        "height": 8
       },
       {
         "file": "buttons/button-gray-20@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-gray-21@2x.webp",
-        "width": 392,
-        "height": 44
+        "width": 16,
+        "height": 52
       },
       {
         "file": "buttons/button-gray-22@2x.webp",
-        "width": 44,
-        "height": 44
+        "width": 52,
+        "height": 52
       },
       {
         "file": "buttons/button-gray-00@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       },
       {
         "file": "buttons/button-gray-01@3x.webp",
-        "width": 588,
-        "height": 66
+        "width": 24,
+        "height": 78
       },
       {
         "file": "buttons/button-gray-02@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       },
       {
         "file": "buttons/button-gray-10@3x.webp",
-        "width": 66,
-        "height": 36
+        "width": 78,
+        "height": 12
       },
       {
         "file": "buttons/button-gray-11@3x.webp",
-        "width": 588,
-        "height": 36
+        "width": 24,
+        "height": 12
       },
       {
         "file": "buttons/button-gray-12@3x.webp",
-        "width": 66,
-        "height": 36
+        "width": 78,
+        "height": 12
       },
       {
         "file": "buttons/button-gray-20@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
       },
       {
         "file": "buttons/button-gray-21@3x.webp",
-        "width": 588,
-        "height": 66
+        "width": 24,
+        "height": 78
       },
       {
         "file": "buttons/button-gray-22@3x.webp",
-        "width": 66,
-        "height": 66
+        "width": 78,
+        "height": 78
+      }
+    ]
+  },
+  {
+    "name": "special-giant",
+    "source": "assets/ui/source/special-giant.webp",
+    "category": "icons",
+    "width": 40,
+    "height": 40,
+    "cap": 0,
+    "files": [
+      {
+        "file": "icons/special-giant.webp",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "file": "icons/special-giant@2x.webp",
+        "width": 80,
+        "height": 80
+      },
+      {
+        "file": "icons/special-giant@3x.webp",
+        "width": 120,
+        "height": 120
+      }
+    ]
+  },
+  {
+    "name": "special-bouncy",
+    "source": "assets/ui/source/special-bouncy.webp",
+    "category": "icons",
+    "width": 40,
+    "height": 40,
+    "cap": 0,
+    "files": [
+      {
+        "file": "icons/special-bouncy.webp",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "file": "icons/special-bouncy@2x.webp",
+        "width": 80,
+        "height": 80
+      },
+      {
+        "file": "icons/special-bouncy@3x.webp",
+        "width": 120,
+        "height": 120
+      }
+    ]
+  },
+  {
+    "name": "special-dizzy",
+    "source": "assets/ui/source/special-dizzy.webp",
+    "category": "icons",
+    "width": 40,
+    "height": 40,
+    "cap": 0,
+    "files": [
+      {
+        "file": "icons/special-dizzy.webp",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "file": "icons/special-dizzy@2x.webp",
+        "width": 80,
+        "height": 80
+      },
+      {
+        "file": "icons/special-dizzy@3x.webp",
+        "width": 120,
+        "height": 120
       }
     ]
   },

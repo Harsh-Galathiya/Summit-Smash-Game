@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import type { ReactNode } from "react";
 import { Image } from "@/components/game/game-image";
 import { StyleSheet, View } from "react-native";
@@ -19,6 +20,6 @@ export function PopupScreen({ title, children, actions, onClose, maxWidth }: {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: "#302039" },
+  root: { flex: 1, backgroundColor: colors.night },
   background: { ...StyleSheet.absoluteFill, width: "100%", height: "100%" },
 });

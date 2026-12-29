@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { router } from "expo-router";
 import { StyleSheet, View } from "react-native";
 import { Pressable } from "@/components/game/tap-pressable";
@@ -13,8 +14,8 @@ import { useProfile } from "@/game/podium/profile";
 const controls = [
   { key: "sound", title: "Sounds", detail: "Bonks and boings" },
   { key: "music", title: "Music", detail: "Silly background tunes" },
-  { key: "shake", title: "Screen shake", detail: "Camera shake on hits" },
-  { key: "vibration", title: "Vibration", detail: "Haptic feedback on hits" },
+  { key: "shake", title: "Screen shake", detail: "Big hits rock the view" },
+  { key: "vibration", title: "Vibration", detail: "Phone buzzes on hits" },
 ] as const;
 
 const difficulties = [
@@ -48,7 +49,7 @@ export default function SettingsScreen() {
               onPress={() => update({ [key]: !enabled })}
               style={({ pressed }) => [s.control, width >= 490 && s.half, pressed && s.pressed]}
             >
-              <SkinSurface corner={12} />
+              <SkinSurface />
               <View style={s.copy}>
                 <Text style={s.title}>{title}</Text>
                 <Text style={s.detail}>{detail}</Text>
@@ -58,8 +59,8 @@ export default function SettingsScreen() {
           );
         })}
       </View>
-      <View accessibilityRole="radiogroup" accessibilityLabel="Computer difficulty" style={s.difficultyRow}>
-        <Text style={[s.title, s.difficultyLabel]}>Computer</Text>
+      <View accessibilityRole="radiogroup" accessibilityLabel="Rival skill" style={s.difficultyRow}>
+        <Text style={[s.title, s.difficultyLabel]}>Rival skill</Text>
         {difficulties.map(({ id, title }) => {
           const selected = profile.difficulty === id;
           return (
@@ -71,7 +72,7 @@ export default function SettingsScreen() {
               onPress={() => update({ difficulty: id })}
               style={({ pressed }) => [s.difficulty, pressed && s.pressed]}
             >
-              <SkinSurface kind={selected ? "button-gold" : "panel-cream"} corner={10} />
+              <SkinSurface kind={selected ? "button-gold" : "panel-cream"} />
               <Text style={s.title}>{title}</Text>
             </Pressable>
           );
@@ -90,8 +91,8 @@ const s = StyleSheet.create({
   half: { flexGrow: 1, flexBasis: "46%", minWidth: 0 },
   pressed: { opacity: 0.78 },
   copy: { flex: 1, minWidth: 0, gap: 2 },
-  title: { color: "#493044", fontSize: 15, lineHeight: 18, fontWeight: "900" },
-  detail: { color: "#694638", fontSize: 12, lineHeight: 15, fontWeight: "700" },
+  title: { color: colors.ink, fontSize: 15, lineHeight: 18, fontWeight: "900" },
+  detail: { color: colors.muted, fontSize: 12, lineHeight: 15, fontWeight: "700" },
   toggle: { width: 60, height: 30 },
   difficultyRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   difficultyLabel: { flex: 1 },

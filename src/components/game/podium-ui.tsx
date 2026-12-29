@@ -17,7 +17,6 @@ import { SkinSurface } from "./skin-surface";
 import { KitActionFace, type ActionTone } from "./kit-action-face";
 import { battleFighters, battleAvatars } from "@/game/podium/battle-art";
 import { gameTheme } from '@/game/podium/design-system';
-import { IllustratedFrame } from './illustrated-frame';
 
 export const palette = {
   ink: gameTheme.colors.ink,
@@ -37,16 +36,16 @@ export const Fighter = memo(function Fighter({ hero, width = 180, height = 240, 
 });
 function Icon({ name, size = 30 }: { name: string; size?: number }) {
   const [failedSource, setFailedSource] = useState<number>();
-  const source = name === "next" ? mobileIcons.back : mobileIcons[name as keyof typeof mobileIcons] ?? mobileIcons.battle;
-  if (failedSource === source && (name === "back" || name === "next")) {
-    return <Text style={{ fontSize: size, color: palette.ink }}>{name === "back" ? "‹" : "›"}</Text>;
+  const source = name === "next" || name === "previous" ? mobileIcons.chevron : mobileIcons[name as keyof typeof mobileIcons] ?? mobileIcons.battle;
+  if (failedSource === source && (name === "back" || name === "previous" || name === "next")) {
+    return <Text style={{ fontSize: size, color: palette.ink }}>{name === "next" ? "›" : "‹"}</Text>;
   }
-  return <Image source={source} loading="eager" onError={() => setFailedSource(source)} accessible={false} resizeMode="contain" style={{ width: size, height: size, transform: name === "next" ? [{ scaleX: -1 }] : undefined }} />;
+  return <Image source={source} loading="eager" onError={() => setFailedSource(source)} accessible={false} resizeMode="contain" style={{ width: size, height: size, transform: name === "previous" ? [{ scaleX: -1 }] : undefined }} />;
 }
 export function UtilityButton({ icon, label, onPress, disabled, style }: { icon: string; label: string; onPress: () => void; disabled?: boolean; style?: StyleProp<ViewStyle> }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} onPress={onPress} disabled={disabled} style={[ui.utility, disabled && ui.disabled, style]}>
     {({ pressed }) => <>
-      <SkinSurface kind={disabled ? "utility-disabled" : pressed ? "utility-pressed" : "utility"} corner={16} />
+      <SkinSurface kind={disabled ? "utility-disabled" : pressed ? "utility-pressed" : "utility"} />
       <View pointerEvents="none" style={{ opacity: disabled ? 0.45 : 1, transform: [{ translateY: pressed ? 1 : -1 }] }}><Icon name={icon} size={26} /></View>
     </>}
   </Pressable>;
@@ -130,7 +129,7 @@ export function GameScreenHeader({ title, onBack, compact = false, inset = true 
       <UtilityButton icon="back" onPress={onBack} label="Back" />
     </View>
     <View style={[ui.headingPlate, compact && ui.headingPlateCompact]}>
-      <IllustratedFrame kind="name-plate" corner={14} />
+      <SkinSurface kind="panel-purple" />
       <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} maxFontSizeMultiplier={1.3} style={[ui.headingText, compact && ui.headingTextCompact]}>{title}</Text>
     </View>
   </View>;

@@ -6,7 +6,7 @@ const sharp = require("sharp");
 require.extensions[".ts"] = (module, filename) => module._compile(ts.transpileModule(fs.readFileSync(filename, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, filename);
 const { outfits, outfitColor } = require("../src/game/podium/progression.ts");
 const characters = require("../src/game/podium/characters.json");
-const output = path.join(__dirname, "../assets/podium/outfits");
+const output = path.join(__dirname, "../art/original-pictures/outfits");
 fs.mkdirSync(output, { recursive: true });
 for (const outfit of outfits.filter(o => o.id !== "classic")) {
   for (const [hero, c] of Object.entries(characters)) {

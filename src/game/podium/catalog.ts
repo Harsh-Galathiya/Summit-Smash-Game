@@ -20,6 +20,10 @@ export const heroes = [
   { id: "rahul" as const, name: "Rahul", tag: "Warm smile, long stride, hot potatoes.", cost: 0 },
   { id: "modi" as const, name: "Narendra Modi", tag: "Big smile, sharp jacket, bouncy dhokla.", cost: 0 },
 ];
+/** What each fighter throws. */
+export const weapons: Record<HeroId, string> = {
+  chai: "Royal chai cup", rival: "Golden briefcase", scout: "Flower pot", santa: "Christmas present", rahul: "Hot potato", modi: "Bouncy dhokla",
+};
 /** Rahul brings two sets of clothes, both free. */
 export const rahulLooks = [
   { id: "polo" as const, name: "Polo", color: "#f4f1ea" },

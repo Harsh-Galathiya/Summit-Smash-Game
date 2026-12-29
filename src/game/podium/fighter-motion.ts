@@ -373,7 +373,7 @@ function personalFall(m: Motion, hero: HeroId, age: number, t: number) {
 }
 
 /** Where each fighter keeps the object until it is time to throw: arm direction and reach. */
-const carryArm: Record<HeroId, [number, number]> = { chai: [-36, 0.68], rival: [-82, 0.93], scout: [-52, 0.74], santa: [-44, 0.74], rahul: [-58, 0.72], modi: [-58, 0.72] };
+const carryArm: Record<HeroId, [number, number]> = { chai: [-46, 0.7], rival: [-82, 0.93], scout: [-52, 0.74], santa: [-44, 0.74], rahul: [-58, 0.72], modi: [-58, 0.72] };
 function carryObject(m: Motion, hero: HeroId, amount: number) {
   const [theta, reach] = carryArm[hero];
   m.carry = amount;

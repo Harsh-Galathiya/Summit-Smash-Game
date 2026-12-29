@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { useEffect, useState } from "react";
 import { StyleSheet, View, useWindowDimensions, type ImageRequireSource } from "react-native";
 import Animated, { Easing, FadeInDown, FadeOut, ReduceMotion, ZoomIn, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withTiming } from "react-native-reanimated";
@@ -107,7 +108,7 @@ export function LaunchSplash({ booted, progress, onReveal, onComplete }: {
 }
 
 const s = StyleSheet.create({
-  launch: { ...StyleSheet.absoluteFill, backgroundColor: "#302039", zIndex: 1, overflow: "hidden" },
+  launch: { ...StyleSheet.absoluteFill, backgroundColor: colors.night, zIndex: 1, overflow: "hidden" },
   art: { ...StyleSheet.absoluteFill },
   fill: { width: "100%", height: "100%" },
   safe: { flex: 1, justifyContent: "space-between", alignItems: "center", paddingHorizontal: 12, paddingTop: 12, paddingBottom: 16 },

@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { useEffect, type ReactNode } from "react";
 import { ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from "react-native-reanimated";
@@ -7,7 +8,7 @@ import { Button, UtilityButton } from "./podium-ui";
 import { useGameLayout } from "./use-game-layout";
 import type { ActionTone } from "./kit-action-face";
 import { SkinSurface } from "./skin-surface";
-import { IllustratedFrame } from "./illustrated-frame";
+import { TitleRibbon } from "./title-ribbon";
 
 export function PopupAction(props: {
   children: string; icon?: string; secondary?: boolean; disabled?: boolean; tone?: ActionTone; onPress: () => void; style?: StyleProp<ViewStyle>;
@@ -24,7 +25,7 @@ export const popupRowAction = { flexGrow: 1, flexBasis: 124 } satisfies ViewStyl
 export function PopupFeatureCard({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[s.featureCard, style]}>
-      <SkinSurface kind="panel-purple" corner={12} />
+      <SkinSurface kind="panel-purple" />
       {children}
     </View>
   );
@@ -37,7 +38,7 @@ export function PopupStats({ stats }: { stats: readonly (readonly [label: string
         const display = typeof value === "number" ? value.toLocaleString() : value;
         return (
           <View key={label} accessible accessibilityLabel={`${label}, ${display}`} style={s.stat}>
-            <SkinSurface corner={10} />
+            <SkinSurface />
             <View style={s.statLabelBand}>
               <Text numberOfLines={1} style={s.statLabel}>{label}</Text>
             </View>
@@ -49,11 +50,15 @@ export function PopupStats({ stats }: { stats: readonly (readonly [label: string
   );
 }
 
-export function GamePopup({ title, subtitle, children, actions, onClose, maxWidth = 480, crest }: {
+export function GamePopup({ title, subtitle, children, actions, onClose, maxWidth = 480, crest: badge }: {
   title: string; subtitle?: string; children?: ReactNode; actions?: ReactNode; onClose?: () => void; maxWidth?: number; crest?: ReactNode;
 }) {
   const { width, height } = useGameLayout();
   const compact = height < 370;
+  // On a phone the badge would cover the battle's turn sign, so it needs a taller screen.
+  const crest = height >= 460 ? badge : null;
+  // Tablets show the same window larger instead of a small one in the middle.
+  const zoom = Math.max(1, Math.min(1.45, height / 560, width / 720));
   const reduceMotion = useReducedMotion();
   const scale = useSharedValue(reduceMotion ? 1 : 0.94);
 
@@ -64,9 +69,11 @@ export function GamePopup({ title, subtitle, children, actions, onClose, maxWidt
   }, [reduceMotion, scale]);
 
   // Keep opacity at 1 from frame 1 so images load eagerly without gating visibility.
-  const popStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
+  const popStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() * zoom }] }));
   const paddingHorizontal = compact ? 18 : 24;
-  const topSpace = crest ? (compact ? 48 : 56) : (compact ? 18 : 22);
+  // The crown needs room above the title, which short screens do not have.
+  const crowned = !badge && height >= 390;
+  const topSpace = crest ? (compact ? 48 : 56) : crowned ? 40 : compact ? 18 : 22;
 
   return (
     <Animated.View
@@ -81,7 +88,7 @@ export function GamePopup({ title, subtitle, children, actions, onClose, maxWidt
       ]}
     >
       <View style={[s.illustratedFrame, compact && s.compactIllustratedFrame, { paddingHorizontal }]}>
-        <IllustratedFrame kind="popup-body" corner={compact ? 20 : 24} />
+        <SkinSurface corner={compact ? 20 : 24} />
         {subtitle ? <Text style={s.subtitle}>{subtitle}</Text> : null}
         {children ? <View style={[s.illustratedBody, compact && s.compactBody]}>{children}</View> : null}
         {actions ? <View style={s.illustratedActions}>{actions}</View> : null}
@@ -90,12 +97,12 @@ export function GamePopup({ title, subtitle, children, actions, onClose, maxWidt
       <View pointerEvents="box-none" style={[s.headerFloat, compact && s.compactHeaderFloat, crest ? (compact ? s.compactHeaderWithCrest : s.headerWithCrest) : null]}>
         {crest ? (
           <View pointerEvents="none" style={[s.crestBadge, compact && s.compactCrestBadge]}>
-            <SkinSurface kind="button-gold" corner={16} />
+            <SkinSurface kind="tile-gold" />
             {crest}
           </View>
         ) : null}
         <View style={[s.titlePlaque, compact && s.compactPlaque]}>
-          <IllustratedFrame kind="popup-header" corner={compact ? 14 : 17} />
+          <TitleRibbon size={compact ? 42 : 48} crowned={crowned} />
           <Text
             accessibilityRole="header"
             numberOfLines={1}
@@ -145,18 +152,18 @@ const s = StyleSheet.create({
   compactCrestBadge: { width: 44, height: 44, marginBottom: -11, padding: 5 },
   titlePlaque: {
     minWidth: "74%", maxWidth: "100%", minHeight: 48,
-    paddingHorizontal: 24, paddingVertical: 7, alignItems: "center", justifyContent: "center",
+    paddingHorizontal: 52, paddingTop: 5, paddingBottom: 8, alignItems: "center", justifyContent: "center",
   },
-  compactPlaque: { minHeight: 42, paddingHorizontal: 18, paddingVertical: 5 },
+  compactPlaque: { minHeight: 42, paddingHorizontal: 44, paddingTop: 4, paddingBottom: 6 },
   illustratedTitle: {
-    color: "#ffebb3", fontSize: 24, lineHeight: 28, fontWeight: "900", textAlign: "center",
+    color: "#ffebb3", fontSize: 22, lineHeight: 26, fontWeight: "900", textAlign: "center",
     textShadowColor: "#210d30", textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 1,
     textTransform: "uppercase", letterSpacing: 0.4,
   },
   compactTitle: { fontSize: 20, lineHeight: 24 },
   closeCorner: { position: "absolute", top: -14, right: -10, zIndex: 10 },
   compactCloseCorner: { top: -12, right: -8 },
-  subtitle: { color: "#694638", fontSize: 13, lineHeight: 17, fontWeight: "800", textAlign: "center" },
+  subtitle: { color: colors.muted, fontSize: 13, lineHeight: 17, fontWeight: "800", textAlign: "center" },
   illustratedBody: { gap: 8 },
   compactBody: { gap: 6 },
   illustratedActions: { gap: 6, paddingTop: 2 },
@@ -165,6 +172,6 @@ const s = StyleSheet.create({
   stats: { flexDirection: "row", gap: 7 },
   stat: { flex: 1, minWidth: 0, alignItems: "center", padding: 6, gap: 3 },
   statLabelBand: { width: "100%", backgroundColor: "#c9822626", borderRadius: 5, paddingHorizontal: 4, paddingVertical: 2, alignItems: "center" },
-  statValue: { color: "#40273c", fontSize: 19, lineHeight: 23, fontWeight: "900", fontVariant: ["tabular-nums"], maxWidth: "100%" },
-  statLabel: { color: "#694638", fontSize: 10, lineHeight: 13, fontWeight: "900", textAlign: "center", textTransform: "uppercase" },
+  statValue: { color: colors.ink, fontSize: 19, lineHeight: 23, fontWeight: "900", fontVariant: ["tabular-nums"], maxWidth: "100%" },
+  statLabel: { color: colors.muted, fontSize: 12, lineHeight: 15, fontWeight: "900", textAlign: "center", textTransform: "uppercase" },
 });

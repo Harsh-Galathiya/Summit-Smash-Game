@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { memo } from "react";
 import { StyleSheet, View } from "react-native";
 import type { HeroId } from "@/game/podium/catalog";
@@ -74,7 +75,7 @@ export const BattleHud = memo(function BattleHud({
       {stacked ? status : null}
       {feedback ? (
         <View pointerEvents="none" style={[s.feedbackWrap, landed && s.spokenOnly]}>
-          <SkinSurface kind="panel-cream" corner={10} />
+          <SkinSurface kind="panel-cream" />
           <Text accessibilityLiveRegion="polite" style={s.feedback}>{feedback}</Text>
         </View>
       ) : null}
@@ -85,21 +86,21 @@ export const BattleHud = memo(function BattleHud({
 const s = StyleSheet.create({
   hud: { width: "100%", maxWidth: 960, alignSelf: "center", paddingHorizontal: 10, paddingTop: 6, gap: 5 },
   compactHud: { paddingTop: 4, paddingHorizontal: 6, gap: 4 },
-  row: { flexDirection: "row", alignItems: "center", gap: 6 },
+  row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 6 },
   status: {
     minWidth: 156, maxWidth: 184, height: 54,
     alignItems: "center", justifyContent: "center", paddingHorizontal: 14, paddingVertical: 5, gap: 2,
   },
   compactStatus: { minWidth: 128, maxWidth: 148, height: 48, paddingHorizontal: 10 },
   stackedStatus: { width: "auto", maxWidth: "100%", alignSelf: "center", flexDirection: "row", height: 36, minWidth: 0, gap: 10, paddingHorizontal: 14 },
-  turn: { flexShrink: 1, color: "#fff0d2", fontWeight: "900", fontSize: 13, lineHeight: 16, textAlign: "center" },
-  playerTurn: { color: "#ffdb87" },
+  turn: { flexShrink: 1, color: colors.cream, fontWeight: "900", fontSize: 13, lineHeight: 16, textAlign: "center" },
+  playerTurn: { color: colors.gold },
   windRow: { flexDirection: "row", alignItems: "center", gap: 4 },
   windIcon: { width: 17, height: 12 },
   windLeft: { transform: [{ scaleX: -1 }] },
-  wind: { color: "#e6d4e6", fontSize: 11, lineHeight: 14, fontWeight: "800" },
+  wind: { color: colors.lilac, fontSize: 12, lineHeight: 15, fontWeight: "800" },
   compactPause: { width: 48, height: 48 },
   feedbackWrap: { alignSelf: "center", maxWidth: "100%", paddingHorizontal: 14, paddingVertical: 5 },
   spokenOnly: { opacity: 0 },
-  feedback: { color: "#482b40", fontSize: 13, fontWeight: "900", textAlign: "center" },
+  feedback: { color: colors.ink, fontSize: 13, fontWeight: "900", textAlign: "center" },
 });

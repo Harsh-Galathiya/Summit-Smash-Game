@@ -1423,156 +1423,148 @@
   ],
   "preserved": [
     {
-      "path": "assets/podium/battle/avatar-chai.webp",
-      "sha256": "9bcadb5c9eb7a9500abef23042f762800d57e07949b226c551d9efacd8875cb2"
+      "path": "art/original-pictures/battle/avatar-chai.webp",
+      "sha256": "14385521bcb11a675851f0ea665b4675baee48f1aef3375cec101f20492d2e6a"
     },
     {
-      "path": "assets/podium/battle/avatar-chai@2x.webp",
-      "sha256": "aa289bb2178c35c69f681c2e205b0e8feaecc2c6e4b780a6bbf253da6e87a8f8"
+      "path": "art/original-pictures/battle/avatar-chai@2x.webp",
+      "sha256": "9c38e05a7a69ac3bd88b75845de81f273db6e4a0680c5d434e604c4a67927787"
     },
     {
-      "path": "assets/podium/battle/avatar-chai@3x.webp",
-      "sha256": "03acfe93df84bb643ce82232e3050555ee0e02f9e93ddd625235190dda17a110"
+      "path": "art/original-pictures/battle/avatar-chai@3x.webp",
+      "sha256": "cf55cf964bcf5d602dd8228375c9016987be399a23ee7fb9d8f57b516bb7aa11"
     },
     {
-      "path": "assets/podium/battle/avatar-rival.webp",
-      "sha256": "ae56ea55ac24ae6c6f336992f6ff7bb082dd5e0d7d763d32cecf5ce5858a1750"
+      "path": "art/original-pictures/battle/avatar-rival.webp",
+      "sha256": "9301ae1ca9dbd4991726ae9927323fa6b7be36e63f15e951168122da4701a7bf"
     },
     {
-      "path": "assets/podium/battle/avatar-rival@2x.webp",
-      "sha256": "bcc2d76fdfa3e06042165d578b5ff18c37c70431d7b808b9ed342a4da528b609"
+      "path": "art/original-pictures/battle/avatar-rival@2x.webp",
+      "sha256": "477af740dbbcce1b442020c219a70e719d8dfb022bf5ffd92ad419ea81abddfd"
     },
     {
-      "path": "assets/podium/battle/avatar-rival@3x.webp",
-      "sha256": "03f23a92e80bcba5ba47d74d19ad8674c1fbf8b826968fc23a597fe0adf4eb50"
+      "path": "art/original-pictures/battle/avatar-rival@3x.webp",
+      "sha256": "20dbd03f2fb7df0a9499a0f627d43f0c5d67000206cfdd0aefcdb96259a88a95"
     },
     {
-      "path": "assets/podium/battle/fighter-chai.webp",
-      "sha256": "45464f3d37e664eed2abbe2fed495d90f9af00b2da4cd8d7dd2e132859a3173e"
+      "path": "art/original-pictures/battle/fighter-chai.webp",
+      "sha256": "d3f8cc3f74a4081ec5bf2705b0725634042d3a1f95cc9f25d9b89c13820ff36b"
     },
     {
-      "path": "assets/podium/battle/fighter-chai@2x.webp",
-      "sha256": "b3dbbd02d8b439f4bc98470e33261f95b08e76bbcc7c071c9d89aeac20412343"
+      "path": "art/original-pictures/battle/fighter-chai@2x.webp",
+      "sha256": "a5e3185dda83e78c5ee290aef1380833705a45cbc0bbc812ab49346d7bc5ecca"
     },
     {
-      "path": "assets/podium/battle/fighter-chai@3x.webp",
-      "sha256": "d4ea09b6b5162cb56054023dda640b8f9be60688e333d0d192fddbf912258471"
+      "path": "art/original-pictures/battle/fighter-chai@3x.webp",
+      "sha256": "1062d118bd2ac988c3200367eff24af3b9500383eac7e8a83397821f9c2a7f54"
     },
     {
-      "path": "assets/podium/battle/fighter-rival.webp",
-      "sha256": "1524a25b13b17aabed6b91a7a361927c5f77eb0febf4bce35519260cb105b290"
+      "path": "art/original-pictures/battle/fighter-rival.webp",
+      "sha256": "7737efc4cecd73e97b16f48b3023a6ed2d4b763ed2018813d95fcaec0ffcd8b1"
     },
     {
-      "path": "assets/podium/battle/fighter-rival@2x.webp",
-      "sha256": "1e58eb239312342e2899b38122c51ebf654e68fe9b365c3997215e53f415c5c8"
+      "path": "art/original-pictures/battle/fighter-rival@2x.webp",
+      "sha256": "26a65f04d612f25fce265a1c5f5de0c6cfc08c35314360893962a2103b3ab6cd"
     },
     {
-      "path": "assets/podium/battle/fighter-rival@3x.webp",
-      "sha256": "b01b8195b973e3e7f76431a4f13110fb3cd7b66422e2129ff898e50f3c928b1c"
+      "path": "art/original-pictures/battle/fighter-rival@3x.webp",
+      "sha256": "6ec2b4ab75a087f17dd0439834e8d8d69852974e2ae00b1db56037f585d89c16"
     },
     {
-      "path": "assets/podium/battle/terrain-palace.webp",
-      "sha256": "58104ed14ba88a87a7df90be2e9bfaf3abad30b23d032c84ee53404ed60335bb"
+      "path": "art/original-pictures/outfits/chai-jade.webp",
+      "sha256": "f88c4c5833f3de463d82a5f1149b4929d4437b3695e37533b4aaaac12fb45cdf"
     },
     {
-      "path": "assets/podium/characters/rival-motion.svg",
-      "sha256": "79e58fd64a3ff2d6823c0a56f83fe38677ebbffda82bed254d83ee13be82e232"
+      "path": "art/original-pictures/outfits/chai-jade@2x.webp",
+      "sha256": "1a549ede1c0ed1b6059a9d026719c2e9f2207b21852f647b6201a932f1be238a"
     },
     {
-      "path": "assets/podium/outfits/chai-jade.webp",
-      "sha256": "1f7aed608246be8ec0eb5c6b45d5a75709ba3934c4bd8ba3336ca6ca272ccb9f"
+      "path": "art/original-pictures/outfits/chai-jade@3x.webp",
+      "sha256": "402309f72258ccdd04adc0104edd8f9faff168240406636c8600ab0cc2858f12"
     },
     {
-      "path": "assets/podium/outfits/chai-jade@2x.webp",
-      "sha256": "b1fbf022b9c560cc529615a181cf5563bdd9ad45b7fd6dabd8400a541c452c99"
+      "path": "art/original-pictures/outfits/chai-midnight.webp",
+      "sha256": "b13dfdf2f934e1770cb4d190b2ff954fc5ec12283808ae69dc217ccb36ee23cf"
     },
     {
-      "path": "assets/podium/outfits/chai-jade@3x.webp",
-      "sha256": "f8cd8d06e4a9f16c313382b34728e328dbd1b8a541f95b99f70a06a95bdc8a9f"
+      "path": "art/original-pictures/outfits/chai-midnight@2x.webp",
+      "sha256": "fc0916707036609ee806e88ba15e1190d663ccc6803e9253f7ee63347f541689"
     },
     {
-      "path": "assets/podium/outfits/chai-midnight.webp",
-      "sha256": "36979f5b9c56a3e72aa4bdfec31cc365a28f033e593ad456e6590d62f71289cb"
+      "path": "art/original-pictures/outfits/chai-midnight@3x.webp",
+      "sha256": "12fc40f3af3b273d16432e9f65520f1f519f970ea23cf4434c8d0e2d9df3f51f"
     },
     {
-      "path": "assets/podium/outfits/chai-midnight@2x.webp",
-      "sha256": "f609f34f3cf7301f9245948ff7c93875a5a87e67f9dade2453d347ec49f77fa1"
+      "path": "art/original-pictures/outfits/chai-royal.webp",
+      "sha256": "8456a034059e7d6687a213a2962749d1c41fe63707fb6793ec19aa2a42691e48"
     },
     {
-      "path": "assets/podium/outfits/chai-midnight@3x.webp",
-      "sha256": "df0a7302867270872accca3406a53df83817649feb28281c99cc76035d8a3b01"
+      "path": "art/original-pictures/outfits/chai-royal@2x.webp",
+      "sha256": "b06e542c1a199160dd05451485ec1b4dbc69d218284f4dc4e6a46a785c2936fc"
     },
     {
-      "path": "assets/podium/outfits/chai-royal.webp",
-      "sha256": "378943c007aa20029786022f282400e44ff6ef3f19a8c4dcb3247cbe0a2bebad"
+      "path": "art/original-pictures/outfits/chai-royal@3x.webp",
+      "sha256": "03b90d65ea9aa5f2c6e76b3f8ca0ec70f7b68a02a75e0f4bb0d97870675b2af3"
     },
     {
-      "path": "assets/podium/outfits/chai-royal@2x.webp",
-      "sha256": "43daa760133d699ea726b0ee68b63448c87ffbe28bcca6da83f361c44c10171c"
+      "path": "art/original-pictures/outfits/rival-jade.webp",
+      "sha256": "81133d52e07b1e779d11f553be77dab2ed272c9583b32fe79cdaff1bde336f46"
     },
     {
-      "path": "assets/podium/outfits/chai-royal@3x.webp",
-      "sha256": "cc399974fc1156f63758219f77ae9330a41dc4a846aa3e1d70e72be75d7da1fd"
+      "path": "art/original-pictures/outfits/rival-jade@2x.webp",
+      "sha256": "bb0c1234278c97a3315967f0459f090dd1c014877bbc62ac913c1bee3585410b"
     },
     {
-      "path": "assets/podium/outfits/rival-jade.webp",
-      "sha256": "944060746cf977ba179501632ad7dd2b8162b62382a8cc473afaf5c2c686ac96"
+      "path": "art/original-pictures/outfits/rival-jade@3x.webp",
+      "sha256": "5b459ddc9921982de41c10df957c19f68c9578ea774e262663be54236e223201"
     },
     {
-      "path": "assets/podium/outfits/rival-jade@2x.webp",
-      "sha256": "0291fb47c6f24df40542ee5b3d462b97654466855eee735ac9dc63e49c7aaed4"
+      "path": "art/original-pictures/outfits/rival-midnight.webp",
+      "sha256": "7bec380090ec641cc1378fb3802356fcd74d49b4ec2e589338b733b764959b89"
     },
     {
-      "path": "assets/podium/outfits/rival-jade@3x.webp",
-      "sha256": "d6283832497b7b016147a0916b0067d8fe70df38c9dce4e4803c4793d532cfcb"
+      "path": "art/original-pictures/outfits/rival-midnight@2x.webp",
+      "sha256": "2dd3e3764f4cd5a95631ae67d18271874c30c5ba7d51291cf11146b3577a86e6"
     },
     {
-      "path": "assets/podium/outfits/rival-midnight.webp",
-      "sha256": "ddff2d3e0a06c4515d203c8a64b7dfc08cba11cdf55e862859d6d8442f5767d8"
+      "path": "art/original-pictures/outfits/rival-midnight@3x.webp",
+      "sha256": "ba1ba75dce46e49822768986be8e5c55aa740f7489a28bb07bf53c6aa2aa1a3b"
     },
     {
-      "path": "assets/podium/outfits/rival-midnight@2x.webp",
-      "sha256": "8b75071b2d264a0f8f7b363720fb89b2217e4976c9300fc3562dbba3f2ca9184"
+      "path": "art/original-pictures/outfits/rival-royal.webp",
+      "sha256": "0081e72407d79269803ba37fd2c91d24191994e4d726e96cce5116c60aad844c"
     },
     {
-      "path": "assets/podium/outfits/rival-midnight@3x.webp",
-      "sha256": "14a42590a35be54d64c7a7ce466dc843fb862b6151d93e43cf0edd1b988fb877"
+      "path": "art/original-pictures/outfits/rival-royal@2x.webp",
+      "sha256": "ba60a5187fe028604325b09693f4d7a347897da572309fa2b9a77836c6ec281b"
     },
     {
-      "path": "assets/podium/outfits/rival-royal.webp",
-      "sha256": "028ea42f465f50b40cf96aabf3a9b72f887d6f5736fc624f88d96259724b1f27"
+      "path": "art/original-pictures/outfits/rival-royal@3x.webp",
+      "sha256": "f3517c835586e1aa3aeae675ec48bb1c7510e4dc7e4be8f8f4484bb1b72dfebd"
     },
     {
-      "path": "assets/podium/outfits/rival-royal@2x.webp",
-      "sha256": "fc6582f6a1843e5fbd220877c93b7ee79549f2885469d388a2b18926d81f28ab"
+      "path": "art/original-pictures/shop/avatar-scout.webp",
+      "sha256": "8e7204330e66e7e73f1c8c85cea41b61d823f620d08cfe84cee531d4ddef3941"
     },
     {
-      "path": "assets/podium/outfits/rival-royal@3x.webp",
-      "sha256": "467d2019237d0b898a48bef534fdc7af7ed101eca4f393e6bba1cba8786765e7"
+      "path": "art/original-pictures/shop/avatar-scout@2x.webp",
+      "sha256": "4e90fae64fb3ae1cb89eb4e43c92ed4c2811490db08e22349e5099e92a585926"
     },
     {
-      "path": "assets/podium/shop/avatar-scout.webp",
-      "sha256": "4f883d0db586460a50172b11bd8f7a5f77b23d1508f76c303929cb8d8cd7b433"
+      "path": "art/original-pictures/shop/avatar-scout@3x.webp",
+      "sha256": "2c25e4826d40503e49bfa519eb4882bade30695c1be75e2cae89ee62f5970d21"
     },
     {
-      "path": "assets/podium/shop/avatar-scout@2x.webp",
-      "sha256": "6b028a2cb2ff62ef0f45773e0a25e695fe1023ccc26d944e3ff25f070b9c4033"
+      "path": "art/original-pictures/shop/fighter-scout.webp",
+      "sha256": "38e395c74aae8b7858af860b9fd6049672dbd1f4ffca01711766796e14a9aaed"
     },
     {
-      "path": "assets/podium/shop/avatar-scout@3x.webp",
-      "sha256": "cdd6544b456da8184a8ac7dbd3cbea0b19fc7afae3c1beb1c4a051995a5985d6"
+      "path": "art/original-pictures/shop/fighter-scout@2x.webp",
+      "sha256": "a5f0d189f74f20f9e7c3b6d976cdd8998ba08481cf7f3d9949f83672988c6bb4"
     },
     {
-      "path": "assets/podium/shop/fighter-scout.webp",
-      "sha256": "249fbb97d4f7633f2e4e82253a731743b7eeb874f08ec50b5b6638f7f2de9bf7"
-    },
-    {
-      "path": "assets/podium/shop/fighter-scout@2x.webp",
-      "sha256": "c639e3c55b5b7622e11a95d8be301c0475721674338949063f4aa0bdf6a83791"
-    },
-    {
-      "path": "assets/podium/shop/fighter-scout@3x.webp",
-      "sha256": "508d23d1bf341ae48cd2d95d2389e0c242476d0fbcd67aaa2925f8fd299df6d4"
+      "path": "art/original-pictures/shop/fighter-scout@3x.webp",
+      "sha256": "f2506bf08126b4ea39e12642fb48ac7c9e328874c75b0aedeed5f535ec6064b0"
     }
   ],
   "removedTargets": [

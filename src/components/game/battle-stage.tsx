@@ -1,3 +1,4 @@
+import { colors } from "@/game/podium/design-system";
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import { lookOf } from "@/game/podium/profile-data";
 import { scheduleOnRN } from "react-native-worklets";
@@ -529,7 +530,7 @@ const s = StyleSheet.create({
     alignItems: "center",
   },
   dragBadgeText: { color: "#ffe99e", fontSize: 12, fontWeight: "900", fontVariant: ["tabular-nums"] },
-  dragBadgeHint: { color: "#ffb2a8", fontSize: 11, fontWeight: "900" },
+  dragBadgeHint: { color: "#ffb2a8", fontSize: 12, fontWeight: "900" },
   loading: {
     ...StyleSheet.absoluteFill,
     alignItems: "center",
@@ -537,5 +538,5 @@ const s = StyleSheet.create({
     paddingHorizontal: 16,
     backgroundColor: "#21132c99",
   },
-  issueMessage: { color: "#482b40", fontSize: 14, lineHeight: 20, fontWeight: "800", textAlign: "center" },
+  issueMessage: { color: colors.ink, fontSize: 14, lineHeight: 20, fontWeight: "800", textAlign: "center" },
 });
