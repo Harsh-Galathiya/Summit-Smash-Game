@@ -60,7 +60,10 @@
     "build:models": "node scripts/shrink-models.cjs",
     "build:arenas": "node scripts/build-arena-models.cjs",
     "build:outfits": "node scripts/build-outfit-assets.cjs",
-    "test:progression": "node scripts/check-progression.cjs"
+    "test:progression": "node scripts/check-progression.cjs",
+    "test:versus": "node scripts/check-versus.cjs",
+    "test:challenge": "node scripts/check-challenge.cjs",
+    "test:powers": "node scripts/check-powers.cjs"
   },
   "private": true
 }

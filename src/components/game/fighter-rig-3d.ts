@@ -23,11 +23,32 @@ const armsAtRest = 0.3;
 /** Faces look a little past the opponent toward the player, in degrees. */
 const lookOut = 20;
 
+const placeTmp = new THREE.Vector3(), sizeTmp = new THREE.Vector3();
+/** The turn of a bone in the world. Its matrix is already up to date here, so its parents are not worked out again. */
+function worldTurn(bone: THREE.Object3D, out: THREE.Quaternion) {
+  bone.matrixWorld.decompose(placeTmp, out, sizeTmp);
+  return out;
+}
+
+/** The children of each bone that lead to a joint used for posing. Fingers and clothes wait until the picture is drawn. */
+const joints = new WeakMap<THREE.Object3D, THREE.Object3D[]>();
+function findJoints(object: THREE.Object3D): boolean {
+  const kept = object.children.filter(findJoints);
+  joints.set(object, kept);
+  return kept.length > 0 || /^(hips|spine|chest|head|upper_arm|forearm|hand|thigh|shin|foot)/.test(object.name);
+}
+/** Works out a bone and the joints that hang from it. */
+function follow(bone: THREE.Object3D) {
+  bone.updateWorldMatrix(false, false);
+  const next = joints.get(bone);
+  if (next) for (let i = 0; i < next.length; i++) follow(next[i]);
+}
+
 /** Turn a bone about a world-space axis, whatever its local axes are. */
 function turnWorld(bone: THREE.Object3D, delta: THREE.Quaternion) {
-  bone.parent!.getWorldQuaternion(qParent);
+  worldTurn(bone.parent!, qParent);
   bone.quaternion.premultiply(qParent).premultiply(delta).premultiply(qParent.invert());
-  bone.updateWorldMatrix(false, true);
+  follow(bone);
 }
 
 /** Two-bone inverse kinematics: put `end` on `target`, bending toward `bend`. */
@@ -75,6 +96,7 @@ export class FighterRig3D {
       const bone = child.name.replaceAll(".", "");
       if (!(child instanceof THREE.Mesh) && !this.bones.has(bone)) this.bones.set(bone, child);
     });
+    findJoints(root);
     const head = this.bones.get("head");
     if (head) this.headScale.copy(head.scale);
     for (const [name, bone] of this.bones) {
@@ -116,11 +138,12 @@ export class FighterRig3D {
    */
   pose(m: Motion, options: { space: THREE.Object3D; body: THREE.Object3D; px: number; facing: 1 | -1; throwSide: Side; grip: THREE.Vector3; holding: boolean; /** The left hand rests on the walking stick. */ leaning?: boolean }) {
     const { space, body, px, facing, throwSide, grip, holding, leaning = false } = options;
-    this.root.updateWorldMatrix(true, true);
+    this.root.updateWorldMatrix(true, false);
+    follow(this.root);
     body.matrixWorld.decompose(v0, q1, scaleTmp);
     axisX.set(facing, 0, 0).applyQuaternion(q1);
     axisY.set(0, 1, 0).applyQuaternion(q1);
-    axisZ.set(0, 0, 1).applyQuaternion(space.getWorldQuaternion(q1));
+    axisZ.set(0, 0, 1).applyQuaternion(worldTurn(space, q1));
     // A spinning body carries its own forward and sideways directions with it.
     if (m.spin) {
       q0.setFromAxisAngle(axisY, facing * m.spin * rad);
@@ -134,19 +157,19 @@ export class FighterRig3D {
       legs.forEach((leg, i) => {
         if (!leg) return;
         footP[i].setFromMatrixPosition(leg.end.matrixWorld);
-        leg.end.getWorldQuaternion(footQ[i]);
+        worldTurn(leg.end, footQ[i]);
         const lift = i ? m.legR : m.legL;
         footP[i].addScaledVector(axisY, lift * stepUp * px).addScaledVector(axisX, lift * stepOut * px);
       });
       hips.getWorldPosition(v0).addScaledVector(axisY, -m.crouch * hipDrop * px).addScaledVector(axisX, -m.crouch * 0.15 * px);
       hips.position.copy(hips.parent.worldToLocal(v0));
-      hips.updateWorldMatrix(false, true);
+      follow(hips);
       legs.forEach((leg, i) => {
         if (!leg) return;
         reach(leg, footP[i], pole.copy(axisX).addScaledVector(axisY, 0.1));
-        leg.end.parent!.getWorldQuaternion(qParent);
+        worldTurn(leg.end.parent!, qParent);
         leg.end.quaternion.copy(qParent.invert().multiply(footQ[i]));
-        leg.end.updateWorldMatrix(false, true);
+        follow(leg.end);
       });
     }
 
@@ -164,7 +187,7 @@ export class FighterRig3D {
     }
 
     // Arms hang loosely with bent elbows instead of standing away from the body.
-    axisF.set(0, 0, 1).applyQuaternion(this.root.getWorldQuaternion(q1));
+    axisF.set(0, 0, 1).applyQuaternion(worldTurn(this.root, q1));
     axisS.set(1, 0, 0).applyQuaternion(q1);
     for (const side of ["L", "R"] as const) {
       const limb = this.limb("upper_arm", "forearm", "hand", side);
@@ -186,8 +209,8 @@ export class FighterRig3D {
     const left = this.limb("upper_arm", "forearm", "hand", "L"), right = this.limb("upper_arm", "forearm", "hand", "R"), chest = this.bones.get("chest");
     if (!left || !right || !chest) return;
     // Leaning, bowing and lying down: the greeting stays in front of the body.
-    axisY.set(0, 1, 0).applyQuaternion(chest.getWorldQuaternion(q1)).normalize();
-    axisF.set(0, 0, 1).applyQuaternion(this.root.getWorldQuaternion(q1));
+    axisY.set(0, 1, 0).applyQuaternion(worldTurn(chest, q1)).normalize();
+    axisF.set(0, 0, 1).applyQuaternion(worldTurn(this.root, q1));
     axisF.addScaledVector(axisY, -axisF.dot(axisY)).normalize();
     axisS.crossVectors(axisY, axisF);
     for (const [limb, sign] of [[left, 1], [right, -1]] as const) {
@@ -199,7 +222,7 @@ export class FighterRig3D {
       goal.lerpVectors(hand, goal, weight);
       reach(limb, goal, pole.copy(axisS).multiplyScalar(sign).addScaledVector(axisY, -0.8));
       // Fingers up, then turn the hand until the palm looks at the other one.
-      limb.end.getWorldQuaternion(q1);
+      worldTurn(limb.end, q1);
       v0.set(0, 1, 0).applyQuaternion(q1);
       v1.copy(axisY).addScaledVector(axisF, 0.18).addScaledVector(axisS, -sign * 0.1).normalize();
       const turn = new THREE.Quaternion().setFromUnitVectors(v0, v1);

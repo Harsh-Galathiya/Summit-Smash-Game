@@ -11,7 +11,7 @@ import { cartoonArt } from "@/game/podium/cartoon-art";
 import { SkinSurface } from "./skin-surface";
 
 export const BattleHud = memo(function BattleHud({
-  width, player, opponent, playerHp, cpuHp, turn, arenaName, wind, feedback, onPause,
+  width, player, opponent, playerHp, cpuHp, turn, arenaName, wind, feedback, onPause, friend = false,
 }: {
   width: number;
   player: HeroId;
@@ -23,10 +23,11 @@ export const BattleHud = memo(function BattleHud({
   wind: number;
   feedback: string;
   onPause: () => void;
+  friend?: boolean;
 }) {
   const stacked = width < 510;
   const compact = width < 720;
-  const turnLabel = arenaName ?? (turn === 0 ? "YOUR TURN" : "CPU TURN");
+  const turnLabel = arenaName ?? (friend ? `PLAYER ${turn + 1}` : turn === 0 ? "YOUR TURN" : "CPU TURN");
   const windLabel = wind === 0 ? "Wind calm" : `Wind ${Math.abs(wind)} ${wind > 0 ? "right" : "left"}`;
   // A landed hit is drawn large at the fighter; this copy is then only for screen readers.
   const landed = /HIT!|HEADSHOT/.test(feedback);
@@ -38,7 +39,7 @@ export const BattleHud = memo(function BattleHud({
         adjustsFontSizeToFit
         minimumFontScale={0.78}
         maxFontSizeMultiplier={1.25}
-        style={[s.turn, !arenaName && turn === 0 && s.playerTurn]}
+        style={[s.turn, !arenaName && (friend || turn === 0) && s.playerTurn]}
       >
         {turnLabel}
       </Text>
@@ -67,9 +68,9 @@ export const BattleHud = memo(function BattleHud({
   return (
     <View pointerEvents="box-none" style={[s.hud, compact && s.compactHud]}>
       <View pointerEvents="box-none" style={s.row}>
-        <BattleHealth hero={player} hp={playerHp} active={!arenaName && turn === 0} compact={compact} />
+        <BattleHealth hero={player} hp={playerHp} active={!arenaName && turn === 0} compact={compact} friend={friend} />
         {stacked ? null : status}
-        <BattleHealth hero={opponent} hp={cpuHp} active={!arenaName && turn === 1} compact={compact} computer />
+        <BattleHealth hero={opponent} hp={cpuHp} active={!arenaName && turn === 1} compact={compact} computer friend={friend} />
         <UtilityButton icon="pause" label="Pause game" onPress={onPause} style={compact ? s.compactPause : undefined} />
       </View>
       {stacked ? status : null}

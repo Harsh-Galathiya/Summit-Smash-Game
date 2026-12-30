@@ -154,8 +154,53 @@ const apart = (a, b) => a.reduce((sum, m, i) => sum + Math.hypot(...visible.map(
   };
   const elder = await load('elder_character.glb'), trump = await load('trump_character.glb');
   const rahul = await load('rahul_character.glb');
-  polishHero('chai', elder.scene); polishHero('rival', trump.scene);
-  for (const [name, model, hero] of [['elder', elder, 'chai'], ['rival', trump, 'rival'], ['didi', buildDidiModel(), 'scout'], ['santa', buildSantaModel(), 'santa'], ['rahul', rahul, 'rahul'], ['modi', await load('modi_character.glb'), 'modi']]) {
+  const didi = await load('scout_character.glb'), santa = await load('santa_character.glb'), rivalHead = await load('rival_head.glb');
+  {
+    // The stored shapes are the ones that the code draws.
+    const { buildRivalHead } = require('../src/components/game/rival-head.ts');
+    const drawnHead = new THREE.Group();
+    buildRivalHead(drawnHead);
+    const prop = (hero) => { const mesh = new THREE.Mesh(require('../src/components/game/vertex-parts.ts').mergeParts(require('../src/components/game/drawn-props.ts').propParts[hero]())); mesh.name = 'Prop'; return new THREE.Group().add(mesh); };
+    const props = [['present', (await load('props/present.glb')).scene, prop('santa')], ['potato', (await load('props/potato.glb')).scene, prop('rahul')], ['dhokla', (await load('props/dhokla.glb')).scene, prop('modi')]];
+    for (const [name, stored, drawn] of [...props, ['didi', didi.scene, buildDidiModel().scene], ['santa', santa.scene, buildSantaModel().scene], ['rival head', rivalHead.scene, drawnHead]]) {
+      const parts = (scene) => { const out = []; scene.updateMatrixWorld(true); scene.traverse((o) => { if (o.name) out.push(o); }); return new Map(out.map((o) => [o.name, o])); };
+      const have = parts(stored), want = parts(drawn);
+      assert.deepEqual([...have.keys()].sort(), [...want.keys()].sort(), `${name}: same parts`);
+      for (const [part, o] of want) {
+        const other = have.get(part);
+        o.matrixWorld.elements.forEach((v, i) => assert.ok(Math.abs(v - other.matrixWorld.elements[i]) < 1e-5, `${name}: ${part} stands in the same place. Run scripts/bake-fighters.cjs`));
+        if (!o.isMesh) continue;
+        assert.deepEqual(Array.from(other.geometry.index.array), Array.from(o.geometry.index.array), `${name}: same triangles. Run scripts/bake-fighters.cjs`);
+        const bone = (mesh, i, k) => mesh.skeleton.bones[mesh.geometry.attributes.skinIndex.getComponent(i, k)].name;
+        for (const [key, near] of [['position', 1e-6], ['normal', 1e-4], ['color', 1e-6], ['skinWeight', 0.006]]) {
+          const a = o.geometry.attributes[key], b = other.geometry.attributes[key];
+          if (!a) continue;
+          assert.equal(b.count, a.count);
+          for (let i = 0; i < a.count; i++) for (let k = 0; k < a.itemSize; k++) {
+            assert.ok(Math.abs(a.getComponent(i, k) - b.getComponent(i, k)) < near, `${name}: ${part} ${key} ${i} is up to date. Run scripts/bake-fighters.cjs`);
+            if (key === 'skinWeight' && a.getComponent(i, k) > 0.01) assert.equal(bone(other, i, k), bone(o, i, k), `${name}: same bone`);
+          }
+        }
+      }
+    }
+    console.log('PASS stored shapes of Didi, Santa, the head of the rival and three thrown objects match the code that draws them');
+  }
+  polishHero('chai', elder.scene); polishHero('rival', trump.scene, rivalHead.scene);
+  {
+    require.extensions['.glb'] ??= (module) => { module.exports = 0; };
+    const loadModule = Module._load;
+    Module._load = function (request, ...rest) { return request === './load-glb' ? {} : loadModule.call(this, request, ...rest); };
+    const { heroSizes } = require('../src/components/game/fighter-model.ts'), { addRahulDetails } = require('../src/components/game/rahul-details.ts');
+    Module._load = loadModule;
+    const dressed = await load('rahul_character.glb');
+    addRahulDetails(dressed.scene);
+    for (const [hero, { scene }] of Object.entries({ chai: elder, rival: trump, scout: didi, santa, rahul: dressed, modi: await load('modi_character.glb') })) {
+      const box = new THREE.Box3().setFromObject(scene), { height, minY } = heroSizes[hero];
+      assert.ok(Math.abs(box.max.y - box.min.y - height) < 2e-4 && Math.abs(box.min.y - minY) < 2e-4, `${hero}: heroSizes says ${height}, ${minY}, measured ${box.max.y - box.min.y}, ${box.min.y}`);
+    }
+    console.log('PASS the noted height of every fighter is right');
+  }
+  for (const [name, model, hero] of [['elder', elder, 'chai'], ['rival', trump, 'rival'], ['didi', didi, 'scout'], ['santa', santa, 'santa'], ['rahul', rahul, 'rahul'], ['modi', await load('modi_character.glb'), 'modi']]) {
     // Every face can blink, speak and raise its brows.
     const face = new FighterFace(model.scene), read = (m) => {
       face.show({ ...restMotion, ...m });

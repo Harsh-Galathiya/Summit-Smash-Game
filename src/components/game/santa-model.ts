@@ -60,7 +60,9 @@ const candyCane = (): Part[] => {
   }];
 };
 
-/** Santa Dhoom: a round, laughing Santa on the shared bone names. */
+/** Santa Dhoom: a round, laughing Santa on the shared bone names.
+ * The game loads the finished shapes from a model file; run scripts/bake-fighters.cjs after a change here.
+ */
 export function buildSantaModel(): { scene: THREE.Object3D; animations: THREE.AnimationClip[] } {
   const scene = new THREE.Group();
   const tailor = new Tailor();

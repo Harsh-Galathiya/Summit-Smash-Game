@@ -54,6 +54,7 @@ export const physics = require("./battle-physics") as {
   createSolver(origin: number[], direction: number, wind: number, ground: (x: number) => number, target: Target, preferred?: number): AimSearch;
   width: number;
   height: number;
+  gravity: number;
   step: number;
   launch(
     origin: number[],

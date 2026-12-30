@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { painted } from "./cartoon-material";
+import { paintedSkin } from "./cartoon-material";
 import { ball } from "./fighter-parts";
 import { mergeParts, sweep, type Part } from "./vertex-parts";
 
@@ -17,7 +17,7 @@ function sewOn(root: THREE.Object3D, name: string, pieces: [bone: string, parts:
     geometry.setAttribute("skinWeight", new THREE.BufferAttribute(Float32Array.from({ length: count * 4 }, (_, i) => (i % 4 ? 0 : 1)), 4));
     return geometry;
   });
-  const mesh = new THREE.SkinnedMesh(mergeGeometries(geometries)!, painted);
+  const mesh = new THREE.SkinnedMesh(mergeGeometries(geometries)!, paintedSkin);
   geometries.forEach((geometry) => geometry.dispose());
   mesh.name = name;
   root.add(mesh);

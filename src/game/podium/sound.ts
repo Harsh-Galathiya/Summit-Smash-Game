@@ -32,6 +32,9 @@ const files: Record<SoundName, number> = {
   "squawk": require("../../../assets/sounds/squawk.wav"),
   "meow": require("../../../assets/sounds/meow.wav"),
   "woof": require("../../../assets/sounds/woof.wav"),
+  "power": require("../../../assets/sounds/power.wav"),
+  "freeze": require("../../../assets/sounds/freeze.wav"),
+  "sizzle": require("../../../assets/sounds/sizzle.wav"),
 };
 const tunes = {
   lobby: require("../../../assets/sounds/music-lobby.m4a"),

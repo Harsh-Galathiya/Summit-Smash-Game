@@ -8,6 +8,7 @@ import { Pressable } from "@/components/game/tap-pressable";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { arenas, heroName, heroes, rivalFor } from "@/game/podium/catalog";
 import { battleAvatars, fighterPicture } from "@/game/podium/battle-art";
+import { rankFor } from "@/game/podium/ranks";
 import { mobileBadges, mobileIcons } from "@/game/podium/mobile-art";
 import { localDay, useProfile } from "@/game/podium/profile";
 import { dailyBonusView, lookOf } from "@/game/podium/profile-data";
@@ -18,6 +19,7 @@ import { LobbyHeroStage } from "./lobby-hero-stage";
 import { SkinSurface } from "./skin-surface";
 import { LobbyProfileCard } from "./lobby-profile-card";
 import { PodiumText as Text } from "./podium-text";
+import { Button } from "./podium-ui";
 import { SaveStatus } from "./save-status";
 import { useGameLayout } from "./use-game-layout";
 
@@ -110,7 +112,7 @@ export default function Lobby() {
   const actionWidth = Math.min(300, Math.max(164, contentWidth * (compact ? .265 : .29)));
   const stageWidth = Math.max(56, stacked ? contentWidth : contentWidth - actionWidth * 2 - columnGap * 2);
   const pickerHeight = compact ? 48 : 52;
-  const stageBudget = height - (stacked ? 474 : 86 + pickerHeight) - (storageError ? 48 : 0);
+  const stageBudget = height - (stacked ? 529 : 86 + pickerHeight) - (storageError ? 48 : 0);
   // Allow for the platform below the sprite before picking the fighter size.
   const figureHeight = Math.max(42, Math.min(440, stageBudget / 1.16, stageWidth / .72));
   const figureWidth = figureHeight * .72;
@@ -161,11 +163,11 @@ export default function Lobby() {
           </View>
 
           <View style={[s.actions, { width: stacked ? "100%" : actionWidth }]}>
-            <View accessible accessibilityLabel={`Next rival: ${heroName(rival)}. Win streak ${profile.streak}. Three in a row earns bonus diamonds.`} style={s.rival}>
+            <View accessible accessibilityLabel={`Next rival: ${heroName(rival)}, level ${rankFor(profile.wins).level}. Win streak ${profile.streak}. Three in a row earns bonus diamonds.`} style={s.rival}>
               <SkinSurface kind="panel-cream" />
               <Image source={battleAvatars[rival]} accessible={false} resizeMode="contain" fadeDuration={0} style={s.rivalFace} />
               <View style={s.copy}>
-                <Text style={s.arenaCaption}>NEXT RIVAL</Text>
+                <Text style={s.arenaCaption}>LEVEL {rankFor(profile.wins).level} RIVAL</Text>
                 <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.78} style={[s.label, width < 700 && s.labelSmall]}>{heroName(rival)}</Text>
                 <View style={s.streak}>
                   {[1, 2, 3].map((win) => <View key={win} style={[s.pip, profile.streak >= win && s.pipOn]} />)}
@@ -190,6 +192,7 @@ export default function Lobby() {
               </>}
             </Pressable>
             </BattlePulse>
+            <Button compact tone="blue" icon="fighters" disabled={!storageReady} label="Play against a friend on this phone" onPress={() => router.push("/versus")}>VS FRIEND</Button>
           </View>
         </View>
         <SaveStatus />

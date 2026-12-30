@@ -4,7 +4,7 @@ import { Pressable } from "@/components/game/tap-pressable";
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeIn, FadeOut, ReduceMotion, ZoomIn, useReducedMotion } from 'react-native-reanimated';
 import { router, useLocalSearchParams } from 'expo-router';
-import { arenas, type ArenaId } from '@/game/podium/catalog';
+import { arenas, friendFighters, type ArenaId } from '@/game/podium/catalog';
 import { colors } from '@/game/podium/design-system';
 import { cartoonArt } from '@/game/podium/cartoon-art';
 import { useProfile } from '@/game/podium/profile';
@@ -80,7 +80,8 @@ function ArenaCardList({ chosen, onChoose, height, cardWidth }: { chosen: ArenaI
   </View>;
 }
 export function ArenaSelectionScreen() {
-  const { selection } = useLocalSearchParams<{ selection?: string }>();
+  const { selection, ...friends } = useLocalSearchParams<{ selection?: string; p1?: string; p2?: string }>();
+  const fighters = friendFighters(friends);
   const { profile, update, storageReady } = useProfile();
   const [chosen, setChosen] = useState<ArenaId>(profile.arena);
   const [previewRowHeight, setPreviewRowHeight] = useState(0);
@@ -98,6 +99,7 @@ export function ArenaSelectionScreen() {
   const confirm = () => {
     update({ arena: chosen });
     if (selection) router.dismissTo('/');
+    else if (fighters) router.replace({ pathname: '/battle', params: { p1: fighters[0], p2: fighters[1] } });
     else router.replace('/battle');
   };
   return <View style={s.screen}>

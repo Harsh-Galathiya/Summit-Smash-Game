@@ -104,13 +104,15 @@ try {
     if (request === "./load-glb") return { loadGlbFromModule: async () => {
       reads++;
       const scene = new THREE.Group();
-      scene.add(new THREE.Mesh(new THREE.BoxGeometry(1, 2, 1), suit.clone()));
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 2, 1), suit.clone());
+      mesh.name = "Skin";
+      scene.add(mesh);
       return { scene, animations: [] };
     } };
     if (request === "./fighter-rig-3d") return { FighterRig3D: class {} };
     return load.call(this, request, ...rest);
   };
-  const { prepareFighters, fetchFighter, readyFighter, restFighters } = require("../src/components/game/fighter-wardrobe.ts");
+  const { fetchFighter, readyFighter, restFighters } = require("../src/components/game/fighter-wardrobe.ts");
   const { buildCharacter, dressFighter } = require("../src/components/game/fighter-model.ts");
   {
     const bone = new THREE.Bone(), skeleton = new THREE.Skeleton([bone]), scene = new THREE.Group();
@@ -148,12 +150,10 @@ try {
     assert.equal(scene.getObjectByName("Joined_Cloth").material.color.getHexString(), "b795dc", "Joined clothes still change colour");
     console.log("PASS model pieces are joined without losing colours, size, stick or blinking");
   }
-  const counts = [];
-  await prepareFighters("rival", (count) => counts.push(count));
-  assert.deepEqual(counts, [1, 2, 3, 4, 5, 6]);
+  for (const hero of ["rival", "chai", "scout", "santa", "rahul", "modi", "rival"]) await fetchFighter(hero);
   const rival = readyFighter("rival");
   assert.equal(await fetchFighter("rival"), rival);
-  assert.equal(reads, 7, "Four fighters and three weapons: each file is read once");
+  assert.equal(reads, 13, "Six fighters, the head of the rival and six weapons: each file is read once");
   for (const { id } of require("../src/game/podium/catalog.ts").heroes) assert.ok(readyFighter(id).prop.geometry.attributes.position.count > 20, `${id} has something to throw`);
   const cloth = () => rival.root.children[0].material;
   const original = cloth().map;

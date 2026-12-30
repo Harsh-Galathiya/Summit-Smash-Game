@@ -139,11 +139,14 @@ export function Screen({
   children,
   onBack,
   scrimColor,
+  overlay,
 }: {
   title: string;
   children: ReactNode;
   onBack: () => void;
   scrimColor?: string;
+  /** A popup that covers the whole screen. */
+  overlay?: ReactNode;
 }) {
   const { profile } = useProfile();
   const { width, height } = useWindowDimensions();
@@ -162,6 +165,7 @@ export function Screen({
           {children}
         </View>
       </SafeAreaView>
+      {overlay}
     </View>
   );
 }

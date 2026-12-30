@@ -1,11 +1,12 @@
 import { colors } from "@/game/podium/design-system";
 import { router } from "expo-router";
 import { useRef, useState } from "react";
-import { Modal, ScrollView, StyleSheet, View, type ImageRequireSource } from "react-native";
+import { ScrollView, StyleSheet, View, type ImageRequireSource } from "react-native";
 import { Pressable } from "@/components/game/tap-pressable";
 import { Image } from "@/components/game/game-image";
 import { GamePopup, PopupAction, PopupActionRow, PopupFeatureCard, PopupViewport, popupRowAction } from "@/components/game/game-popup";
 import { PopIn } from "@/components/game/pop-in";
+import { GameOverlay } from "@/components/game/game-overlay";
 import { PodiumText as Text } from "@/components/game/podium-text";
 import { Badge, Button, Screen } from "@/components/game/podium-ui";
 import type { ActionTone } from "@/components/game/kit-action-face";
@@ -58,7 +59,37 @@ export default function ShopScreen() {
   }
 
   return (
-    <Screen title="Shop" onBack={() => router.canGoBack() ? router.back() : router.replace("/")} scrimColor="#24162b99">
+    <Screen overlay={purchase ? (
+        <GameOverlay onClose={() => showPurchase(null)}>
+          <PopupViewport dimmed>
+            <GamePopup
+              title={purchase.title}
+              onClose={() => showPurchase(null)}
+              actions={
+                <PopupActionRow>
+                  <PopupAction tone="red" style={popupRowAction} onPress={() => showPurchase(null)}>Cancel</PopupAction>
+                  <PopupAction tone="green" style={popupRowAction} disabled={!storageReady} onPress={confirm}>{purchase.confirmLabel}</PopupAction>
+                </PopupActionRow>
+              }
+            >
+              <PopupFeatureCard style={s.purchasePreview}>
+                <View style={s.purchaseThumb}>
+                  <SkinSurface kind="panel-cream" />
+                  <Image source={purchase.artwork} accessible={false} resizeMode="contain" style={s.purchaseArt} />
+                </View>
+                <View style={s.purchaseCopy}>
+                  <Text style={s.purchaseDetail}>{purchase.detail}</Text>
+                  <View style={s.purchaseCost}>
+                    <Badge kind={purchase.currency} size={18} />
+                    <Text style={s.purchaseCostText}>{purchase.costLabel}</Text>
+                  </View>
+                  <Text style={s.purchaseAfter}>Balance after: {purchase.afterLabel}</Text>
+                </View>
+              </PopupFeatureCard>
+            </GamePopup>
+          </PopupViewport>
+        </GameOverlay>
+      ) : null} title="Shop" onBack={() => router.canGoBack() ? router.back() : router.replace("/")} scrimColor="#24162b99">
       <View style={s.toolbar}>
         <View accessibilityRole="tablist" style={s.categories}>
           {categories.map(tab => {
@@ -148,37 +179,6 @@ export default function ShopScreen() {
         {short ? null : <Button compact secondary icon="gift" onPress={() => router.push("/rewards")} style={s.bonus}>Daily gift</Button>}
       </ScrollView>
 
-      {purchase ? (
-        <Modal visible transparent animationType="fade" onRequestClose={() => showPurchase(null)} supportedOrientations={["landscape-left", "landscape-right", "portrait"]}>
-          <PopupViewport dimmed>
-            <GamePopup
-              title={purchase.title}
-              onClose={() => showPurchase(null)}
-              actions={
-                <PopupActionRow>
-                  <PopupAction tone="red" style={popupRowAction} onPress={() => showPurchase(null)}>Cancel</PopupAction>
-                  <PopupAction tone="green" style={popupRowAction} disabled={!storageReady} onPress={confirm}>{purchase.confirmLabel}</PopupAction>
-                </PopupActionRow>
-              }
-            >
-              <PopupFeatureCard style={s.purchasePreview}>
-                <View style={s.purchaseThumb}>
-                  <SkinSurface kind="panel-cream" />
-                  <Image source={purchase.artwork} accessible={false} resizeMode="contain" style={s.purchaseArt} />
-                </View>
-                <View style={s.purchaseCopy}>
-                  <Text style={s.purchaseDetail}>{purchase.detail}</Text>
-                  <View style={s.purchaseCost}>
-                    <Badge kind={purchase.currency} size={18} />
-                    <Text style={s.purchaseCostText}>{purchase.costLabel}</Text>
-                  </View>
-                  <Text style={s.purchaseAfter}>Balance after: {purchase.afterLabel}</Text>
-                </View>
-              </PopupFeatureCard>
-            </GamePopup>
-          </PopupViewport>
-        </Modal>
-      ) : null}
     </Screen>
   );
 }

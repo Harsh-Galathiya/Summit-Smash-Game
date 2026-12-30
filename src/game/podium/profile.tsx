@@ -118,6 +118,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
         battles: p.battles + 1,
         wins: p.wins + Number(won),
         streak: reward.streak,
+        losses: won ? 0 : p.losses + 1,
         coins: p.coins + reward.coins + bonusCoins,
         gems: p.gems + reward.gems,
       };

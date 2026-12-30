@@ -9,8 +9,10 @@ import { PodiumText as Text } from "./podium-text";
 import { BattlePlate } from "./battle-plate";
 import { SkinSurface } from "./skin-surface";
 
-export const BattleHealth = memo(function BattleHealth({ hero, hp, active, compact, computer = false }: {
+export const BattleHealth = memo(function BattleHealth({ hero, hp, active, compact, computer = false, friend = false }: {
   hero: HeroId; hp: number; active: boolean; compact: boolean; computer?: boolean;
+  /** Two people play, so both sides are called by number. */
+  friend?: boolean;
 }) {
   const fill = useSharedValue(hp / 100);
   useEffect(() => { fill.set(hp === 100 ? 1 : withTiming(hp / 100, { duration: 210 })); }, [fill, hp]);
@@ -24,12 +26,12 @@ export const BattleHealth = memo(function BattleHealth({ hero, hp, active, compa
       </View>
       <View style={s.info}>
         <View style={[s.titleRow, computer && s.cpuTitle]}>
-          <Text numberOfLines={1} maxFontSizeMultiplier={1.25} style={[s.label, active && s.activeLabel]}>{computer ? "CPU" : "YOU"}</Text>
+          <Text numberOfLines={1} maxFontSizeMultiplier={1.25} style={[s.label, active && s.activeLabel]}>{friend ? computer ? "PLAYER 2" : "PLAYER 1" : computer ? "CPU" : "YOU"}</Text>
           <Text numberOfLines={1} maxFontSizeMultiplier={1.25} style={[s.hp, computer && s.cpuHp]}>{hp} HP</Text>
         </View>
         <View
           accessibilityRole="progressbar"
-          accessibilityLabel={computer ? "Computer health" : "Your health"}
+          accessibilityLabel={friend ? `Player ${computer ? 2 : 1} health` : computer ? "Computer health" : "Your health"}
           accessibilityValue={{ min: 0, max: 100, now: hp }}
           style={[s.track, compact && s.compactTrack]}
         >

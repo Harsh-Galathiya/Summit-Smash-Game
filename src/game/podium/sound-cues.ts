@@ -25,6 +25,7 @@ const pullSteps = 5;
 /** Watches a match and says what should be heard since the last look. Pure, so it can be tested. */
 export function watchSounds(battle: Battle) {
   let phase = battle.phase, clock = Infinity, impact = battle.impactVersion, speech = battle.speech?.version ?? 0;
+  let frozen = battle.frozen.some(Boolean), burnt = battle.burnVersion, ready = battle.powerReady(0);
   let bounces = 0, pull = 0, ending = 0;
   return (): Heard => {
     const cues: Cue[] = [];
@@ -44,34 +45,45 @@ export function watchSounds(battle: Battle) {
     if (step > pull) cues.push({ sound: "stretch", rate: 0.8 + step * 0.12, volume: 0.5 });
     pull = step;
     if (battle.phase !== phase) {
+      if (battle.phase === "windup" && battle.shotSpecial === "power") cues.push({ sound: "power" });
       if (battle.phase === "flight") {
         const special = battle.activeSpecial();
-        cues.push({ sound: "whoosh", rate: battle.turn === 1 && battle.hp[1] <= 48 ? 0.85 : special === "giant" ? 0.7 : 1 });
+        cues.push({ sound: "whoosh", rate: !battle.playerThrows && battle.hp[1] <= 48 ? 0.85 : special === "giant" ? 0.7 : 1 });
       }
       phase = battle.phase;
     }
+    // A full power rings once, for the people at the screen.
+    const full = battle.powerReady(0) || (battle.versus && battle.powerReady(1));
+    if (full && !ready) cues.push({ sound: "star", rate: 1.15 });
+    ready = full;
+    const ice = battle.frozen.some(Boolean);
+    if (ice && !frozen) cues.push({ sound: "freeze" });
+    frozen = ice;
+    if (battle.burnVersion !== burnt) { burnt = battle.burnVersion; cues.push({ sound: "sizzle" }); }
     if (battle.bounces > bounces) cues.push({ sound: "bounce", rate: 1 + battle.bounces * 0.12 });
     bounces = battle.bounces;
     if (battle.impactVersion !== impact) {
       impact = battle.impactVersion;
       if (battle.lastHitAge < battle.lastMissAge) {
         const thrower = battle.heroes[battle.turn];
+        if (battle.shotSpecial === "power" && thrower === "rival") cues.push({ sound: "coin" });
+        if (battle.shotSpecial === "power" && thrower === "rahul") cues.push({ sound: "sizzle" });
         const soft = thrower === "santa" || thrower === "modi";
         cues.push({ sound: battle.lastHitZone === "head" ? "bonk" : battle.lastHitZone === "legs" ? "splat" : soft ? "boing" : "hit" });
         if (battle.lastHitZone === "head" || battle.dizzy[1 - battle.turn]) cues.push({ sound: "tweet", volume: 0.35 });
-        if (battle.turn === 0 && battle.combo >= 2) cues.push({ sound: "combo", rate: Math.min(1.4, 1 + (battle.combo - 2) * 0.12), volume: 0.6 });
+        if (battle.playerThrows && battle.combo >= 2) cues.push({ sound: "combo", rate: Math.min(1.4, 1 + (battle.combo - 2) * 0.12), volume: 0.6 });
       } else {
         cues.push({ sound: "thud", volume: 0.8 });
         if (battle.startled >= 0) {
           if (battle.arena === "great-wall") line = "panda-bamboo";
           else cues.push({ sound: animalSound[battle.arena] });
         }
-        else if (battle.turn === 0) cues.push({ sound: "miss", volume: 0.55 });
+        else if (battle.playerThrows) cues.push({ sound: "miss", volume: 0.55 });
       }
     }
     if (battle.winner !== null) {
       if (ending === 0 && battle.lastHitAge >= thudAt) { ending = 1; cues.push({ sound: "land" }); }
-      if (ending === 1 && battle.lastHitAge >= resultAt) { ending = 2; cues.push({ sound: battle.winner === 0 ? "win" : "lose" }); }
+      if (ending === 1 && battle.lastHitAge >= resultAt) { ending = 2; cues.push({ sound: battle.winner === 0 || battle.versus ? "win" : "lose" }); }
     }
     return { cues, line };
   };

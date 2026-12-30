@@ -36,8 +36,9 @@ function backHair(): Part {
 /**
  * Chai Rival's head as a cartoon, in the style of the fighters built in code: big blue eyes,
  * chunky brows, a proud grin and a golden wave of hair. It hangs on the head bone of the supplied model.
+ * The game loads the finished shapes from rival_head.glb; run scripts/bake-fighters.cjs after a change here.
  */
-export function addRivalHead(head: THREE.Object3D) {
+export function buildRivalHead(head: THREE.Object3D) {
   const face = new FaceShape([
     { at: [0, 0.205, 0], size: [0.186, 0.2, 0.186] }, { at: [0, 0.085, 0.036], size: [0.156, 0.1, 0.13] },
     { at: [-0.085, 0.118, 0.07], size: [0.092, 0.084, 0.09] }, { at: [0.085, 0.118, 0.07], size: [0.092, 0.084, 0.09] },

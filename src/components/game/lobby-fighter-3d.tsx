@@ -1,5 +1,5 @@
 /* eslint-disable react/no-unknown-property */
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { Component, useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { View } from "react-native";
 import * as THREE from "three";
@@ -8,7 +8,7 @@ import { enterTime, followMotion, motionTarget, restMotion, strollGap, strollTim
 import { mouthAt } from "@/game/podium/voice-mouths";
 import type { VoiceName } from "@/game/podium/voice-files";
 import type { Look } from "@/game/podium/profile-data";
-import { dressFighter, propPlace, propSize, type LoadedCharacter } from "./fighter-model";
+import { dressFighter, propPlace, propSize, skipWhenHidden, type LoadedCharacter } from "./fighter-model";
 import { PropMesh, carried } from "./hero-prop";
 import { GameCanvas, canvasShrink } from "./game-canvas";
 import { fetchFighter, readyFighter, restFighters } from "./fighter-wardrobe";
@@ -51,6 +51,7 @@ function Fighter({ hero, character, active, outfit, launched, height, floor, con
   const palm = useMemo(() => new THREE.Vector3(), []);
   const prop = useRef<THREE.Group>(null);
 
+  useEffect(() => { if (place.current) skipWhenHidden(place.current); }, []);
   useEffect(() => {
     const holder = inner.current;
     holder?.add(character.root);
@@ -114,7 +115,7 @@ function Fighter({ hero, character, active, outfit, launched, height, floor, con
     const leaning = m.offWeight < 0.3 && m.throwWeight < 0.3;
     character.face.show(m);
     character.rig.animate(dt);
-    space.current.updateWorldMatrix(true, true);
+    space.current.updateWorldMatrix(true, false);
     character.rig.pose(m, { space: space.current, body: body.current, px: scale, facing: 1, throwSide: "R", grip, holding: hero === "rival" && m.carry > 0.5, leaning: leaning && !!character.staticStick });
     if (prop.current) {
       // The object is in the menus too.
@@ -171,6 +172,8 @@ function Cast({ hero, onFail, ...rest }: {
 }) {
   "use no memo";
   const [cast, setCast] = useState<HeroId[]>(() => (readyFighter(hero) ? [hero] : []));
+  const three = useThree((state) => state.get);
+  const prepared = useRef(new Set<HeroId>([hero]));
   const wanted = useRef({ hero, onFail });
   useEffect(() => { wanted.current = { hero, onFail }; }, [hero, onFail]);
   useEffect(() => {
@@ -179,19 +182,31 @@ function Cast({ hero, onFail, ...rest }: {
     fetchFighter(hero).then(() => join(hero), () => { if (active) wanted.current.onFail(); });
     return () => { active = false; };
   }, [hero]);
+  const { launched } = rest;
+  useEffect(() => restFighters, []);
   useEffect(() => {
+    if (!launched) return;
     let active = true;
     // The others follow one by one, so no single frame has to do all the work.
     void (async () => {
       for (const { id } of heroes) {
         await fetchFighter(id).catch(() => {});
-        await new Promise((next) => setTimeout(next, 120));
         if (!active) return;
-        if (readyFighter(id)) setCast((now) => (now.includes(id) ? now : [...now, id]));
+        const fighter = readyFighter(id);
+        if (fighter && !prepared.current.has(id)) {
+          prepared.current.add(id);
+          // The graphics chip prepares its programs on the side. Drawing right away would wait for them and freeze the screen.
+          const { gl, camera, scene } = three();
+          gl.compile(fighter.root, camera, scene);
+          gl.compile(new THREE.Mesh(fighter.prop.geometry, fighter.prop.material), camera, scene);
+        }
+        await new Promise((next) => setTimeout(next, 700));
+        if (!active) return;
+        if (fighter) setCast((now) => (now.includes(id) ? now : [...now, id]));
       }
     })();
-    return () => { active = false; restFighters(); };
-  }, []);
+    return () => { active = false; };
+  }, [launched, three]);
   return <>
     <hemisphereLight args={["#ffffff", "#b79ad0", 2]} />
     <directionalLight position={[120, 260, 300]} intensity={1.5} color="#fff3d8" />

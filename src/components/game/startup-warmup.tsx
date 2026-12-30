@@ -1,66 +1,53 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Image } from "@/components/game/game-image";
 import { StyleSheet, View, type ImageRequireSource } from "react-native";
-import {
-  battleAvatars,
-  battleBackdrops,
-  battleCup,
-  battleFighters,
-  battlePauseCrest,
-} from "@/game/podium/battle-art";
+import { battleAvatars } from "@/game/podium/battle-art";
 import { cartoonArt, cartoonSlices } from "@/game/podium/cartoon-art";
 import { arenas } from "@/game/podium/catalog";
-import { allLobbyOutfits, lobbyFighterArt } from "@/game/podium/lobby-outfits";
 import { mobileBadges, mobileIcons } from "@/game/podium/mobile-art";
-import { lookOf, type Profile } from "@/game/podium/profile-data";
+import type { Profile } from "@/game/podium/profile-data";
 
 const batchSize = 10;
 const batchTimeoutMs = 3000;
 
-function allAppImages(profile?: Profile): ImageRequireSource[] {
-  const priority = profile
-    ? [
-        arenas.find((arena) => arena.id === profile.arena)?.image ?? arenas[0].image,
-        lobbyFighterArt(profile.hero, lookOf(profile.hero, profile)),
-        battleAvatars[profile.hero],
-      ]
-    : [];
-
-  return [
-    ...new Set<ImageRequireSource>([
-      ...priority,
-      ...Object.values(mobileIcons),
-      ...Object.values(mobileBadges),
-      ...Object.values(battleBackdrops),
-      ...Object.values(battleFighters),
-      ...Object.values(battleAvatars),
-      battleCup,
-      battlePauseCrest,
-      ...allLobbyOutfits,
-      ...Object.values(cartoonArt),
-      ...Object.values(cartoonSlices).flat(),
-    ]),
-  ];
+/** What the home screen shows. The loading screen waits for these. */
+function homeImages(profile?: Profile): ImageRequireSource[] {
+  return [...new Set<ImageRequireSource>([
+    arenas.find((arena) => arena.id === profile?.arena)?.image ?? arenas[0].image,
+    battleAvatars[profile?.hero ?? "chai"],
+    ...Object.values(mobileBadges),
+    ...[mobileIcons.fighters, mobileIcons.battle, mobileIcons.help, mobileIcons.settings, mobileIcons.gift, mobileIcons.chevron],
+    cartoonArt["icon-shop"], cartoonArt["icon-check"], cartoonArt.platform,
+    ...(["panel-cream", "panel-purple", "tile-gold", "wallet", "utility", "button-gold", "progress-track", "progress-fill"] as const).flatMap((kind) => cartoonSlices[kind]),
+  ])];
 }
 
-export const totalAppImageCount = allAppImages().length;
+/**
+ * The small pieces of the other screens, loaded while the player looks around. The large backgrounds and
+ * fighter pictures are left out: they load when they are shown, and all of them at once would fill the memory.
+ */
+const laterImages = () => [...Object.values(battleAvatars), ...Object.values(cartoonArt), ...Object.values(cartoonSlices).flat()];
+
+export const homeImageCount = homeImages().length;
 
 export function StartupWarmup({
   profile,
+  launched,
   onProgress,
 }: {
   profile: Profile;
+  launched: boolean;
   onProgress?: (loaded: number, total: number) => void;
 }) {
-  const [sources] = useState(() => allAppImages(profile));
+  const [sources] = useState(() => [...new Set([...homeImages(profile), ...laterImages()])]);
   const [cursor, setCursor] = useState(0);
   const [batchLoaded, setBatchLoaded] = useState(0);
   const total = sources.length;
-  const loaded = Math.min(total, cursor + batchLoaded);
+  const loaded = Math.min(homeImageCount, cursor + batchLoaded);
 
   useEffect(() => {
-    onProgress?.(loaded, total);
-  }, [loaded, total, onProgress]);
+    onProgress?.(loaded, homeImageCount);
+  }, [loaded, onProgress]);
 
   // Keep web routes lazy. Eagerly compiling all eight screens at startup opens
   // hundreds of image variants concurrently and can exhaust Windows file handles.
@@ -71,7 +58,7 @@ export function StartupWarmup({
     setCursor((current) => (current < total ? current + batchSize : current));
   }, [total]);
 
-  if (cursor >= total) return null;
+  if (cursor >= total || (!launched && cursor >= homeImageCount)) return null;
   return (
     <ImageBatch
       key={cursor}

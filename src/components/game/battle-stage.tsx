@@ -39,7 +39,7 @@ const emptyPull: PullVisual = { x: 0, y: 0, dx: 0, dy: 0, rawDx: 0, rawDy: 0, va
 
 /** Copies one fighter into the drawn scene. The same objects are reused, so a match makes no garbage to clean up. */
 function showBody(out: Character3DSnapshot, battle: Battle, side: 0 | 1) {
-  const body = battle.bodies[side], mine = side === 0, pulling = mine && battle.turn === 0;
+  const body = battle.bodies[side], aim = battle.aimOf(side), pulling = side === battle.turn && battle.playerThrows;
   const grip = battle.origin(side);
   out.x = body.x;
   out.y = battle.feet(side);
@@ -48,8 +48,8 @@ function showBody(out: Character3DSnapshot, battle: Battle, side: 0 | 1) {
   out.pullActive = pulling && battle.aimPull.active;
   out.pullValid = pulling && battle.aimPull.valid;
   out.pullStrength = pulling ? battle.aimPull.strength : 0;
-  out.aimAngle = mine ? battle.angle : battle.enemyAimAngle;
-  out.aimPower = mine ? battle.power : battle.enemyAimPower;
+  out.aimAngle = aim.angle;
+  out.aimPower = aim.power;
   out.holdingCup = battle.holdingCup(side);
   out.vx = body.vx;
   out.hp = battle.hp[side];
@@ -104,6 +104,8 @@ export const BattleStage = memo(function BattleStage({
   const [player, opponent] = battle.heroes;
   const pull = useSharedValue<PullVisual>(emptyPull);
   const aiming = useSharedValue(false);
+  /** 1 when the thrower stands on the left and pulls to the left, -1 for a friend on the right. */
+  const facing = useSharedValue(1);
   const lastAimUpdate = useSharedValue(0);
   const lastGuideKeyRef = useRef("");
   const comic = useRef<BattleComicsHandle>(null);
@@ -121,7 +123,7 @@ export const BattleStage = memo(function BattleStage({
   const beginAim = useCallback(
     (x: number, y: number) => {
       if (!battle.canAim()) return;
-      sling.begin(x, y, size.height);
+      sling.begin(battle.turn ? -x : x, y, size.height);
       battle.setAimPull(true, false, 0);
       lastReadoutKeyRef.current = `1/0/${battle.angle}/${battle.power}`;
       setDragReadout({ active: true, valid: false, angle: battle.angle, power: battle.power });
@@ -129,7 +131,9 @@ export const BattleStage = memo(function BattleStage({
     [battle, sling, size.height],
   );
   const moveAim = useCallback(
-    (x: number, y: number) => {
+    (screenX: number, y: number) => {
+      // The sling knows only one direction, so a friend on the right pulls in a mirror.
+      const x = battle.turn ? -screenX : screenX;
       if (!sling.start) {
         if (!battle.canAim()) return;
         sling.begin(x, y, size.height);
@@ -141,11 +145,12 @@ export const BattleStage = memo(function BattleStage({
       battle.setAimPull(true, !!aim.valid, strength);
       // Sync 3D arm pose & aim arc immediately with zero React re-render delay!
       const s3d = scene3DRef.current;
-      s3d.bodies[0].aimAngle = battle.angle;
-      s3d.bodies[0].aimPower = battle.power;
-      s3d.bodies[0].pullActive = true;
-      s3d.bodies[0].pullValid = !!aim.valid;
-      s3d.bodies[0].pullStrength = strength;
+      const body = s3d.bodies[battle.turn];
+      body.aimAngle = battle.angle;
+      body.aimPower = battle.power;
+      body.pullActive = true;
+      body.pullValid = !!aim.valid;
+      body.pullStrength = strength;
       s3d.guide = aim.valid && battle.canAim() ? battle.guide() : [];
       const rKey = `1/${aim.valid ? 1 : 0}/${aim.valid ? aim.angle : battle.angle}/${aim.valid ? aim.power : battle.power}`;
       if (rKey !== lastReadoutKeyRef.current) {
@@ -171,7 +176,7 @@ export const BattleStage = memo(function BattleStage({
         sling.cancel();
         return;
       }
-      const aim = sling.release(x, y);
+      const aim = sling.release(battle.turn ? -x : x, y);
       if (aim.valid) {
         battle.fire(aim.angle, aim.power);
       }
@@ -199,7 +204,7 @@ export const BattleStage = memo(function BattleStage({
       if (!start.active || !aiming.value) return;
       const len = Math.hypot(translationX, translationY);
       const scale = Math.min(1, radius / Math.max(1, len));
-      const pullDx = -translationX;
+      const pullDx = -translationX * facing.value;
       const pullDy = translationY;
       const valid = pullDx >= 8 && len >= 18;
       const angle = Math.round(Math.max(18, Math.min(78, (Math.atan2(pullDy, pullDx) * 180) / Math.PI)));
@@ -269,6 +274,7 @@ export const BattleStage = memo(function BattleStage({
       const camera = battle.step(dt, aspect);
       const nextCanAim = battle.canAim();
       if (nextCanAim !== canAim) {
+        facing.set(battle.turn ? -1 : 1);
         aiming.set(nextCanAim);
         if (!nextCanAim) {
           sling.cancel();
@@ -322,6 +328,11 @@ export const BattleStage = memo(function BattleStage({
       s3d.bounceAge = battle.bounceAge;
       s3d.dizzy[0] = battle.dizzy[0];
       s3d.dizzy[1] = battle.dizzy[1];
+      for (const side of [0, 1]) {
+        s3d.burn[side] = battle.burn[side];
+        s3d.frozen[side] = battle.frozen[side];
+        s3d.shield[side] = battle.shield[side];
+      }
       s3d.wind = battle.wind;
       s3d.startled = battle.startled;
       s3d.introLeft = battle.phase === "intro" ? battle.clock : -99;
@@ -383,7 +394,7 @@ export const BattleStage = memo(function BattleStage({
       sling.cancel();
       battle.setAimPull(false);
     };
-  }, [battle, running, ready, aspect, size.width, profile.shake, profile.vibration, sling, aiming, pull, onState]);
+  }, [battle, running, ready, aspect, size.width, profile.shake, profile.vibration, sling, aiming, facing, pull, onState]);
 
   const onScene3DLoaded = useCallback(() => {
     dispatchArtwork({ type: "loaded", bit: allBattleArtwork });
@@ -412,7 +423,7 @@ export const BattleStage = memo(function BattleStage({
           playerHero={player}
           opponentHero={opponent}
           arena={arena.id}
-          outfit={lookOf(profile.hero, profile)}
+          outfit={lookOf(player, profile)}
           fallbackSource={battleBackdrops[arena.id]}
           still={ready && (paused || !running)}
           onLoad={onScene3DLoaded}
@@ -420,7 +431,7 @@ export const BattleStage = memo(function BattleStage({
         />
         <View pointerEvents="none" style={StyleSheet.absoluteFill}>
           <BattleComics ref={comic} width={size.width} height={size.height} />
-          <NativePullIndicator pull={pull} readout={dragReadout} />
+          <NativePullIndicator pull={pull} readout={dragReadout} right={battle.turn === 1} />
         </View>
         {ready ? null : artwork.issue ? (
           <View style={s.loading}>
@@ -452,9 +463,11 @@ export const BattleStage = memo(function BattleStage({
 function NativePullIndicator({
   pull,
   readout,
+  right,
 }: {
   pull: SharedValue<PullVisual>;
   readout: { active: boolean; valid: boolean; angle: number; power: number };
+  right: boolean;
 }) {
   const isValid = useDerivedValue(() => pull.value.valid);
   const anchor = useAnimatedStyle(() => ({
@@ -494,7 +507,7 @@ function NativePullIndicator({
       <Animated.View style={[s.tip, tip]} />
       <Animated.View style={[s.dragBadge, badge]}>
         <Text style={readout.valid ? s.dragBadgeText : s.dragBadgeHint}>
-          {readout.valid ? `${readout.angle}°  ·  ${readout.power}%` : "← Pull back"}
+          {readout.valid ? `${readout.angle}°  ·  ${readout.power}%` : right ? "Pull back →" : "← Pull back"}
         </Text>
       </Animated.View>
     </>

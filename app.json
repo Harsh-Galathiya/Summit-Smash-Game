@@ -42,6 +42,7 @@
         }
       ],
       "./plugins/with-landscape-game.cjs",
+      "./plugins/with-release-keep-rules.cjs",
       "expo-asset",
       ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false, "enableBackgroundPlayback": false, "enableBackgroundRecording": false }]
     ],

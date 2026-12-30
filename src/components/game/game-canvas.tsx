@@ -1,5 +1,5 @@
 import { Canvas, useThree, type CanvasProps } from "@react-three/fiber";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { AppState, PixelRatio, Platform, StyleSheet, View } from "react-native";
 import * as THREE from "three";
 
@@ -9,10 +9,30 @@ import * as THREE from "three";
  */
 export const canvasShrink = Platform.OS === "web" ? 1 : Math.min(1, 2 / PixelRatio.get());
 
+/**
+ * Frees what a closing 3D view has sent to the graphics chip. Shapes, colours and fighters are kept for the next
+ * match, and each of them remembers every view that drew it until it is released: without this, each match would
+ * leave its whole view behind in memory.
+ */
+function releaseScene(scene: THREE.Object3D) {
+  scene.traverse((child) => {
+    if (!(child instanceof THREE.Mesh)) return;
+    child.geometry.dispose();
+    for (const material of (Array.isArray(child.material) ? child.material : [child.material]) as (THREE.Material & { map?: THREE.Texture | null })[]) {
+      material.map?.dispose();
+      material.dispose();
+    }
+    if (child instanceof THREE.SkinnedMesh) child.skeleton.dispose();
+  });
+}
+
 /** Draws at most 60 pictures a second, and none at all while the game stands still. */
 function Pace({ still }: { still: boolean }) {
   const advance = useThree((state) => state.advance);
   const size = useThree((state) => state.size);
+  const scene = useThree((state) => state.scene);
+  // This runs while everything is still in the scene.
+  useLayoutEffect(() => () => releaseScene(scene), [scene]);
   useEffect(() => {
     if (still) {
       const draw = () => advance(performance.now() / 1000);

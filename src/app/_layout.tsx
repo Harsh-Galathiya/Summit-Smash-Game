@@ -8,19 +8,18 @@ import { ProfileProvider, useProfile } from "@/game/podium/profile";
 import { useFonts } from "expo-font";
 import { SafeAreaProvider, initialWindowMetrics } from "react-native-safe-area-context";
 import { ImmersiveDisplay } from "@/components/game/immersive-display";
-import { prepareFighters } from "@/components/game/fighter-wardrobe";
+import { fetchFighter } from "@/components/game/fighter-wardrobe";
 import { Launched } from "@/components/game/launched";
 import { LaunchSplash } from "@/components/game/launch-splash";
-import { heroes } from "@/game/podium/catalog";
 import { SoundDirector } from "@/components/game/sound-director";
-import { StartupWarmup, totalAppImageCount } from "@/components/game/startup-warmup";
+import { StartupWarmup, homeImageCount } from "@/components/game/startup-warmup";
 
 const font = { Podium: require("../../assets/fonts/Baloo2.ttf") };
 const ink = "#302039";
 
 /** Building a 3D fighter takes about as long as this many pictures. */
 const fighterWeight = 25;
-/** The game opens without the remaining 3D fighters if they take longer than this. */
+/** The game opens with a picture of the fighter if the 3D one takes longer than this. */
 const fighterTimeoutMs = 9000;
 
 if (Platform.OS !== "web") {
@@ -48,18 +47,19 @@ function Startup() {
   const fontReady = fontLoaded || !!fontError;
   const pathname = usePathname();
   const [splashFinished, setSplashFinished] = useState(false);
-  const [assetProgress, setAssetProgress] = useState({ loaded: 0, total: totalAppImageCount });
-  const [fightersReady, setFightersReady] = useState(0);
+  const [assetProgress, setAssetProgress] = useState({ loaded: 0, total: homeImageCount });
+  const [fighterReady, setFighterReady] = useState(false);
   const first = useRef(profile.hero);
   useEffect(() => { first.current = profile.hero; }, [profile.hero]);
   useEffect(() => {
     if (!ready) return;
-    const count = (now: number) => setFightersReady((old) => Math.max(old, now));
-    const timeout = setTimeout(() => count(heroes.length), fighterTimeoutMs);
-    void prepareFighters(first.current, count).then(() => clearTimeout(timeout));
+    const done = () => { clearTimeout(timeout); setFighterReady(true); };
+    const timeout = setTimeout(done, fighterTimeoutMs);
+    // Only the chosen fighter: the home screen builds the others while the player looks around.
+    fetchFighter(first.current).then(done, done);
     return () => clearTimeout(timeout);
   }, [ready]);
-  const progress = (Math.min(assetProgress.loaded, assetProgress.total) + fightersReady * fighterWeight) / (assetProgress.total + heroes.length * fighterWeight);
+  const progress = (Math.min(assetProgress.loaded, assetProgress.total) + Number(fighterReady) * fighterWeight) / (assetProgress.total + fighterWeight);
   const onSplashComplete = useCallback(() => setSplashFinished(true), []);
   const onAssetProgress = useCallback((loaded: number, total: number) => {
     setAssetProgress((current) =>
@@ -79,9 +79,11 @@ function Startup() {
       <ImmersiveDisplay />
       <StatusBar style="light" hidden />
       {ready ? <SoundDirector active={splashFinished} /> : null}
-      {ready ? <StartupWarmup profile={profile} onProgress={onAssetProgress} /> : null}
+      {ready ? <StartupWarmup profile={profile} launched={splashFinished} onProgress={onAssetProgress} /> : null}
       {canMountRoutes ? (
         <View
+          // Android would drop this view when the loading screen ends, which moves the 3D view and starts it all over.
+          collapsable={false}
           style={[styles.root, showLaunch && styles.concealed]}
           pointerEvents={showLaunch ? "none" : "auto"}
           accessibilityElementsHidden={showLaunch}

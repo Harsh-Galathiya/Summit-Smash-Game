@@ -1,4 +1,6 @@
 export type SpecialId = "giant" | "bouncy" | "dizzy";
+/** What a throw can carry: a trick, or the power of the fighter's own weapon. */
+export type ThrowId = SpecialId | "power";
 
 /** Trick throws. Each one can be used once per match. */
 export const specials: { id: SpecialId; name: string; detail: string }[] = [

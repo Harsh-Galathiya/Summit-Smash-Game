@@ -13,6 +13,8 @@ export type BattleComicsHandle = {
 const bubbleWidth = 190;
 /** Room for the longest cry, "MY BAMBOO!". */
 const wordWidth = 300;
+/** A little longer than the word takes to pop up, stay and fade, in milliseconds. */
+const wordTime = 1200;
 /** The trick buttons stand at the left edge, so bubbles start beside them. */
 const leftEdge = 78;
 
@@ -21,7 +23,7 @@ export const BattleComics = forwardRef<BattleComicsHandle, { width: number; heig
   "use no memo";
   const [speech, setSpeech] = useState<{ text: string; side: number } | null>(null);
   const [word, setWord] = useState<{ text: string; damage: number; combo: number } | null>(null);
-  const seen = useRef({ speech: 0, talking: false, comic: 0 });
+  const seen = useRef({ speech: 0, talking: false, comic: 0, wordUntil: 0 });
   const bubble = useSharedValue({ x: 0, y: 0 });
   const bubbleShow = useSharedValue(0);
   const burst = useSharedValue({ x: 0, y: 0 });
@@ -43,17 +45,21 @@ export const BattleComics = forwardRef<BattleComicsHandle, { width: number; heig
         const fallen = battle.winner !== null && battle.winner !== line.side ? Math.max(0, Math.min(1, (battle.lastHitAge - 0.4) / 0.6)) : 0;
         const x = (battle.bodies[line.side].x - camera.x) * scale;
         const y = (battle.feet(line.side) - (372 - fallen * 180) - camera.y) * scale;
+        // The trick buttons of the second friend stand at the right edge.
+        const rightEdge = battle.versus ? leftEdge : 8;
         // Bubbles belong to a visible fighter, and stay clear of the health bars.
         const visible = x > -20 && x < width + 20;
-        bubble.value = visible ? { x: Math.max(leftEdge, Math.min(width - bubbleWidth - 8, x - bubbleWidth / 2)), y: Math.max(66, Math.min(height - 120, y - 44)) } : { x: -999, y: 0 };
+        bubble.value = visible ? { x: Math.max(leftEdge, Math.min(width - bubbleWidth - rightEdge, x - bubbleWidth / 2)), y: Math.max(66, Math.min(height - 120, y - 44)) } : { x: -999, y: 0 };
       }
       if (now.talking && !talking) bubbleShow.value = withTiming(0, { duration: 160 });
       now.talking = talking;
 
-      const hit = battle.comic;
-      if (hit) {
+      const hit = battle.comic, clock = performance.now();
+      // Once the word has faded there is nothing left to move.
+      if (hit && (hit.version !== now.comic || clock < now.wordUntil)) {
         if (hit.version !== now.comic) {
           now.comic = hit.version;
+          now.wordUntil = clock + wordTime;
           setWord({ text: hit.text, damage: hit.damage, combo: hit.combo });
           burstShow.value = 0;
           burstShow.value = withSequence(withTiming(1.2, { duration: 110 }), withTiming(1, { duration: 90 }), withDelay(650, withTiming(0, { duration: 180 })));

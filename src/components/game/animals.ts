@@ -174,7 +174,13 @@ export const animals: Record<ArenaId, Animal> = {
 };
 
 export type AnimalShapes = Record<"body" | "head" | "pair" | "tail", THREE.BufferGeometry>;
+let latest: { arena: ArenaId; shapes: AnimalShapes } | null = null;
+/** The animals of the last match are kept for a rematch. Disposing them only frees graphics memory. */
 export function animalShapes(arena: ArenaId): AnimalShapes {
+  if (latest?.arena !== arena) latest = { arena, shapes: joinAnimal(arena) };
+  return latest.shapes;
+}
+function joinAnimal(arena: ArenaId): AnimalShapes {
   const { body, head, pair, tail } = animals[arena];
   return { body: mergeParts(body), head: mergeParts(head.parts), pair: mergeParts(pair.parts), tail: mergeParts(tail.parts) };
 }

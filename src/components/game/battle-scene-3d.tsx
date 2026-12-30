@@ -8,17 +8,18 @@ import { introTime, introTurnaround } from "@/game/podium/battle";
 import { dropTime, followMotion, motionTarget, restMotion, towardCamera, type BattlePhase, type HitZone, type Motion } from "@/game/podium/fighter-motion";
 import type { Look } from "@/game/podium/profile-data";
 import type { Camera } from "@/game/podium/rules";
-import { giantScale, type SpecialId } from "@/game/podium/specials";
+import { giantScale, type ThrowId } from "@/game/podium/specials";
 import { spectatorSpots } from "@/game/podium/spectators";
 import { arenaThemes, buildArenaScenery, landmarkDepth, starShape } from "./arena-scenery";
 import { AnimalCrowd, softShadow } from "./animal-crowd";
-import { painted } from "./cartoon-material";
+import { painted, paintedBatch } from "./cartoon-material";
+import { PowerShow } from "./power-effects";
 import { fetchFighter } from "./fighter-wardrobe";
 import { PropMesh, carried } from "./hero-prop";
 import { balloonShape, birdShape, pocketShape } from "./funny-parts";
 import { buildPlayGround } from "./play-ground";
 import { BattleSceneFallback } from "./battle-scene-fallback";
-import { disposeObjectTree, dressFighter, propPlace, propSize, setVisible, type LoadedCharacter } from "./fighter-model";
+import { disposeObjectTree, dressFighter, propPlace, propSize, setVisible, skipWhenHidden, type LoadedCharacter } from "./fighter-model";
 import { GameCanvas } from "./game-canvas";
 import { loadGlbFromModule } from "./load-glb";
 
@@ -114,9 +115,13 @@ export type BattleScene3DState = {
   voice: number;
   speaking: boolean;
   /** Trick used by the throw being aimed or flying. */
-  special: SpecialId | null;
+  special: ThrowId | null;
   bounceAge: number;
   dizzy: [boolean, boolean];
+  /** Left by weapon powers: turns to burn, frozen in ice, guarded by flowers. */
+  burn: [number, number];
+  frozen: [boolean, boolean];
+  shield: [boolean, boolean];
   wind: number;
   /** Animal the current miss landed next to, or -1. */
   startled: number;
@@ -156,6 +161,9 @@ export const createInitialBattleScene3DState = (
   special: null,
   bounceAge: 99,
   dizzy: [false, false],
+  burn: [0, 0],
+  frozen: [false, false],
+  shield: [false, false],
   wind: 0,
   startled: -1,
   introLeft: introTime,
@@ -204,6 +212,26 @@ function showInstances(mesh: THREE.InstancedMesh | null, count: number) {
   mesh.visible = count > 0;
   if (count) mesh.instanceMatrix.needsUpdate = true;
 }
+/**
+ * Shows everything that is hidden or out of the picture for one frame, behind the loading screen. The graphics
+ * chip then has every shader and shape ready, so the first hit or weapon power does not make a phone stop.
+ */
+function showAll(scene: THREE.Object3D) {
+  const undo: (() => void)[] = [];
+  scene.traverse((object) => {
+    const { visible, frustumCulled } = object;
+    object.visible = true;
+    object.frustumCulled = false;
+    const batch = object instanceof THREE.InstancedMesh ? object : null, count = batch?.count ?? 0;
+    if (batch) batch.count = Math.max(1, count);
+    undo.push(() => {
+      object.visible = visible;
+      object.frustumCulled = frustumCulled;
+      if (batch) batch.count = count;
+    });
+  });
+  return () => undo.forEach((step) => step());
+}
 /** Evenly spread but irregular fraction for particle i. */
 const scatter = (i: number, step: number) => (i * step) % 1;
 const wrap = (v: number, size: number) => ((v % size) + size) % size;
@@ -228,7 +256,10 @@ function BattleSceneContent({
   onFail: (message: string) => void;
 }) {
   "use no memo";
-  const { camera } = useThree();
+  const { camera, scene } = useThree();
+  /** "wait" until the fighters stand in the scene, then one frame that shows everything. */
+  const warm = useRef<"wait" | "shown" | "done">("wait");
+  const hideAgain = useRef<(() => void) | null>(null);
   const [chars, setChars] = useState<[LoadedCharacter | null, LoadedCharacter | null]>([null, null]);
 
   const activeClipsRef = useRef<[string, string]>(["", ""]);
@@ -291,6 +322,8 @@ function BattleSceneContent({
   // Three on the hill and one on balloons.
   const crowd = useMemo(() => new AnimalCrowd(arena, spectatorSpots.length + 1), [arena]);
   useEffect(() => () => crowd.dispose(), [crowd]);
+  const powerShow = useMemo(() => new PowerShow([playerHero, opponentHero]), [playerHero, opponentHero]);
+  useEffect(() => () => powerShow.dispose(), [powerShow]);
   const animalScales = useRef(spectatorSpots.map(([, size]) => new THREE.Vector3(size, size, size)));
   const animalTurns = useRef(spectatorSpots.map(() => new THREE.Euler()));
 
@@ -332,8 +365,8 @@ function BattleSceneContent({
         activeClipsRef.current = [player.activeClip, opponent.activeClip];
 
         setLandmark(loadedLandmark);
+        warm.current = "wait";
         setChars(fighters);
-        callbacksRef.current.onReady();
       })
       .catch((error: unknown) => {
         if (!active) return;
@@ -354,6 +387,14 @@ function BattleSceneContent({
   }, [playerHero, opponentHero, arena, outfit]);
 
   useFrame((_, delta) => {
+    if (hideAgain.current) {
+      hideAgain.current();
+      hideAgain.current = null;
+    }
+    if (warm.current === "shown") {
+      warm.current = "done";
+      callbacksRef.current.onReady();
+    }
     const dt = Math.min(0.05, delta);
     elapsedRef.current += dt;
     const t = elapsedRef.current;
@@ -529,7 +570,7 @@ function BattleSceneContent({
         isTurn,
         won: live.winner === side,
         lost,
-        pull: side === 0 ? (body.pullActive && body.pullValid ? body.pullStrength : 0) : live.phase === "enemy" ? 0.75 : 0,
+        pull: body.pullActive && body.pullValid ? body.pullStrength : side === 1 && live.phase === "enemy" ? 0.75 : 0,
         aimAngle: body.aimAngle,
         windup: live.windupProgress,
         flightAge: live.flightAge,
@@ -547,7 +588,8 @@ function BattleSceneContent({
         voice: live.voiceSide === side ? live.voice : 0,
       });
       const motion = motionRefs.current[side];
-      followMotion(motion, target, rate, dt);
+      // Ice holds the funny pose of the hit.
+      if (!live.frozen[side] || live.lastHitAge < 0.18) followMotion(motion, target, rate, dt);
 
       const s = CHARACTER_WORLD_HEIGHT / char.height;
       const tall = 1 + motion.squash, wide = 1 - motion.squash * 0.7;
@@ -578,8 +620,12 @@ function BattleSceneContent({
       // Stumble backward on the feet while the knockback slides the body.
       stumble(char.actions.Walk, motion.walk);
 
-      char.rig.animate(dt);
-      char.face.show(motion);
+      // Nobody sees the bones of a fighter outside the picture. The thrower's hand is always followed.
+      const seen = group.visible || isTurn;
+      if (seen) {
+        char.rig.animate(dt);
+        char.face.show(motion);
+      }
       group.updateWorldMatrix(true, false);
       gripPoint.set(body.gripX, -body.gripY, 12);
       gameLayer.localToWorld(gripPoint);
@@ -591,7 +637,7 @@ function BattleSceneContent({
       const leftArm = throwSide === "L" ? motion.throwWeight : motion.offWeight;
       const inView = carried(motion.carry), carrying = inView > 0 && !body.holdingCup && !flying && !showsImpact && live.winner === null;
       const leaning = throwSide === "R" && leftArm < 0.3 && motion.fall < 0.05;
-      char.rig.pose(motion, {
+      if (seen) char.rig.pose(motion, {
         space: gameLayer,
         body: group,
         px: gameLayer.getWorldScale(palm).x,
@@ -685,6 +731,7 @@ function BattleSceneContent({
       }
     }
 
+    powerShow.update(live, propRefs.current, t, dt);
     showInstances(shadows, shadowCount);
 
     // The previous throw stays as a faint path while the player lines up the next one.
@@ -744,6 +791,11 @@ function BattleSceneContent({
       }
       showInstances(sparks, count);
     } else showInstances(sparks, 0);
+
+    if (warm.current === "wait" && chars[0] && chars[1]) {
+      warm.current = "shown";
+      hideAgain.current = showAll(scene);
+    }
   });
 
   return (
@@ -768,13 +820,14 @@ function BattleSceneContent({
             <meshBasicMaterial vertexColors side={THREE.DoubleSide} />
           </mesh>
           <primitive object={crowd.group} dispose={null} />
+          <primitive object={powerShow.group} dispose={null} />
           <instancedMesh ref={shadowRef} args={[geos.shadowGeo, undefined, SHADOW_COUNT]} frustumCulled={false}>
             <meshBasicMaterial vertexColors transparent depthWrite={false} />
           </instancedMesh>
 
           {/* The fighters themselves are placed here when they are ready. */}
           {([0, 1] as const).map((side) => (
-            <group key={side} ref={(node) => { fighterRefs.current[side] = node; }}>
+            <group key={side} ref={(node) => { fighterRefs.current[side] = node; if (node) skipWhenHidden(node); }}>
               <group ref={(node) => { modelOffsetsRef.current[side] = node; }} />
             </group>
           ))}
@@ -782,13 +835,13 @@ function BattleSceneContent({
           <group ref={flyerRef} visible={false}>
             <mesh geometry={geos.balloonGeo} material={painted} position={[0, 52, 0]} />
           </group>
-          <instancedMesh ref={birdRef} args={[geos.birdGeo, painted, BIRD_COUNT]} frustumCulled={false} />
+          <instancedMesh ref={birdRef} args={[geos.birdGeo, paintedBatch, BIRD_COUNT]} frustumCulled={false} />
           <instancedMesh ref={puffRef} args={[undefined, undefined, PUFF_COUNT]} frustumCulled={false}>
             <sphereGeometry args={[30, 9, 7]} />
             <meshBasicMaterial color="#fff1d6" transparent opacity={0.72} depthWrite={false} />
           </instancedMesh>
           {([0, 1] as const).map((side) => (
-            <instancedMesh key={`pocket-${side}`} ref={(node) => { pocketRefs.current[side] = node; }} args={[side ? geos.pocketGeoB : geos.pocketGeoA, painted, POCKET_COUNT]} frustumCulled={false} />
+            <instancedMesh key={`pocket-${side}`} ref={(node) => { pocketRefs.current[side] = node; }} args={[side ? geos.pocketGeoB : geos.pocketGeoA, paintedBatch, POCKET_COUNT]} frustumCulled={false} />
           ))}
 
           {/* One object per fighter: in the hand, in flight, then resting where it landed. */}

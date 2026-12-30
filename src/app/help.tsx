@@ -9,6 +9,8 @@ import { SkinSurface } from "@/components/game/skin-surface";
 import { SpecialIcon } from "@/components/game/special-picker";
 import { useGameLayout } from "@/components/game/use-game-layout";
 import { mobileIcons } from "@/game/podium/mobile-art";
+import { powerArt } from "@/game/podium/power-art";
+import { powerHits } from "@/game/podium/powers";
 import { specials } from "@/game/podium/specials";
 
 const steps = [
@@ -16,6 +18,11 @@ const steps = [
   ["aim", "Aim high", "Guide the dotted arc over the hill. Pull forward to cancel."],
   ["release", "Let go!", "Heads hurt most. Hit again and again for a combo."],
 ] as const;
+
+const tricks = [
+  { id: "power" as const, name: "Weapon power", detail: `Every fighter has one. ${powerHits} hits fill it!` },
+  ...specials.map(({ detail, ...special }) => ({ ...special, detail: detail.split(": ")[1].replace(/^./, (letter) => letter.toUpperCase()) })),
+];
 
 export default function HelpScreen() {
   const { tight, height } = useGameLayout();
@@ -37,13 +44,13 @@ export default function HelpScreen() {
         ))}
       </ScrollView>
       <View style={{ flexDirection: "row", gap: short ? 8 : 12 }}>
-        {specials.map(({ id, name, detail }, i) => (
-          <PopIn key={id} order={steps.length + i} style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 9, paddingHorizontal: 12, paddingVertical: short ? 6 : 10 }}>
+        {tricks.map(({ id, name, detail }, i) => (
+          <PopIn key={id} order={steps.length + i} style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: short ? 5 : 9, paddingHorizontal: short ? 8 : 12, paddingVertical: short ? 6 : 10 }}>
             <SkinSurface kind="panel-purple" />
-            <View><SpecialIcon id={id} size={short ? 28 : 36} /></View>
+            <View>{id === "power" ? <Image source={powerArt.santa} accessible={false} resizeMode="contain" style={{ width: short ? 28 : 36, height: short ? 28 : 36 }} /> : <SpecialIcon id={id} size={short ? 28 : 36} />}</View>
             <View style={{ flex: 1 }}>
               <Text style={{ color: colors.gold, fontSize: short ? 13 : 16, lineHeight: short ? 16 : 20, fontWeight: "900" }}>{name}</Text>
-              <Text style={{ color: colors.cream, fontSize: short ? 11 : 14, lineHeight: short ? 13.5 : 18, fontWeight: "700" }}>{detail.split(": ")[1].replace(/^./, (letter) => letter.toUpperCase())}</Text>
+              <Text style={{ color: colors.cream, fontSize: short ? 11 : 14, lineHeight: short ? 13.5 : 18, fontWeight: "700" }}>{detail}</Text>
             </View>
           </PopIn>
         ))}

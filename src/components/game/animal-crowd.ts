@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import type { ArenaId } from "@/game/podium/catalog";
 import { animals, animalShapes } from "./animals";
-import { painted } from "./cartoon-material";
+import { paintedBatch } from "./cartoon-material";
 
 const base = new THREE.Matrix4(), neck = new THREE.Matrix4(), joint = new THREE.Matrix4(), turnY = new THREE.Matrix4().makeRotationY(Math.PI);
 const euler = new THREE.Euler(), quaternion = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), spot = new THREE.Vector3();
@@ -26,7 +26,7 @@ export class AnimalCrowd {
   constructor(private arena: ArenaId, private room: number) {
     this.shapes = animalShapes(arena);
     const batch = (geometry: THREE.BufferGeometry, copies: number) => {
-      const mesh = new THREE.InstancedMesh(geometry, painted, copies);
+      const mesh = new THREE.InstancedMesh(geometry, paintedBatch, copies);
       mesh.frustumCulled = false;
       mesh.visible = false;
       this.group.add(mesh);

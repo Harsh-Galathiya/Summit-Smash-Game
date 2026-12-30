@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import type { ArenaId } from "@/game/podium/catalog";
-import { mergeParts, type Paint, type Part } from "./vertex-parts";
+import { mergeParts, placeShapes, type Paint, type Part } from "./vertex-parts";
 
 /** The colours behind the fighters, and what drifts in the wind. */
 type ArenaTheme = {
@@ -261,20 +261,34 @@ function ground(theme: ArenaTheme): Part {
   };
 }
 
+/** The arena of the last match. Building one takes a phone about a second, and a rematch is often in the same place. */
+let latest: { arena: ArenaId; scenery: THREE.BufferGeometry } | null = null;
+
+/** Disposing the result only frees graphics memory, so it can be drawn again in the next match. */
 export function buildArenaScenery(arena: ArenaId): THREE.BufferGeometry {
+  if (latest?.arena !== arena) latest = { arena, scenery: growScenery(arena) };
+  return latest.scenery;
+}
+
+function growScenery(arena: ArenaId): THREE.BufferGeometry {
   const rand = random(arena.length * 7919 + arena.charCodeAt(0));
   const theme = arenaThemes[arena];
-  const parts: Part[] = [ground(theme), path(theme.path)];
-  const add = (make: () => Part[], x: number, z: number, scale: number) => {
+  const items = [{ shape: mergeParts([ground(theme), path(theme.path)]), place: new THREE.Matrix4() }];
+  // Each kind of plant is made once and then only copied.
+  const kinds = new Map<unknown, THREE.BufferGeometry>();
+  const add = (make: () => Part[], x: number, z: number, scale: number, kind: unknown = make) => {
+    let shape = kinds.get(kind);
+    if (!shape) kinds.set(kind, (shape = mergeParts(make())));
     const place = new THREE.Matrix4().compose(new THREE.Vector3(x, standAt(x, z) - 0.08, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (rand() - 0.5) * 0.7), new THREE.Vector3(scale, scale, scale));
-    for (const part of make()) parts.push({ ...part, place });
+    items.push({ shape, place });
   };
   const { tall, low } = planting[arena];
   [-46, -35, -24, 40, 50].forEach((x, i) => add(tall[i % tall.length], x + (rand() - 0.5) * 3, -32 + (i % 2) * 7, 1.35 + rand() * 0.25));
   for (let i = 0; i < 13; i++) add(low[i % low.length], -50 + i * 8.2 + (rand() - 0.5) * 4, -36 + (i % 3) * 6.5 + rand() * 2, 0.8 + rand() * 0.45);
   // One special thing in the middle of the view, and grass and flowers so no corner is bare.
   for (const [x, z] of floors) add(centrepiece[arena], x, z, 1);
-  for (let i = 0; i < 46; i++) add(() => tuft(theme.lawn ? "#6fbf35" : i % 2 ? "#8fbf4a" : "#6fa544", i % 3 ? undefined : theme.drift[i % 2]), -56 + ((i * 0.618) % 1) * 116, -38 + ((i * 0.377) % 1) * 24, 0.6 + rand() * 0.45);
+  const grass = (green: string, flower: string | undefined, x: number, z: number, scale: number) => add(() => tuft(green, flower), x, z, scale, `${green}${flower}`);
+  for (let i = 0; i < 46; i++) grass(theme.lawn ? "#6fbf35" : i % 2 ? "#8fbf4a" : "#6fa544", i % 3 ? undefined : theme.drift[i % 2], -56 + ((i * 0.618) % 1) * 116, -38 + ((i * 0.377) % 1) * 24, 0.6 + rand() * 0.45);
   // Low plants along both sides of the path, seen when the camera rises with a throw.
   for (let i = 0; i < 12; i++) {
     const x = -44 + i * 8 + (rand() - 0.5) * 3, behind = i % 2 === 0;
@@ -282,9 +296,9 @@ export function buildArenaScenery(arena: ArenaId): THREE.BufferGeometry {
   }
   for (let i = 0; i < 40; i++) {
     const x = -46 + ((i * 0.618) % 1) * 92, away = 3 + ((i * 0.377) % 1) * 4;
-    add(() => tuft(theme.lawn ? "#7fcf3c" : i % 2 ? "#8fbf4a" : "#6fa544", i % 2 ? undefined : theme.drift[(i >> 1) % 2]), x, pathMiddle(x) + (i % 3 ? -away : away), 0.45 + rand() * 0.35);
+    grass(theme.lawn ? "#7fcf3c" : i % 2 ? "#8fbf4a" : "#6fa544", i % 2 ? undefined : theme.drift[(i >> 1) % 2], x, pathMiddle(x) + (i % 3 ? -away : away), 0.45 + rand() * 0.35);
   }
-  return mergeParts(parts);
+  return placeShapes(items);
 }
 
 /** Flat five-point star for the "seeing stars" effect. */

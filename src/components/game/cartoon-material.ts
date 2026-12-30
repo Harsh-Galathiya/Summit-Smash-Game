@@ -17,5 +17,12 @@ export function cartoon<T extends THREE.MeshLambertMaterial>(material: T, shine 
 
 export const paintedMaterial = (side: THREE.Side = THREE.FrontSide) => cartoon(new THREE.MeshLambertMaterial({ vertexColors: true, side }));
 
-/** Shared by everything painted corner by corner: animals, props, balloons and birds. */
+/**
+ * Shared by everything painted corner by corner: props, balloons and hair. A material that is used by single shapes,
+ * batches and skeletons at once makes three.js look for its shader again on every draw, so each kind has its own copy.
+ */
 export const painted = paintedMaterial();
+/** For batches drawn in one call: animals, birds and the things weapon powers throw around. */
+export const paintedBatch = paintedMaterial();
+/** For shapes that bend with a skeleton. */
+export const paintedSkin = paintedMaterial();

@@ -111,6 +111,12 @@ const sounds = {
   squawk: () => { const b = buffer(0.8); for (const [t, d] of [[0, 0.16], [0.2, 0.16], [0.4, 0.38]]) say(b, t, d, curve([0, 700], [d * 0.3, 1050], [d, 620]), 'a', 'e', { rough: 0.22, breath: 0.3 }); return b; },
   meow: () => { const b = buffer(0.8); say(b, 0, 0.75, curve([0, 430], [0.22, 760], [0.75, 380]), 'i', 'o', { gain: 1.1 }); return b; },
   woof: () => { const b = buffer(0.6); for (const t of [0, 0.27]) say(b, t, 0.2, curve([0, 330], [0.05, 420], [0.2, 170]), 'u', 'a', { puff: 0.9, rough: 0.12 }); return b; },
+  // A magic wind-up for a weapon power.
+  power: () => { const b = buffer(0.8); tone(b, 0, 0.5, curve([0, 180], [0.45, 900]), (t) => 0.5 * Math.min(1, t / 0.05), 'saw'); [0, 4, 7, 12].forEach((n, i) => tone(b, 0.4 + i * 0.04, 0.34, midi(76 + n), (t) => 0.6 * pluck(0.002, 0.1)(t), 'tri')); hiss(b, 0.38, 0.4, 5200, (t) => 0.4 * pluck(0.01, 0.12)(t), 0.4); return b; },
+  // Ice creeps up, then tinkles.
+  freeze: () => { const b = buffer(0.9); hiss(b, 0, 0.45, curve([0, 1500], [0.4, 3400]), (t) => 0.8 * Math.min(1, t / 0.1) * Math.exp(-t * 4), 0.25); [95, 91, 98, 93, 100].forEach((n, i) => { tone(b, 0.12 + i * 0.08, 0.4, midi(n), (t) => 0.6 * pluck(0.001, 0.09)(t)); }); return b; },
+  // A potato on a hot pan.
+  sizzle: () => { const b = buffer(0.7); hiss(b, 0, 0.68, curve([0, 2300], [0.7, 3300]), (t) => (0.7 + 0.5 * Math.sin(t * 130) * Math.sin(t * 47)) * Math.min(1, t / 0.02) * Math.exp(-t * 4.5), 0.5); tone(b, 0, 0.14, curve([0, 420], [0.12, 160]), pluck(0.002, 0.04)); return b; },
 };
 
 /** Oom-pah band: tuba, plucked chords, a tune on kazoo or marimba, and kitchen percussion. */

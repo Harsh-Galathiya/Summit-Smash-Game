@@ -106,7 +106,9 @@ const lock = (side: number): Part => ({
   soft: true, paint: (_, u, v) => blend(hair, grey, Math.max(0, 1 - Math.abs(u - 0.22) * 9) * Math.max(0, Math.sin(v * Math.PI)) * 0.95),
 });
 
-/** Didi Dhamaka: an original cartoon fighter built on the shared bone names. */
+/** Didi Dhamaka: an original cartoon fighter built on the shared bone names.
+ * The game loads the finished shapes from a model file; run scripts/bake-fighters.cjs after a change here.
+ */
 export function buildDidiModel(): { scene: THREE.Object3D; animations: THREE.AnimationClip[] } {
   const scene = new THREE.Group();
   const tailor = new Tailor();

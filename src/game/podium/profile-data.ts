@@ -11,6 +11,8 @@ export interface Profile {
   battles: number;
   wins: number;
   streak: number;
+  /** Matches lost in a row. The next rival is a little kinder. */
+  losses: number;
   lastClaim: string;
   dailyRewardDay: number;
   shake: boolean;
@@ -35,6 +37,7 @@ export const initial: Profile = {
   battles: 0,
   wins: 0,
   streak: 0,
+  losses: 0,
   lastClaim: "",
   dailyRewardDay: 0,
   shake: true,
@@ -74,7 +77,7 @@ export function sanitizeProfile(raw: unknown): Profile {
     .map(hero => hero.id);
   if (p.hero && result.ownedHeroes.includes(p.hero)) result.hero = p.hero;
   if (arenas.some((a) => a.id === p.arena)) result.arena = p.arena!;
-  for (const field of ["coins", "gems", "battles", "wins", "streak"] as const)
+  for (const field of ["coins", "gems", "battles", "wins", "streak", "losses"] as const)
     if (
       typeof p[field] === "number" &&
       Number.isFinite(p[field]) &&

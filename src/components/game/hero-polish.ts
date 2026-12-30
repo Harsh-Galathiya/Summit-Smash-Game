@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { addRivalHead } from "./rival-head";
+import { painted as paint } from "./cartoon-material";
 
 /**
  * Small improvements to the two supplied models, made while loading.
@@ -63,7 +63,7 @@ function collar(rings: [number, number][], squeeze: number, lean: number, open =
   return geometry;
 }
 
-/** Takes the realistic head off the rival's model; `addRivalHead` gives him a cartoon one. */
+/** Takes the realistic head off the rival's model; `wearHead` gives him a cartoon one. */
 function dropHead(root: THREE.Object3D) {
   for (const name of ["Eyebrows", "Eyelids", "Eyes_and_Details", "Hair_Strands", "Hair_Volume", "Mouth"]) {
     const piece = root.getObjectByName(name);
@@ -79,7 +79,25 @@ function dropHead(root: THREE.Object3D) {
   });
 }
 
-export function polishHero(hero: "chai" | "rival", root: THREE.Object3D) {
+/** Hangs the baked cartoon head (see rival-head.ts) on the head bone. */
+function wearHead(bone: THREE.Object3D, head: THREE.Object3D) {
+  for (const piece of [...head.children]) {
+    const mesh = piece instanceof THREE.Mesh ? piece : piece.children[0] as THREE.Mesh;
+    (mesh.material as THREE.Material).dispose();
+    mesh.material = paint;
+    if (piece === mesh) { bone.add(mesh); continue; }
+    // The brows, lids and mouth move like the ones of the other fighters.
+    const joint = new THREE.Bone();
+    joint.name = piece.name;
+    joint.position.copy(piece.position);
+    joint.scale.copy(piece.scale);
+    joint.add(mesh);
+    bone.add(joint);
+  }
+}
+
+/** `head`: the rival's cartoon head. */
+export function polishHero(hero: "chai" | "rival", root: THREE.Object3D, head?: THREE.Object3D) {
   const { head: size, colors } = looks[hero];
   root.updateMatrixWorld(true);
   const painted = new Set<THREE.Material>();
@@ -95,9 +113,9 @@ export function polishHero(hero: "chai" | "rival", root: THREE.Object3D) {
     stitch(root, "chest", collar([[0.126, 1.23], [0.134, 1.262], [0.15, 1.264], [0.178, 1.232], [0.215, 1.17]], 0.82, -0.036, 1.05), new THREE.MeshStandardMaterial({ name: "Trim", color: "#1c2947", side: THREE.DoubleSide }), "Collar_Roll");
   }
   const headBone = root.getObjectByName("head");
-  if (hero === "rival" && headBone) {
+  if (head && headBone) {
     dropHead(root);
-    addRivalHead(headBone);
+    wearHead(headBone, head);
   }
   // A larger head reads better on a phone, like the fighters built in code.
   headBone?.scale.multiplyScalar(size);

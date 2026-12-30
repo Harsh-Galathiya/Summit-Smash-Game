@@ -44,6 +44,12 @@ export function rivalFor(hero: HeroId, wins: number): HeroId {
   const others = order.filter((id) => id !== hero);
   return others[wins % others.length];
 }
+/** The two fighters of a match between friends, or null when the player meets the computer. */
+export function friendFighters({ p1, p2 }: { p1?: string; p2?: string }): [HeroId, HeroId] | null {
+  const known = (id?: string): id is HeroId => heroes.some((hero) => hero.id === id);
+  // Every fighter has one 3D model, so nobody can fight himself.
+  return known(p1) && known(p2) && p1 !== p2 ? [p1, p2] : null;
+}
 export const heroName = (id: HeroId) => heroes.find((hero) => hero.id === id)!.name;
 export const arenas = [
   {

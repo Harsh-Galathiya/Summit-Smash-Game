@@ -2,18 +2,20 @@ import { colors } from "@/game/podium/design-system";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Image } from "@/components/game/game-image";
-import { Modal, Platform, StyleSheet, View, type ImageRequireSource } from "react-native";
+import { Platform, StyleSheet, View, type ImageRequireSource } from "react-native";
 import { Pressable } from "@/components/game/tap-pressable";
 import { GamePopup, PopupAction, PopupActionRow, PopupFeatureCard, PopupViewport, popupRowAction } from "@/components/game/game-popup";
 import { LobbyHeroStage } from "@/components/game/lobby-hero-stage";
+import { GameOverlay } from "@/components/game/game-overlay";
 import { PodiumText as Text } from "@/components/game/podium-text";
 import { Badge, Button, Screen } from "@/components/game/podium-ui";
 import { SaveStatus } from "@/components/game/save-status";
 import { SkinSurface } from "@/components/game/skin-surface";
 import { useGameLayout } from "@/components/game/use-game-layout";
 import { battleAvatars, fighterPicture } from "@/game/podium/battle-art";
-import { banter } from "@/game/podium/banter";
 import { heroes, rahulLooks, signatureLooks, weapons, wearsOutfits } from "@/game/podium/catalog";
+import { powerArt } from "@/game/podium/power-art";
+import { powers } from "@/game/podium/powers";
 import { cartoonArt } from "@/game/podium/cartoon-art";
 import { lobbyFighterArt } from "@/game/podium/lobby-outfits";
 import { useProfile } from "@/game/podium/profile";
@@ -94,7 +96,50 @@ export default function FightersScreen() {
   }
 
   return (
-    <Screen title={collection ? "Fighter collection" : "Pick a fighter"} onBack={goBack} scrimColor="#1d132b8c">
+    <Screen overlay={unlockPrompt ? (
+        <GameOverlay onClose={() => setUnlockPrompt(null)}>
+          <PopupViewport dimmed>
+            <GamePopup
+              title={unlockPrompt.title}
+              onClose={() => setUnlockPrompt(null)}
+              actions={
+                <PopupActionRow>
+                  <PopupAction tone="red" style={popupRowAction} onPress={() => setUnlockPrompt(null)}>Cancel</PopupAction>
+                  <PopupAction
+                    tone="green"
+                    style={popupRowAction}
+                    disabled={!storageReady || profile.coins < unlockPrompt.cost}
+                    onPress={() => {
+                      const run = unlockPrompt.apply;
+                      setUnlockPrompt(null);
+                      run();
+                    }}
+                  >
+                    Unlock
+                  </PopupAction>
+                </PopupActionRow>
+              }
+            >
+              <PopupFeatureCard style={s.unlockCard}>
+                <View style={s.unlockThumb}>
+                  <SkinSurface kind="panel-cream" />
+                  <Image source={unlockPrompt.artwork} accessible={false} resizeMode="contain" style={s.unlockArt} />
+                </View>
+                <View style={s.unlockCopy}>
+                  <Text style={s.unlockDetail}>{unlockPrompt.detail}</Text>
+                  <View style={s.unlockCost}>
+                    <Badge kind="coin" size={18} />
+                    <Text style={s.unlockCostText}>{unlockPrompt.cost.toLocaleString()} coins</Text>
+                  </View>
+                  <Text style={s.unlockAfter}>
+                    Balance after: {(profile.coins - unlockPrompt.cost).toLocaleString()} coins
+                  </Text>
+                </View>
+              </PopupFeatureCard>
+            </GamePopup>
+          </PopupViewport>
+        </GameOverlay>
+      ) : null} title={collection ? "Fighter collection" : "Pick a fighter"} onBack={goBack} scrimColor="#1d132b8c">
       <View style={[s.layout, sideBySide && s.split, compact && s.compactGap]}>
         <View style={[sideBySide ? s.showcaseColumn : s.stackedShowcase]}>
           <FighterShowcase
@@ -240,7 +285,10 @@ export default function FightersScreen() {
 
           {height >= 380 ? <View style={s.weapon}>
             <Text numberOfLines={1} style={s.weaponName}>Throws: {weapons[previewHero.id]}</Text>
-            <Text numberOfLines={1} style={s.quote}>“{banter(previewHero.id, "hit", 0).text}”</Text>
+            <View style={s.power}>
+              <Image source={powerArt[previewHero.id]} accessible={false} resizeMode="contain" style={s.powerIcon} />
+              <Text numberOfLines={2} style={s.powerText}><Text style={s.powerName}>{powers[previewHero.id].name}: </Text>{powers[previewHero.id].detail}</Text>
+            </View>
           </View> : null}
 
           <View style={s.footer}>
@@ -267,50 +315,6 @@ export default function FightersScreen() {
         </View>
       </View>
 
-      {unlockPrompt ? (
-        <Modal visible transparent animationType="fade" onRequestClose={() => setUnlockPrompt(null)} supportedOrientations={["landscape-left", "landscape-right", "portrait"]}>
-          <PopupViewport dimmed>
-            <GamePopup
-              title={unlockPrompt.title}
-              onClose={() => setUnlockPrompt(null)}
-              actions={
-                <PopupActionRow>
-                  <PopupAction tone="red" style={popupRowAction} onPress={() => setUnlockPrompt(null)}>Cancel</PopupAction>
-                  <PopupAction
-                    tone="green"
-                    style={popupRowAction}
-                    disabled={!storageReady || profile.coins < unlockPrompt.cost}
-                    onPress={() => {
-                      const run = unlockPrompt.apply;
-                      setUnlockPrompt(null);
-                      run();
-                    }}
-                  >
-                    Unlock
-                  </PopupAction>
-                </PopupActionRow>
-              }
-            >
-              <PopupFeatureCard style={s.unlockCard}>
-                <View style={s.unlockThumb}>
-                  <SkinSurface kind="panel-cream" />
-                  <Image source={unlockPrompt.artwork} accessible={false} resizeMode="contain" style={s.unlockArt} />
-                </View>
-                <View style={s.unlockCopy}>
-                  <Text style={s.unlockDetail}>{unlockPrompt.detail}</Text>
-                  <View style={s.unlockCost}>
-                    <Badge kind="coin" size={18} />
-                    <Text style={s.unlockCostText}>{unlockPrompt.cost.toLocaleString()} coins</Text>
-                  </View>
-                  <Text style={s.unlockAfter}>
-                    Balance after: {(profile.coins - unlockPrompt.cost).toLocaleString()} coins
-                  </Text>
-                </View>
-              </PopupFeatureCard>
-            </GamePopup>
-          </PopupViewport>
-        </Modal>
-      ) : null}
     </Screen>
   );
 }
@@ -372,7 +376,8 @@ function FighterCard({ hero, owned, selected, compact, tiny, onPress }: {
       </View>
       <View style={[s.cardNameWrap, tiny && s.tinyNameWrap]}>
         <Text numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.78} style={[s.cardName, compact && s.compactCardName, tiny && s.tinyName, selected && s.selectedName]}>
-          {hero.name}
+          {/* One word on each line, so a phone never breaks a name inside a word. */}
+          {hero.name.replace(" ", "\n")}
         </Text>
       </View>
       {selected && owned ? (
@@ -426,7 +431,7 @@ const s = StyleSheet.create({
   cardLabelBand: { height: 30, backgroundColor: colors.cream, borderTopWidth: 1, borderTopColor: "#d9b489" },
   cardLabelBandSelected: { backgroundColor: "#43245f", borderTopColor: "#ffbe3666" },
   cardBody: { flex: 1, alignItems: "center", justifyContent: "center" },
-  cardNameWrap: { minHeight: 26, paddingHorizontal: 4, alignItems: "center", justifyContent: "center" },
+  cardNameWrap: { minHeight: 26, paddingHorizontal: 2, alignItems: "center", justifyContent: "center" },
   tinyNameWrap: { paddingHorizontal: 0 },
   pressedCard: { transform: [{ scale: 0.97 }], opacity: 0.86 },
   inactiveFrame: { opacity: 0.86 },
@@ -455,8 +460,11 @@ const s = StyleSheet.create({
   scoutNote: { minHeight: 36, justifyContent: "center", paddingHorizontal: 12, paddingVertical: 6 },
   scoutNoteText: { color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: "center" },
   weapon: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 10, backgroundColor: "#2a0f3a80" },
+  power: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6 },
+  powerIcon: { width: 28, height: 28 },
+  powerText: { flexShrink: 1, minWidth: 0, color: colors.cream, fontSize: 12, lineHeight: 15, fontWeight: "700" },
+  powerName: { color: colors.gold, fontWeight: "900" },
   weaponName: { color: colors.gold, fontSize: 13, lineHeight: 17, fontWeight: "900" },
-  quote: { flexShrink: 1, color: colors.cream, fontSize: 13, lineHeight: 17, fontWeight: "800" },
   footer: { marginTop: "auto" },
   unlockCard: { flexDirection: "row", alignItems: "center", gap: 12 },
   unlockThumb: { width: 68, height: 68, padding: 6, alignItems: "center", justifyContent: "center" },

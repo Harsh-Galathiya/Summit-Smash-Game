@@ -6,7 +6,7 @@ import Svg, { Circle, Path } from "react-native-svg";
 const reach = 92;
 
 /** A finger that shows the pull-back move until the first throw. */
-export function AimCoach() {
+export function AimCoach({ right = false }: { right?: boolean }) {
   const still = useReducedMotion();
   const pull = useSharedValue(still ? 1 : 0);
   useEffect(() => {
@@ -20,7 +20,7 @@ export function AimCoach() {
   const finger = useAnimatedStyle(() => ({ transform: [{ translateX: -pull.value * reach * 0.76 }, { translateY: pull.value * reach * 0.65 }] }));
   const band = useAnimatedStyle(() => ({ opacity: pull.value > 0.05 ? 0.9 : 0, transform: [{ rotate: "139.5deg" }, { scaleX: Math.max(0.01, pull.value) }] }));
   return (
-    <View pointerEvents="none" style={s.coach}>
+    <View pointerEvents="none" style={[s.coach, right && s.mirrored]}>
       <View style={s.start} />
       <Animated.View style={[s.band, band]} />
       <Animated.View style={[s.finger, finger]}>
@@ -35,6 +35,7 @@ export function AimCoach() {
 
 const s = StyleSheet.create({
   coach: { position: "absolute", left: "56%", top: "32%", width: 1, height: 1 },
+  mirrored: { left: "44%", transform: [{ scaleX: -1 }] },
   start: { position: "absolute", left: -12, top: -12, width: 24, height: 24, borderRadius: 12, borderWidth: 3, borderColor: "#ffe169", backgroundColor: "#31204077" },
   band: { position: "absolute", left: 0, top: -2, width: reach, height: 4, borderRadius: 2, backgroundColor: "#ffe169", transformOrigin: "left center" },
   finger: { position: "absolute", left: -15, top: -11 },
